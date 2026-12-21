@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,6 +25,8 @@ input::-webkit-search-cancel-button,input::-webkit-search-decoration{-webkit-app
 #pill.on i{background:var(--a);box-shadow:0 0 8px var(--a);animation:p 1.4s infinite}
 #pill.thk{border-color:rgba(138,216,255,.7);box-shadow:0 0 26px -4px rgba(138,216,255,.65),0 0 18px -6px rgba(155,114,203,.65)}
 #pill.thk i{background:linear-gradient(135deg,#8ad8ff,#4285f4,#9b72cb);box-shadow:0 0 10px #8ad8ff;animation:p 1s infinite}
+#pill.off{border-color:rgba(251,191,36,.42)}
+#pill.off i{background:#fbbf24;box-shadow:0 0 8px rgba(251,191,36,.65);animation:none}
 @keyframes p{50%{opacity:.3}}
 #hero{text-align:left;padding:3vh 4px 0}
 #clk{font-size:64px;font-weight:400;letter-spacing:-.04em;line-height:1}
@@ -400,6 +402,7 @@ async function selectFont(id){
   $('#loader').classList.add('show');
   const minWait=new Promise(r=>setTimeout(r,850));
   const loadWork=(async()=>{
+    if(!navigator.onLine)return;
     await ensureFontLink(f);
     if(document.fonts&&document.fonts.load){
       try{await Promise.race([Promise.all([document.fonts.load(`400 16px "${f.id}"`),document.fonts.load(`700 16px "${f.id}"`)]),new Promise(r=>setTimeout(r,2000))])}catch(e){}
@@ -527,12 +530,14 @@ async function sendNotif(title,body,force){
 }
 /* ---------- Durum hapı ve zamanlayıcı ---------- */
 function pill(){
-  let t='Hazır',on=1;
+  const off=!navigator.onLine;
+  let t=off?'Çevrimdışı':'Hazır',on=1;
   if(st)t=st;
   else if(T)t=T.label+' '+fmt(T.end-Date.now());
-  else if(wake)t='“Hey Özay” bekleniyor';
+  else if(wake&&!off)t='“Hey Özay” bekleniyor';
   else on=0;
   $('#pill').classList.toggle('on',!!on);
+  $('#pill').classList.toggle('off',off&&!st&&!T);
   $('#pill').classList.toggle('thk',st==='Düşünüyor…');
   $('#pt').textContent=t;
 }
@@ -861,6 +866,10 @@ async function handle(t,att,fromVoice){
   t=(t||'').trim();if(!t&&!att)return;
   tab(0);say(t,'u',null,att,fromVoice?'v':'a');if(st==='Dinliyorum…')st='';
   if(!att&&local(t))return;
+  if(!navigator.onLine){
+    reply('Şu an çevrimdışısın — yapay zekâ sohbeti için internet gerekiyor. Görev, ders notu, alışveriş listesi, Pomodoro, zamanlayıcı ve hesap makinesi komutlarını internetsiz kullanmaya devam edebilirsin.');
+    return;
+  }
   if(S.cfg.key){
     st='Düşünüyor…';pill();showThinking();
     try{await ask(t,att)}finally{hideThinking();st='';pill()}
@@ -1032,8 +1041,10 @@ document.addEventListener('visibilitychange',async()=>{
   if(document.visibilityState==='visible'&&wake){try{lock=await navigator.wakeLock.request('screen')}catch(e){}wakeLoop()}
 });
 /* ---------- PWA ve açılış ---------- */
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
-initFont();{const li=$('#ld-img');if(li){li.onload=()=>{li.style.display='block'};li.src='icon-192.png'}}
+addEventListener('offline',()=>{pill();toast('Çevrimdışı mod — yerel özellikler aktif')});
+addEventListener('online',()=>{pill();toast('İnternet bağlantısı geri geldi')});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').then(r=>r.update&&r.update()).catch(()=>{});
+initFont();{const li=$('#ld-img');if(li){li.onload=()=>{li.style.display='block'};li.src='icon-512.png'}}
 if(!cur())mk();tab(0);showChat();updGo();updNotifUI();pill();
 $('#wk').checked=wake;
 if(wake){navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{});wakeLoop()}
