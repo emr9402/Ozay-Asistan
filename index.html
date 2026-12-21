@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Özay</title>
+<style>
+:root{--a:#8ad8ff;--a2:#4db3e6;--t:#eef3f6;--m:#7c868c;--g:rgba(255,255,255,.045);--b:rgba(255,255,255,.08)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#000;color:var(--t);font:400 15px/1.45 'SamsungOne','Google Sans',system-ui,Roboto,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+#app{height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#pill{align-self:center;margin-top:8px;min-width:112px;max-width:90%;padding:8px 18px;border-radius:99px;background:#000;border:1px solid var(--b);font-size:13px;display:flex;gap:9px;align-items:center;justify-content:center;transition:border-color .4s,box-shadow .4s;cursor:pointer}
+#pill i{width:7px;height:7px;border-radius:50%;background:var(--m);transition:.4s}
+#pill.on{border-color:rgba(138,216,255,.45);box-shadow:0 0 24px -6px var(--a)}
+#pill.on i{background:var(--a);box-shadow:0 0 8px var(--a);animation:p 1.4s infinite}
+@keyframes p{50%{opacity:.3}}
+nav{display:flex;justify-content:center;gap:22px;padding:14px 12px 2px}
+nav button{background:none;border:0;color:var(--m);padding:6px 2px 12px;font:inherit;font-size:14px;position:relative;transition:color .3s}
+nav button.on{color:var(--t)}
+nav button.on::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--a);box-shadow:0 0 8px var(--a)}
+main{flex:1;overflow-y:auto;padding:8px 16px 16px;scrollbar-width:none}
+.v{display:none}.v.on{display:block}
+#hero{padding:5vh 4px 0;text-align:center}
+#clk{font-size:76px;font-weight:200;letter-spacing:-.04em;line-height:1}
+#dt{margin-top:10px;color:var(--m);font-size:14px}
+#gr{margin:7vh 0 18px;font-size:22px;font-weight:300}
+#sg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.c{background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.028));border:1px solid var(--b);border-radius:22px;padding:14px 16px;margin-bottom:10px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.m{max-width:88%;margin-bottom:12px;white-space:pre-wrap;word-break:break-word}
+.m.u{margin-left:auto;padding:9px 15px;border-radius:20px 20px 6px 20px;background:rgba(138,216,255,.14);border:1px solid rgba(138,216,255,.22)}
+.m.s{font-size:17px;font-weight:300;line-height:1.5;padding:2px 4px}
+.m a{color:var(--a);font-weight:500;text-decoration:none;margin-left:4px}
+.row{display:flex;gap:8px;margin-bottom:10px}
+input,select{flex:1;min-width:0;background:var(--g);border:1px solid var(--b);color:var(--t);border-radius:16px;padding:12px 14px;font:inherit;font-size:16px;outline:0;transition:border-color .2s}
+input:focus,select:focus{border-color:rgba(138,216,255,.5)}
+.set input,.set select{width:100%;margin-top:10px}
+select option{background:#111}
+.b{background:var(--a);color:#001622;border:0;border-radius:16px;padding:11px 16px;font:inherit;font-weight:600;font-size:14px;text-decoration:none;display:inline-block}
+.b.g{background:var(--g);color:var(--t);border:1px solid var(--b)}
+.it{display:flex;align-items:center;gap:12px}
+.it>div{flex:1;min-width:0;word-break:break-word}
+.it .b{padding:7px 11px;font-size:12px;border-radius:12px}
+input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:24px;height:24px;padding:0;border-radius:50%;border:1.5px solid var(--m);background:none;position:relative}
+input[type=checkbox]:checked{background:var(--a);border-color:var(--a)}
+input[type=checkbox]:checked::after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid #001622;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.sw input[type=checkbox]{width:50px;height:30px;border-radius:99px;border:0;background:rgba(255,255,255,.12)}
+.sw input[type=checkbox]::before{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .25s}
+.sw input[type=checkbox]:checked{background:var(--a)}
+.sw input[type=checkbox]:checked::before{transform:translateX(20px);background:#001622}
+.sw input[type=checkbox]:checked::after{display:none}
+.x{background:none;border:0;color:var(--m);font-size:24px;padding:0 6px}
+.dn{opacity:.4;text-decoration:line-through}
+small{color:var(--m)}
+.e{color:var(--m);text-align:center;padding:24px 0}
+#chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
+.ch{flex:none;background:var(--g);border:1px solid var(--b);color:var(--t);border-radius:99px;padding:8px 16px;font:inherit;font-size:14px;transition:.25s}
+.ch.on{background:rgba(138,216,255,.16);border-color:rgba(138,216,255,.5);color:var(--a)}
+#dock{display:grid;grid-template-columns:1fr 84px 1fr;gap:8px;align-items:center;padding:10px 14px 14px;background:linear-gradient(0deg,#000 65%,transparent)}
+#dock input{border-radius:99px;padding:12px 16px}
+#dock .r{display:flex;gap:6px;justify-content:flex-end}
+.ic{width:44px;height:44px;border-radius:50%;background:var(--g);border:1px solid var(--b);color:var(--t);display:grid;place-items:center}
+.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#mic{width:76px;height:76px;border-radius:50%;border:0;justify-self:center;background:radial-gradient(circle at 35% 30%,#d9f3ff,var(--a) 45%,var(--a2));display:grid;place-items:center;position:relative;box-shadow:0 0 44px -6px rgba(138,216,255,.55),inset 0 1px 1px rgba(255,255,255,.6);transition:transform .2s}
+#mic:active{transform:scale(.94)}
+#mic svg{width:30px;height:30px;fill:#001622}
+#mic.l::before,#mic.l::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--a);animation:r 1.8s infinite}
+#mic.l::after{animation-delay:.9s}
+@keyframes r{to{transform:scale(1.9);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="pill"><i></i><span id="pt">Hazır</span></div>
+<nav id="nav"></nav>
+<main>
+<section class="v on"><div id="chat"></div></section>
+
+<section class="v">
+ <div class="c row" style="margin:0 0 8px"><button class="b" id="pomo">Pomodoro 25/5</button><button class="b g" id="pstop">Durdur</button></div>
+ <div id="chips"></div>
+ <div class="row"><input id="ni" placeholder="Not, ödev veya özet…"><select id="nt" style="flex:none;width:84px"><option>Not<option>Ödev<option>Özet</select><button class="b" id="na">Ekle</button></div>
+ <div id="notes"></div>
+</section>
+
+<section class="v">
+ <div class="c" id="tot"></div>
+ <div class="row"><input id="in" placeholder="Ürün (mouse, mousepad…)"><input id="ip" type="number" inputmode="numeric" placeholder="₺" style="flex:none;width:80px"><button class="b" id="ia">Ekle</button></div>
+ <div id="items"></div>
+</section>
+
+<section class="v">
+ <div class="row"><input id="ti" placeholder="Bugün ne yapacaksın?"><button class="b" id="ta">Ekle</button></div>
+ <div id="todos"></div>
+ <button class="b g" id="clr">Tamamlananları temizle</button>
+</section>
+
+<section class="v">
+ <label class="c it sw"><div><b>Hey Özay</b><br><small>Uygulama açık ve ekran açıkken uyandırma kelimesini dinler</small></div><input type="checkbox" id="wk"></label>
+ <div class="c set">
+  <b>Yapay zekâ (isteğe bağlı)</b>
+  <select id="prov"><option value="gemini">Gemini</option><option value="groq">Groq</option></select>
+  <input id="key" type="password" placeholder="API anahtarı" autocomplete="off">
+  <input id="model" placeholder="Model (boşsa varsayılan)">
+  <p style="margin-top:8px"><small>Anahtar yalnızca bu cihazda saklanır. Boşsa sadece yerel komutlar çalışır.</small></p>
+ </div>
+ <button class="b g" id="wipe">Tüm verileri sil</button>
+</section>
+</main>
+
+<div id="dock">
+ <input id="qi" placeholder="Yaz…" enterkeyhint="send" autocomplete="off">
+ <button id="mic" aria-label="Konuş"><svg viewBox="0 0 24 24"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4zm6-4a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-3.1A8 8 0 0 0 20 11z"/></svg></button>
+ <div class="r"><button class="ic" id="snd" aria-label="Sesli yanıt"></button><button class="ic" id="send" aria-label="Gönder"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),
+esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
+rd=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},
+wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+low=s=>s.toLocaleLowerCase('tr'),
+money=n=>n.toLocaleString('tr-TR')+' ₺',
+fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600);return(h?h+':':'')+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+
+const DERS=['Biyoloji','Felsefe','Edebiyat','Matematik','Diğer'],TABS=['Sohbet','Ders','Liste','Görev','Ayar'];
+const S={notes:rd('notes',[]),items:rd('items',[]),todos:rd('todos',[]),cfg:Object.assign({prov:'gemini',key:'',model:'',tts:true},rd('cfg',{}))};
+let hist=[],st='',T=rd('timer',null),mode=rd('mode',''),sel='Hepsi',rec=null;
+
+/* ---------- Durum hapı ve zamanlayıcı ---------- */
+function pill(){
+  let t='Hazır',on=1;
+  if(st)t=st;
+  else if(T)t=T.label+' '+fmt(T.end-Date.now());
+  else if(mode)t=mode;
+  else if(wake)t='“Hey Özay” bekleniyor';
+  else on=0;
+  $('#pill').classList.toggle('on',!!on);$('#pt').textContent=t;
+}
+function start(ms,label,next){T={end:Date.now()+ms,label,next};wr('timer',T);pill()}
+function stop(){T=null;wr('timer',null);pill()}
+function beep(){try{const c=new AudioContext(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.setValueAtTime(.25,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+1);o.start();o.stop(c.currentTime+1)}catch(e){}}
+function finish(){
+  const x=T;stop();beep();navigator.vibrate&&navigator.vibrate([300,100,300]);
+  if(x.next){reply(`${x.label} bitti. Sıra: ${x.next.label}.`);start(x.next.ms,x.next.label)}
+  else reply(`${x.label} süresi doldu!`);
+}
+setInterval(()=>{if(T&&Date.now()>=T.end)finish();pill();clock()},500);
+
+/* ---------- Sohbet, ses ---------- */
+function say(t,w,link){
+  $('#hero')?.remove();
+  const d=document.createElement('div');d.className='m '+w;d.textContent=t;
+  if(link){const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.textContent='Aç ↗';d.append(' ',a)}
+  $('#chat').append(d);d.scrollIntoView({block:'end'});
+}
+function speak(t){
+  if(!S.cfg.tts||!window.speechSynthesis)return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';
+  const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('tr'));if(v)u.voice=v;
+  speechSynthesis.speak(u);
+}
+function reply(t,link){say(t,'s',link);speak(t)}
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function listen(){
+  if(!SR)return reply('Bu tarayıcı ses tanımayı desteklemiyor. Chrome ile aç.');
+  if(rec){rec.stop();return}
+  wrec&&wrec.stop();
+  window.speechSynthesis&&speechSynthesis.cancel();
+  rec=new SR();rec.lang='tr-TR';rec.interimResults=false;
+  rec.onstart=()=>{st='Dinliyor…';$('#mic').classList.add('l');pill()};
+  rec.onresult=e=>handle(e.results[0][0].transcript);
+  rec.onerror=e=>{if(!['no-speech','aborted'].includes(e.error))reply('Mikrofon hatası: '+e.error+'. Sayfa HTTPS üzerinden açılmalı ve mikrofon izni verilmeli.')};
+  rec.onend=()=>{rec=null;if(st==='Dinliyor…')st='';$('#mic').classList.remove('l');pill();wakeLoop()};
+  rec.start();
+}
+
+/* ---------- Yerel komutlar ---------- */
+const dersOf=s=>DERS.find(d=>s.includes(low(d).slice(0,5)))||'Diğer';
+const cap=s=>s.charAt(0).toLocaleUpperCase('tr')+s.slice(1);
+const SITES=[['youtube','https://www.youtube.com/results?search_query=','YouTube'],['google','https://www.google.com/search?q=','Google'],['hepsiburada','https://www.hepsiburada.com/ara?q=','Hepsiburada']];
+const UNIT={dakika:6e4,dk:6e4,saniye:1e3,sn:1e3,saat:36e5};
+
+function local(raw){
+  const r=raw.trim(),q=low(r),tail=s=>r.slice(r.length-s.length);let m;
+
+  if(m=q.match(/^(?:görev|yapılacak)[a-zçğıöşü]*\s+ekle\s*[:,]?\s*(.+)$/)){
+    S.todos.push({id:Date.now(),text:tail(m[1]),done:false});save();reply('Göreve ekledim.');return 1}
+
+  if(m=q.match(/^(.*?)\s*(not|ödev|özet)[a-zçğıöşü]*\s+ekle\s*[:,]?\s*(.+)$/)){
+    const tip={not:'Not',ödev:'Ödev',özet:'Özet'}[m[2]],ders=dersOf(m[1]);
+    S.notes.unshift({id:Date.now(),ders,tip,text:tail(m[3])});save();reply(`${ders} ${tip.toLocaleLowerCase('tr')} eklendi.`);return 1}
+
+  if(/listeye ekle|ürün ekle|alışveriş.*ekle/.test(q)){
+    const pm=q.match(/(\d+)\s*(?:tl|lira|₺)?/),price=pm?+pm[1]:0,
+    name=q.replace(/alışveriş|listeye|ürün|ekle|hedef|fiyat[a-zçğıöşü]*|\d+\s*(tl|lira|₺)?|[:,]/g,' ').replace(/\s+/g,' ').trim();
+    if(!name){reply('Ürün adını anlamadım.');return 1}
+    S.items.push({id:Date.now(),name:cap(name),price,done:false});save();
+    reply(`${cap(name)} listede${price?', hedef '+money(price):''}.`);return 1}
+
+  if(/iptal|durdur|bitir|kapat/.test(q)&&/zamanlayıcı|sayaç|pomodoro/.test(q)){stop();reply('Zamanlayıcıyı durdurdum.');return 1}
+
+  if(/pomodoro/.test(q)){start(25*6e4,'Ders',{ms:5*6e4,label:'Mola'});reply('Pomodoro başladı. 25 dakika odak, sonra 5 dakika mola.');return 1}
+
+  if((m=q.match(/(\d+)\s*(dakika|dk|saniye|sn|saat)/))&&/zamanlayıcı|sayaç|geri sayım|süre/.test(q)){
+    start(+m[1]*UNIT[m[2]],'Zamanlayıcı');reply(`${m[1]} ${m[2]} için zamanlayıcı kuruldu.`);return 1}
+
+  if(m=q.match(/(oyun|ders) modu/)){
+    mode=/kapat|bitir|çık/.test(q)?'':cap(m[1])+' modu';wr('mode',mode);pill();
+    reply(mode?cap(m[1])+' modu açık.':'Mod kapatıldı.');return 1}
+
+  if(/(^|\s)(ara|arat|aç|bul)(?=\s|$)/.test(q))for(const[k,u,n]of SITES)if(q.includes(k)){
+    const s=q.replace(/(youtube|google|hepsiburada)['’]?[a-zçğıöşü]*/g,' ').replace(/(^|\s)(ara|arat|aç|bul|göster)(?=\s|$)/g,' ').replace(/\s+/g,' ').trim();
+    if(!s){reply('Ne arayayım?');return 1}
+    const url=u+encodeURIComponent(s);window.open(url,'_blank','noopener');
+    reply(`${n}'da "${s}" aratıyorum.`,url);return 1}
+
+  if(/saat kaç/.test(q)){reply('Saat '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}));return 1}
+  if(/günlerden ne|bugün ayın kaçı|tarih ne|bugün günlerden/.test(q)){reply('Bugün '+new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'}));return 1}
+
+  if(/yardım|neler yapabil/.test(q)){
+    say('• Biyoloji notu ekle …\n• Felsefe ödevi ekle …\n• mouse listeye ekle 500 TL\n• görev ekle …\n• 20 dakika zamanlayıcı kur\n• pomodoro başlat\n• YouTube\'da … ara\n• Google\'da … ara\n• oyun modu aç / kapat','s');
+    speak('Notlar, alışveriş listesi, görevler, zamanlayıcı ve arama komutlarını biliyorum. Örnekler ekranda.');return 1}
+  return 0;
+}
+
+/* ---------- İsteğe bağlı yapay zekâ ---------- */
+const SYS='Sen samimi, kısa ve net konuşan Türkçe bir kişisel asistansın. En fazla 2-3 cümleyle cevap ver, giriş yapma, markdown kullanma.';
+async function ask(q){
+  const{prov,key,model}=S.cfg;
+  hist.push({role:'user',text:q});hist=hist.slice(-7);
+  try{
+    let out,r,j;
+    if(prov==='gemini'){
+      r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model||'gemini-2.5-flash'}:generateContent?key=${encodeURIComponent(key)}`,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({systemInstruction:{parts:[{text:SYS}]},contents:hist.map(h=>({role:h.role==='user'?'user':'model',parts:[{text:h.text}]}))})});
+      j=await r.json();if(!r.ok)throw j.error?.message||r.status;
+      out=j.candidates?.[0]?.content?.parts?.map(p=>p.text).join('');
+    }else{
+      r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},
+        body:JSON.stringify({model:model||'llama-3.3-70b-versatile',messages:[{role:'system',content:SYS},...hist.map(h=>({role:h.role,content:h.text}))]})});
+      j=await r.json();if(!r.ok)throw j.error?.message||r.status;
+      out=j.choices[0].message.content;
+    }
+    if(!out)throw 'Boş cevap geldi';
+    hist.push({role:'assistant',text:out});reply(out.trim());
+  }catch(e){hist.pop();reply('Yapay zekâ hatası: '+e)}
+}
+
+async function handle(t){
+  t=t.trim();if(!t)return;
+  tab(0);say(t,'u');if(st==='Dinliyor…')st='';
+  if(local(t))return;
+  if(S.cfg.key){st='Düşünüyor…';pill();await ask(t);st='';pill()}
+  else reply('Bunu yerel olarak yapamıyorum. Ayarlardan API anahtarı girersen her şeyi cevaplarım.');
+}
+
+/* ---------- Arayüz ---------- */
+function render(){
+  $('#chips').innerHTML=['Hepsi',...DERS].map(d=>`<button class="ch${d===sel?' on':''}" data-a="sel" data-v="${d}">${d}</button>`).join('');
+  $('#notes').innerHTML=S.notes.filter(n=>sel==='Hepsi'||n.ders===sel).map(n=>
+    `<div class="c it"><div><small>${n.ders} · ${n.tip}</small><div>${esc(n.text)}</div></div><button class="x" data-a="dn" data-v="${n.id}">×</button></div>`).join('')
+    ||'<p class="e">Henüz kayıt yok. "Biyoloji notu ekle …" demeyi dene.</p>';
+  const tot=S.items.reduce((a,i)=>a+i.price,0),left=S.items.filter(i=>!i.done).reduce((a,i)=>a+i.price,0);
+  $('#tot').innerHTML=`Hedef bütçe toplamı: <b>${money(tot)}</b><br><small>Alınacaklar: ${money(left)}</small>`;
+  $('#items').innerHTML=S.items.map(i=>
+    `<div class="c it"><input type="checkbox" ${i.done?'checked':''} data-a="di" data-v="${i.id}"><div class="${i.done?'dn':''}">${esc(i.name)}<br><small>${i.price?money(i.price):'fiyat yok'}</small></div><a class="b" target="_blank" rel="noopener" href="https://www.hepsiburada.com/ara?q=${encodeURIComponent(i.name)}">Hepsiburada</a><button class="x" data-a="xi" data-v="${i.id}">×</button></div>`).join('')
+    ||'<p class="e">Liste boş. "mouse listeye ekle 500 TL" de.</p>';
+  $('#todos').innerHTML=S.todos.map(i=>
+    `<div class="c it"><input type="checkbox" ${i.done?'checked':''} data-a="dt" data-v="${i.id}"><div class="${i.done?'dn':''}">${esc(i.text)}</div><button class="x" data-a="xt" data-v="${i.id}">×</button></div>`).join('')
+    ||'<p class="e">Bugün için görev yok.</p>';
+  $('#snd').innerHTML=S.cfg.tts?IC.on:IC.off;
+}
+const save=()=>{['notes','items','todos','cfg'].forEach(k=>wr(k,S[k]));render()};
+function tab(i){
+  document.querySelectorAll('.v').forEach((e,n)=>e.classList.toggle('on',n===i));
+  document.querySelectorAll('#nav button').forEach((e,n)=>e.classList.toggle('on',n===i));
+}
+$('#nav').innerHTML=TABS.map((t,i)=>`<button data-a="tab" data-v="${i}">${t}</button>`).join('');
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const a=b.dataset.a,v=b.dataset.v,id=+v,f=(L)=>S[L].find(x=>x.id===id);
+  if(a==='tab')tab(+v);
+  else if(a==='sel'){sel=v;render()}
+  else if(a==='dn'){S.notes=S.notes.filter(x=>x.id!==id);save()}
+  else if(a==='xi'){S.items=S.items.filter(x=>x.id!==id);save()}
+  else if(a==='xt'){S.todos=S.todos.filter(x=>x.id!==id);save()}
+  else if(a==='di'){f('items').done=b.checked;save()}
+  else if(a==='dt'){f('todos').done=b.checked;save()}
+  else if(a==='sg')handle(b.textContent);
+});
+
+const on=(id,fn)=>$('#'+id).addEventListener('click',fn);
+on('mic',listen);
+on('snd',()=>{S.cfg.tts=!S.cfg.tts;if(!S.cfg.tts)speechSynthesis.cancel();wr('cfg',S.cfg);render()});
+const sendQ=()=>{const v=$('#qi').value;$('#qi').value='';tab(0);handle(v)};
+on('send',sendQ);$('#qi').addEventListener('keydown',e=>{if(e.key==='Enter')sendQ()});
+on('pomo',()=>{start(25*6e4,'Ders',{ms:5*6e4,label:'Mola'})});
+on('pstop',stop);
+on('na',()=>{const t=$('#ni').value.trim();if(!t)return;S.notes.unshift({id:Date.now(),ders:sel==='Hepsi'?'Diğer':sel,tip:$('#nt').value,text:t});$('#ni').value='';save()});
+on('ia',()=>{const n=$('#in').value.trim();if(!n)return;S.items.push({id:Date.now(),name:n,price:+$('#ip').value||0,done:false});$('#in').value=$('#ip').value='';save()});
+on('ta',()=>{const t=$('#ti').value.trim();if(!t)return;S.todos.push({id:Date.now(),text:t,done:false});$('#ti').value='';save()});
+on('clr',()=>{S.todos=S.todos.filter(x=>!x.done);save()});
+on('wipe',()=>{if(confirm('Tüm notlar, görevler ve ayarlar silinsin mi?')){localStorage.clear();location.reload()}});
+['prov','key','model'].forEach(k=>{$('#'+k).value=S.cfg[k];$('#'+k).addEventListener('input',e=>{S.cfg[k]=e.target.value.trim();wr('cfg',S.cfg)})});
+
+/* ---------- Karşılama ekranı ---------- */
+const IC={on:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>',off:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>'};
+function clock(){
+  const e=$('#clk');if(!e)return;const d=new Date();
+  e.textContent=d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+  $('#dt').textContent=d.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'});
+}
+function hero(){
+  const h=new Date().getHours(),g=h<5?'İyi geceler':h<12?'Günaydın':h<18?'İyi günler':'İyi akşamlar';
+  $('#chat').innerHTML=`<div id="hero"><div id="clk"></div><div id="dt"></div><p id="gr">${g}. Ne yapalım?</p><div id="sg">${['Pomodoro başlat','20 dakika zamanlayıcı kur','Yardım'].map(t=>`<button class="ch" data-a="sg">${t}</button>`).join('')}</div></div>`;
+  clock();
+}
+
+/* ---------- “Hey Özay” uyandırma (uygulama ve ekran açıkken) ---------- */
+let wake=rd('wake',false),wrec=null,armed=0,lock=null;
+const WK=/(?:h[ea]y\s*)?[oö]z[aeı]y/;
+function wakeLoop(){
+  if(!wake||!SR||rec||wrec)return;
+  const w=wrec=new SR();w.lang='tr-TR';w.continuous=true;w.interimResults=false;
+  w.onresult=e=>{
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      if(!e.results[i].isFinal)continue;
+      const t=e.results[i][0].transcript.trim(),m=low(t).match(WK);
+      if(m){
+        const cmd=t.slice(m.index+m[0].length).replace(/^[\s,.:!?]+/,'');
+        if(cmd)handle(cmd);
+        else{armed=Date.now();beep();st='Dinliyorum…';pill();setTimeout(()=>{if(st==='Dinliyorum…'){st='';pill()}},8000)}
+      }else if(Date.now()-armed<8000){armed=0;st='';handle(t)}
+    }
+  };
+  w.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){setWake(false);say('Mikrofon izni yok. İzin verip tekrar aç.','s')}};
+  w.onend=()=>{wrec=null;setTimeout(wakeLoop,400)};
+  try{w.start()}catch(e){wrec=null}
+}
+async function setWake(v){
+  wake=v;wr('wake',v);$('#wk').checked=v;
+  if(v){
+    if(!SR){wake=false;$('#wk').checked=false;return say('Bu tarayıcı ses tanımayı desteklemiyor. Chrome kullan.','s')}
+    try{lock=await navigator.wakeLock.request('screen')}catch(e){}
+    wakeLoop();tab(0);say('“Hey Özay” dinleme açık. Ekran açık kalır. Kilitlersen ya da uygulamadan çıkarsan durur.','s');
+  }else{wrec&&wrec.stop();lock&&lock.release().catch(()=>{});lock=null}
+  pill();
+}
+$('#pill').addEventListener('click',()=>setWake(!wake));
+$('#wk').addEventListener('change',e=>setWake(e.target.checked));
+document.addEventListener('visibilitychange',async()=>{
+  if(document.visibilityState==='visible'&&wake){try{lock=await navigator.wakeLock.request('screen')}catch(e){}wakeLoop()}
+});
+
+/* ---------- PWA ve açılış ---------- */
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+tab(0);render();pill();hero();
+$('#wk').checked=wake;
+if(wake){navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{});wakeLoop()}
+</script>
+</body>
+</html>
