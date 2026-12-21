@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,12 +19,6 @@ html,body{height:100%;background:#000;color:var(--t);font:400 15px/1.45 'Samsung
 #pill.on{border-color:rgba(138,216,255,.45);box-shadow:0 0 24px -6px var(--a)}
 #pill.on i{background:var(--a);box-shadow:0 0 8px var(--a);animation:p 1.4s infinite}
 @keyframes p{50%{opacity:.3}}
-nav{display:flex;justify-content:center;gap:22px;padding:14px 12px 2px}
-nav button{background:none;border:0;color:var(--m);padding:6px 2px 12px;font:inherit;font-size:14px;position:relative;transition:color .3s}
-nav button.on{color:var(--t)}
-nav button.on::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--a);box-shadow:0 0 8px var(--a)}
-main{flex:1;overflow-y:auto;padding:8px 16px 16px;scrollbar-width:none}
-.v{display:none}.v.on{display:block}
 #hero{padding:5vh 4px 0;text-align:center}
 #clk{font-size:76px;font-weight:200;letter-spacing:-.04em;line-height:1}
 #dt{margin-top:10px;color:var(--m);font-size:14px}
@@ -60,9 +54,6 @@ small{color:var(--m)}
 #chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
 .ch{flex:none;background:var(--g);border:1px solid var(--b);color:var(--t);border-radius:99px;padding:8px 16px;font:inherit;font-size:14px;transition:.25s}
 .ch.on{background:rgba(138,216,255,.16);border-color:rgba(138,216,255,.5);color:var(--a)}
-#dock{display:grid;grid-template-columns:1fr 84px 1fr;gap:8px;align-items:center;padding:10px 14px 14px;background:linear-gradient(0deg,#000 65%,transparent)}
-#dock input{border-radius:99px;padding:12px 16px}
-#dock .r{display:flex;gap:6px;justify-content:flex-end}
 .ic{width:44px;height:44px;border-radius:50%;background:var(--g);border:1px solid var(--b);color:var(--t);display:grid;place-items:center}
 .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #mic{width:76px;height:76px;border-radius:50%;border:0;justify-self:center;background:radial-gradient(circle at 35% 30%,#d9f3ff,var(--a) 45%,var(--a2));display:grid;place-items:center;position:relative;box-shadow:0 0 44px -6px rgba(138,216,255,.55),inset 0 1px 1px rgba(255,255,255,.6);transition:transform .2s}
@@ -72,13 +63,32 @@ small{color:var(--m)}
 #mic.l::after{animation-delay:.9s}
 @keyframes r{to{transform:scale(1.9);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#app{position:relative}
+#app::after{content:"";position:fixed;left:0;right:0;bottom:0;height:160px;background:linear-gradient(0deg,#000 25%,transparent);pointer-events:none;z-index:4}
+#pages{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+#pages::-webkit-scrollbar{display:none}
+.v{flex:none;width:100%;display:block;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;padding:12px 16px 190px;scrollbar-width:none}
+.gear{position:absolute;right:14px;top:calc(env(safe-area-inset-top) + 6px);width:38px;height:38px;border-radius:50%;background:none;border:0;color:var(--m);display:grid;place-items:center;z-index:3;transition:color .25s}
+.gear.on{color:var(--a)}
+.gear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#dock{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));height:68px;border-radius:99px;display:flex;align-items:center;justify-content:space-around;padding:0 8px;background:rgba(30,32,34,.68);border:1px solid rgba(255,255,255,.09);-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4);box-shadow:0 12px 40px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.07);z-index:5}
+#dock>button[data-a]{background:none;border:0;width:52px;height:52px;display:grid;place-items:center;color:#8f989d;transition:color .25s,transform .2s}
+#dock>button[data-a]:active{transform:scale(.88)}
+#dock>button[data-a].on{color:var(--a);filter:drop-shadow(0 0 8px rgba(138,216,255,.55))}
+#dock svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#mic{width:58px;height:58px;box-shadow:0 0 30px -4px rgba(138,216,255,.6),inset 0 1px 1px rgba(255,255,255,.6)}
+#mic svg{width:27px;height:27px;fill:#001622;stroke:none}
+#qbar{position:fixed;left:16px;right:16px;bottom:calc(98px + env(safe-area-inset-bottom));display:none;gap:8px;align-items:center;z-index:5}
+#qbar.show{display:flex}
+#qbar input,#qbar .ic{background:rgba(30,32,34,.72);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+#qbar input{border-radius:99px;padding:12px 18px}
 </style>
 </head>
 <body>
 <div id="app">
 <div id="pill"><i></i><span id="pt">Hazır</span></div>
-<nav id="nav"></nav>
-<main>
+<button class="gear" data-a="tab" data-v="4" aria-label="Ayarlar"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+<main id="pages">
 <section class="v on"><div id="chat"></div></section>
 
 <section class="v">
@@ -113,11 +123,14 @@ small{color:var(--m)}
 </section>
 </main>
 
-<div id="dock">
- <input id="qi" placeholder="Yaz…" enterkeyhint="send" autocomplete="off">
+<div id="qbar"><input id="qi" placeholder="Özay'a yaz…" enterkeyhint="send" autocomplete="off"><button class="ic" id="snd" aria-label="Sesli yanıt"></button><button class="ic" id="send" aria-label="Gönder"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+<nav id="dock">
+ <button data-a="tab" data-v="0" aria-label="Sohbet"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg></button>
+ <button data-a="tab" data-v="1" aria-label="Ders"><svg viewBox="0 0 24 24"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5v-15z"/><path d="M5 20.5A2.5 2.5 0 0 0 7.5 21H19"/></svg></button>
  <button id="mic" aria-label="Konuş"><svg viewBox="0 0 24 24"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4zm6-4a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-3.1A8 8 0 0 0 20 11z"/></svg></button>
- <div class="r"><button class="ic" id="snd" aria-label="Sesli yanıt"></button><button class="ic" id="send" aria-label="Gönder"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-</div>
+ <button data-a="tab" data-v="2" aria-label="Liste"><svg viewBox="0 0 24 24"><path d="M5.5 8h13l-1 12h-11l-1-12z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></button>
+ <button data-a="tab" data-v="3" aria-label="Görev"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg></button>
+</nav>
 </div>
 
 <script>
@@ -158,7 +171,7 @@ function say(t,w,link){
   $('#hero')?.remove();
   const d=document.createElement('div');d.className='m '+w;d.textContent=t;
   if(link){const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.textContent='Aç ↗';d.append(' ',a)}
-  $('#chat').append(d);d.scrollIntoView({block:'end'});
+  $('#chat').append(d);const pg=$('#chat').parentElement;pg.scrollTop=pg.scrollHeight;
 }
 function speak(t){
   if(!S.cfg.tts||!window.speechSynthesis)return;
@@ -280,11 +293,22 @@ function render(){
   $('#snd').innerHTML=S.cfg.tts?IC.on:IC.off;
 }
 const save=()=>{['notes','items','todos','cfg'].forEach(k=>wr(k,S[k]));render()};
-function tab(i){
-  document.querySelectorAll('.v').forEach((e,n)=>e.classList.toggle('on',n===i));
-  document.querySelectorAll('#nav button').forEach((e,n)=>e.classList.toggle('on',n===i));
+let cur=0,tgt=null;
+function mark(i){
+  cur=i;document.querySelectorAll('[data-a=tab]').forEach(b=>b.classList.toggle('on',+b.dataset.v===i));
+  $('#qbar').classList.toggle('show',i===0);
 }
-$('#nav').innerHTML=TABS.map((t,i)=>`<button data-a="tab" data-v="${i}">${t}</button>`).join('');
+function tab(i,smooth=true){
+  const p=$('#pages');
+  if(i!==cur){tgt=i;setTimeout(()=>tgt=null,700)}
+  mark(i);p.scrollTo({left:i*p.clientWidth,behavior:smooth?'smooth':'auto'});
+}
+$('#pages').addEventListener('scroll',()=>{
+  if(tgt!==null)return;
+  const p=$('#pages'),i=Math.round(p.scrollLeft/p.clientWidth);
+  if(i!==cur)mark(i);
+},{passive:true});
+addEventListener('resize',()=>{const p=$('#pages');p.scrollTo({left:cur*p.clientWidth,behavior:'auto'})});
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
@@ -364,7 +388,7 @@ document.addEventListener('visibilitychange',async()=>{
 
 /* ---------- PWA ve açılış ---------- */
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
-tab(0);render();pill();hero();
+tab(0,false);render();pill();hero();
 $('#wk').checked=wake;
 if(wake){navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{});wakeLoop()}
 </script>
