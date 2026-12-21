@@ -64,30 +64,46 @@ small{color:var(--m)}
 @keyframes r{to{transform:scale(1.9);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 #app{position:relative}
-#app::after{content:"";position:fixed;left:0;right:0;bottom:0;height:160px;background:linear-gradient(0deg,#000 25%,transparent);pointer-events:none;z-index:4}
-#pages{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
-#pages::-webkit-scrollbar{display:none}
-.v{flex:none;width:100%;display:block;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;padding:12px 16px 190px;scrollbar-width:none}
-.gear{position:absolute;right:14px;top:calc(env(safe-area-inset-top) + 6px);width:38px;height:38px;border-radius:50%;background:none;border:0;color:var(--m);display:grid;place-items:center;z-index:3;transition:color .25s}
-.gear.on{color:var(--a)}
-.gear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#dock{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));height:68px;border-radius:99px;display:flex;align-items:center;justify-content:space-around;padding:0 8px;background:rgba(30,32,34,.68);border:1px solid rgba(255,255,255,.09);-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4);box-shadow:0 12px 40px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.07);z-index:5}
-#dock>button[data-a]{background:none;border:0;width:52px;height:52px;display:grid;place-items:center;color:#8f989d;transition:color .25s,transform .2s}
-#dock>button[data-a]:active{transform:scale(.88)}
-#dock>button[data-a].on{color:var(--a);filter:drop-shadow(0 0 8px rgba(138,216,255,.55))}
-#dock svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#mic{width:58px;height:58px;box-shadow:0 0 30px -4px rgba(138,216,255,.6),inset 0 1px 1px rgba(255,255,255,.6)}
-#mic svg{width:27px;height:27px;fill:#001622;stroke:none}
-#qbar{position:fixed;left:16px;right:16px;bottom:calc(98px + env(safe-area-inset-bottom));display:none;gap:8px;align-items:center;z-index:5}
-#qbar.show{display:flex}
-#qbar input,#qbar .ic{background:rgba(30,32,34,.72);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
-#qbar input{border-radius:99px;padding:12px 18px}
+#top{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 4px}
+#top #pill{margin:0}
+.ib{width:42px;height:42px;flex:none;border-radius:50%;background:none;border:0;color:var(--t);display:grid;place-items:center}
+.ib svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#pages{flex:1;min-height:0;position:relative}
+.v{position:absolute;inset:0;display:none;overflow-y:auto;padding:8px 16px 24px;scrollbar-width:none}
+.v.on{display:block}
+#hero{text-align:left;padding:3vh 4px 0}
+#clk{font-size:64px}
+#gr{margin:5vh 0 16px;font-size:30px;font-weight:300;line-height:1.2;background:linear-gradient(90deg,#8ad8ff,#eef3f6);-webkit-background-clip:text;background-clip:text;color:transparent}
+#sg{justify-content:flex-start}
+#comp{display:none;padding:8px 12px 12px}
+#comp.show{display:block}
+#cbox{display:flex;align-items:center;gap:6px;background:#1a1b1d;border:1px solid var(--b);border-radius:30px;padding:6px 6px 6px 18px}
+#cbox input{border:0;background:none;border-radius:0;padding:10px 0}
+#cbox .ic{background:none;border:0}
+#mic{width:46px;height:46px;flex:none;box-shadow:0 0 22px -4px rgba(138,216,255,.55),inset 0 1px 1px rgba(255,255,255,.5)}
+#mic svg{width:22px;height:22px;fill:#001622;stroke:none}
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+#scrim.open{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;bottom:0;left:0;width:82%;max-width:340px;background:#0c0d0e;border-right:1px solid var(--b);border-radius:0 28px 28px 0;transform:translateX(-103%);transition:transform .28s ease;z-index:21;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 16px) 12px 16px;overflow-y:auto}
+#drawer.open{transform:none}
+.dh{font-size:22px;font-weight:300;padding:4px 10px 14px}
+.nc{display:flex;align-items:center;gap:10px;width:100%;background:rgba(138,216,255,.14);border:1px solid rgba(138,216,255,.25);color:var(--a);border-radius:99px;padding:12px 16px;font:inherit;font-weight:500;margin-bottom:10px}
+.nc svg,.dl svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dl{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;color:var(--t);padding:12px 10px;border-radius:14px;font:inherit;text-align:left}
+.dl.on{background:rgba(255,255,255,.07);color:var(--a)}
+.ds{margin:18px 10px 6px;color:var(--m);font-size:13px}
+.ci{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px}
+.ci span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ci.on{background:rgba(255,255,255,.07)}
 </style>
 </head>
 <body>
 <div id="app">
-<div id="pill"><i></i><span id="pt">Hazır</span></div>
-<button class="gear" data-a="tab" data-v="4" aria-label="Ayarlar"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+<header id="top">
+ <button class="ib" id="menu" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+ <div id="pill"><i></i><span id="pt">Hazır</span></div>
+ <button class="ib" id="newc" aria-label="Yeni sohbet"><svg viewBox="0 0 24 24"><path d="M12 20h8"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
+</header>
 <main id="pages">
 <section class="v on"><div id="chat"></div></section>
 
@@ -123,14 +139,19 @@ small{color:var(--m)}
 </section>
 </main>
 
-<div id="qbar"><input id="qi" placeholder="Özay'a yaz…" enterkeyhint="send" autocomplete="off"><button class="ic" id="snd" aria-label="Sesli yanıt"></button><button class="ic" id="send" aria-label="Gönder"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-<nav id="dock">
- <button data-a="tab" data-v="0" aria-label="Sohbet"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg></button>
- <button data-a="tab" data-v="1" aria-label="Ders"><svg viewBox="0 0 24 24"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5v-15z"/><path d="M5 20.5A2.5 2.5 0 0 0 7.5 21H19"/></svg></button>
- <button id="mic" aria-label="Konuş"><svg viewBox="0 0 24 24"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4zm6-4a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-3.1A8 8 0 0 0 20 11z"/></svg></button>
- <button data-a="tab" data-v="2" aria-label="Liste"><svg viewBox="0 0 24 24"><path d="M5.5 8h13l-1 12h-11l-1-12z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></button>
- <button data-a="tab" data-v="3" aria-label="Görev"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg></button>
-</nav>
+<div id="comp"><div id="cbox"><input id="qi" placeholder="Özay'a sor" enterkeyhint="send" autocomplete="off"><button class="ic" id="snd" aria-label="Sesli yanıt"></button><button id="mic" aria-label="Konuş"></button></div></div>
+<div id="scrim"></div>
+<aside id="drawer">
+ <div class="dh">Özay</div>
+ <button class="nc" id="newc2"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Yeni sohbet</button>
+ <button class="dl" data-a="tab" data-v="0"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>Sohbet</button>
+ <button class="dl" data-a="tab" data-v="1"><svg viewBox="0 0 24 24"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5v-15z"/><path d="M5 20.5A2.5 2.5 0 0 0 7.5 21H19"/></svg>Ders notları</button>
+ <button class="dl" data-a="tab" data-v="2"><svg viewBox="0 0 24 24"><path d="M5.5 8h13l-1 12h-11l-1-12z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>Alışveriş listesi</button>
+ <button class="dl" data-a="tab" data-v="3"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg>Görevler</button>
+ <button class="dl" data-a="tab" data-v="4"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Ayarlar</button>
+ <div class="ds">Son sohbetler</div>
+ <div id="clist"></div>
+</aside>
 </div>
 
 <script>
@@ -143,7 +164,7 @@ money=n=>n.toLocaleString('tr-TR')+' ₺',
 fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600);return(h?h+':':'')+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 
 const DERS=['Biyoloji','Felsefe','Edebiyat','Matematik','Diğer'],TABS=['Sohbet','Ders','Liste','Görev','Ayar'];
-const S={notes:rd('notes',[]),items:rd('items',[]),todos:rd('todos',[]),cfg:Object.assign({prov:'gemini',key:'',model:'',tts:true},rd('cfg',{}))};
+const S={chats:rd('chats',[]),notes:rd('notes',[]),items:rd('items',[]),todos:rd('todos',[]),cfg:Object.assign({prov:'gemini',key:'',model:'',tts:true},rd('cfg',{}))};
 let hist=[],st='',T=rd('timer',null),mode=rd('mode',''),sel='Hepsi',rec=null;
 
 /* ---------- Durum hapı ve zamanlayıcı ---------- */
@@ -167,11 +188,17 @@ function finish(){
 setInterval(()=>{if(T&&Date.now()>=T.end)finish();pill();clock()},500);
 
 /* ---------- Sohbet, ses ---------- */
-function say(t,w,link){
+function put(t,w,link){
   $('#hero')?.remove();
   const d=document.createElement('div');d.className='m '+w;d.textContent=t;
   if(link){const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.textContent='Aç ↗';d.append(' ',a)}
   $('#chat').append(d);const pg=$('#chat').parentElement;pg.scrollTop=pg.scrollHeight;
+}
+function say(t,w,link){
+  put(t,w,link);const c=cur();if(!c)return;
+  c.msgs.push({w,t,link});c.msgs=c.msgs.slice(-100);
+  if(w==='u'&&c.title==='Yeni sohbet')c.title=t.length>32?t.slice(0,32)+'…':t;
+  save();
 }
 function speak(t){
   if(!S.cfg.tts||!window.speechSynthesis)return;
@@ -249,7 +276,7 @@ function local(raw){
 const SYS='Sen samimi, kısa ve net konuşan Türkçe bir kişisel asistansın. En fazla 2-3 cümleyle cevap ver, giriş yapma, markdown kullanma.';
 async function ask(q){
   const{prov,key,model}=S.cfg;
-  hist.push({role:'user',text:q});hist=hist.slice(-7);
+  const c=cur();c.h=(c.h||[]).concat({role:'user',text:q}).slice(-7);const hist=c.h;
   try{
     let out,r,j;
     if(prov==='gemini'){
@@ -291,24 +318,39 @@ function render(){
     `<div class="c it"><input type="checkbox" ${i.done?'checked':''} data-a="dt" data-v="${i.id}"><div class="${i.done?'dn':''}">${esc(i.text)}</div><button class="x" data-a="xt" data-v="${i.id}">×</button></div>`).join('')
     ||'<p class="e">Bugün için görev yok.</p>';
   $('#snd').innerHTML=S.cfg.tts?IC.on:IC.off;
+  $('#clist').innerHTML=S.chats.filter(c=>c.msgs.length).map(c=>`<div class="ci${c.id===cid?' on':''}" data-a="oc" data-v="${c.id}"><span>${esc(c.title)}</span><button class="x" data-a="xc" data-v="${c.id}">×</button></div>`).join('')||'<small style="padding:0 10px">Henüz sohbet yok</small>';
 }
-const save=()=>{['notes','items','todos','cfg'].forEach(k=>wr(k,S[k]));render()};
-let cur=0,tgt=null;
-function mark(i){
-  cur=i;document.querySelectorAll('[data-a=tab]').forEach(b=>b.classList.toggle('on',+b.dataset.v===i));
-  $('#qbar').classList.toggle('show',i===0);
+const save=()=>{['chats','notes','items','todos','cfg'].forEach(k=>wr(k,S[k]));render()};
+let cid=rd('cid',0);
+const cur=()=>S.chats.find(c=>c.id===cid);
+const GO={mic:'<svg viewBox="0 0 24 24"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4zm6-4a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-3.1A8 8 0 0 0 20 11z"/></svg>',send:'<svg viewBox="0 0 24 24"><path d="M3.4 20.4l17.4-8.4L3.4 3.6l-.1 6.5 12.5 1.9-12.5 1.9z"/></svg>'};
+const updGo=()=>{$('#mic').innerHTML=$('#qi').value.trim()?GO.send:GO.mic};
+function dw(o){$('#drawer').classList.toggle('open',!!o);$('#scrim').classList.toggle('open',!!o)}
+function tab(i){
+  dw(0);
+  document.querySelectorAll('.v').forEach((e,n)=>e.classList.toggle('on',n===i));
+  document.querySelectorAll('#drawer [data-a=tab]').forEach(b=>b.classList.toggle('on',+b.dataset.v===i));
+  $('#comp').classList.toggle('show',i===0);
 }
-function tab(i,smooth=true){
-  const p=$('#pages');
-  if(i!==cur){tgt=i;setTimeout(()=>tgt=null,700)}
-  mark(i);p.scrollTo({left:i*p.clientWidth,behavior:smooth?'smooth':'auto'});
+function mk(){
+  const c={id:Date.now(),title:'Yeni sohbet',msgs:[],h:[]};
+  S.chats=S.chats.filter(x=>x.msgs.length);S.chats.unshift(c);S.chats=S.chats.slice(0,30);
+  cid=c.id;wr('cid',cid);
 }
-$('#pages').addEventListener('scroll',()=>{
-  if(tgt!==null)return;
-  const p=$('#pages'),i=Math.round(p.scrollLeft/p.clientWidth);
-  if(i!==cur)mark(i);
+function showChat(){
+  const c=cur();$('#chat').innerHTML='';
+  if(!c||!c.msgs.length)hero();else c.msgs.forEach(m=>put(m.t,m.w,m.link));
+  render();
+}
+function newChat(){const c=cur();if(!(c&&!c.msgs.length))mk();tab(0);showChat()}
+function openChat(id){S.chats=S.chats.filter(x=>x.msgs.length||x.id===id);cid=id;wr('cid',id);tab(0);showChat()}
+let tx=0,ty=0;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6)return;
+  if(dx>0&&tx<40)dw(1);else if(dx<0&&$('#drawer').classList.contains('open'))dw(0);
 },{passive:true});
-addEventListener('resize',()=>{const p=$('#pages');p.scrollTo({left:cur*p.clientWidth,behavior:'auto'})});
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
@@ -321,13 +363,17 @@ document.addEventListener('click',e=>{
   else if(a==='di'){f('items').done=b.checked;save()}
   else if(a==='dt'){f('todos').done=b.checked;save()}
   else if(a==='sg')handle(b.textContent);
+  else if(a==='oc')openChat(id);
+  else if(a==='xc'){S.chats=S.chats.filter(x=>x.id!==id);if(id===cid){mk();showChat()}save()}
 });
 
 const on=(id,fn)=>$('#'+id).addEventListener('click',fn);
-on('mic',listen);
+on('mic',()=>$('#qi').value.trim()?sendQ():listen());
+on('menu',()=>dw(1));on('scrim',()=>dw(0));on('newc',newChat);on('newc2',newChat);
+$('#qi').addEventListener('input',updGo);
 on('snd',()=>{S.cfg.tts=!S.cfg.tts;if(!S.cfg.tts)speechSynthesis.cancel();wr('cfg',S.cfg);render()});
-const sendQ=()=>{const v=$('#qi').value;$('#qi').value='';tab(0);handle(v)};
-on('send',sendQ);$('#qi').addEventListener('keydown',e=>{if(e.key==='Enter')sendQ()});
+const sendQ=()=>{const v=$('#qi').value;$('#qi').value='';updGo();tab(0);handle(v)};
+$('#qi').addEventListener('keydown',e=>{if(e.key==='Enter')sendQ()});
 on('pomo',()=>{start(25*6e4,'Ders',{ms:5*6e4,label:'Mola'})});
 on('pstop',stop);
 on('na',()=>{const t=$('#ni').value.trim();if(!t)return;S.notes.unshift({id:Date.now(),ders:sel==='Hepsi'?'Diğer':sel,tip:$('#nt').value,text:t});$('#ni').value='';save()});
@@ -388,7 +434,7 @@ document.addEventListener('visibilitychange',async()=>{
 
 /* ---------- PWA ve açılış ---------- */
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
-tab(0,false);render();pill();hero();
+if(!cur())mk();tab(0);showChat();updGo();pill();
 $('#wk').checked=wake;
 if(wake){navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{});wakeLoop()}
 </script>
