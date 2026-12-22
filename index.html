@@ -204,6 +204,9 @@ small{color:var(--m)}
 #livebtn{color:var(--a)}
 #livebtn:active{background:rgba(138,216,255,.14)}
 #vmode{position:fixed;inset:0;z-index:90;background:radial-gradient(circle at 50% 42%,rgba(22,55,78,.42) 0%,#000 68%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 18px) 22px calc(env(safe-area-inset-bottom) + 28px);opacity:0;pointer-events:none;transition:opacity .28s ease}
+html,body{overscroll-behavior:none}
+#vmode{overscroll-behavior:none;touch-action:none}
+#vmode button{touch-action:manipulation}
 #vmode.open{opacity:1;pointer-events:auto}
 #vm-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;transition:opacity .28s ease;z-index:0}
 #vmode.cam-on #vm-vid{opacity:1}
@@ -214,10 +217,19 @@ small{color:var(--m)}
 #vmode.cam-on #vm-mid{justify-content:flex-end;padding-bottom:18px;gap:14px}
 #vmode.cam-on #vm-orb-btn{width:76px;height:76px}
 #vmode.cam-on #vm-core{width:62px;height:62px}
-#vmode.cam-on #vm-sub{background:rgba(0,0,0,.46);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:8px 14px;border-radius:14px;color:#f3f6fb}
+#vmode.cam-on #vm-sub{background:rgba(0,0,0,.46);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:6px 12px;border-radius:12px;color:#e6eef8}
+#vm-ans{display:none;width:100%;max-width:420px;background:rgba(12,15,22,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(138,216,255,.32);border-radius:16px;padding:12px 14px;color:#f4f7fc;font-size:14.5px;line-height:1.45;text-align:left;max-height:28vh;max-height:28dvh;overflow-y:auto;box-shadow:0 8px 28px rgba(0,0,0,.42)}
+#vm-ans.show{display:block}
+#vm-ans-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;font-size:11.5px;font-weight:600;color:var(--a);letter-spacing:.2px}
+#vm-ans-acts{display:flex;align-items:center;gap:6px}
+#vm-ans-spk{border:0;background:rgba(138,216,255,.14);color:var(--a);height:24px;padding:0 8px;border-radius:99px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+#vm-ans-spk svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#vm-ans-x{border:0;background:rgba(255,255,255,.08);color:var(--m);width:22px;height:22px;border-radius:50%;font-size:14px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}
+#vm-ans-txt{white-space:pre-wrap;word-break:break-word}
 .vm-b.on{background:rgba(138,216,255,.22);border-color:rgba(138,216,255,.55);color:var(--a)}
 #vm-flip{display:none}
 #vmode.cam-on #vm-flip{display:grid}
+#vmode.cam-flash #vm-scrim{background:rgba(138,216,255,.28);transition:none}
 #vm-top{display:flex;align-items:center;gap:8px;padding:7px 16px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:13px;color:var(--t)}
 #vm-top i{width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 8px var(--a)}
 #vmode.offline #vm-top i{background:#fbbf24;box-shadow:0 0 8px #fbbf24}
@@ -289,6 +301,12 @@ select.oz-native{display:none!important}
 .oz-sel{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0;max-width:100%;min-height:42px;padding:10px 13px;border-radius:14px;background:var(--g);border:1px solid var(--b);color:var(--t);font-size:14.5px;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
 .oz-sel:active{transform:scale(.985);background:rgba(255,255,255,.1)}
 .oz-sel span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.abt-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.abt-ver{font-size:11.5px;font-weight:600;color:var(--a);background:rgba(138,216,255,.12);border:1px solid rgba(138,216,255,.24);padding:2px 9px;border-radius:99px}
+.abt-list{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:13px;color:var(--m);line-height:1.45}
+.abt-list li{display:flex;gap:7px}
+.abt-list li i{color:var(--a);font-style:normal;flex:none}
+.abt-ft{margin-top:10px;padding-top:9px;border-top:1px solid var(--b);font-size:12px;color:var(--m);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .oz-sel svg{width:16px;height:16px;flex:none;stroke:var(--m);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #oz-pick{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:flex-end;justify-content:center}
 #oz-pick.open{display:flex}
@@ -454,6 +472,16 @@ select.oz-native{display:none!important}
    </div>
   </div>
   <button class="b g" id="wipe">Tüm verileri sil</button>
+  <div class="c set" style="margin-top:12px">
+   <div class="abt-hd"><b>Özay Hakkında</b><span class="abt-ver">v6.1</span></div>
+   <ul class="abt-list">
+    <li><i>•</i><span><b>Sesli dinleme:</b> Her cevabın altındaki hoparlöre dokun; okunurken mesajın üstüne basınca duraklar, tekrar basınca devam eder.</span></li>
+    <li><i>•</i><span><b>Canlı kamera:</b> Sesli modda kamerayı açıp sorabilir, cevabı karttaki Dinle butonuyla tekrar dinleyebilirsin.</span></li>
+    <li><i>•</i><span><b>Hızlı işlemler:</b> Mesaja basılı tutarak kopyala, düzenle veya metin seç; sağa kaydırarak menüyü aç.</span></li>
+    <li><i>•</i><span><b>Çevrimdışı araçlar:</b> Ders programı, ödev hatırlatıcı, Pomodoro, notlar ve alışveriş listesi internetsiz çalışır.</span></li>
+   </ul>
+   <div class="abt-ft"><span>Emir tarafından geliştirildi</span><span>Özay Kişisel Asistan</span></div>
+  </div>
  </div>
  <div class="spane" id="sp1">
   <p style="margin:0 4px 12px"><small>İstediğin yazı tipine dokun; tüm uygulamada anında uygulanır.</small></p>
@@ -510,6 +538,10 @@ select.oz-native{display:none!important}
    <div id="vm-ring"></div>
    <div id="vm-core"><img id="vm-img" alt="" style="display:none"></div>
   </button>
+  <div id="vm-ans" aria-live="polite">
+   <div id="vm-ans-hd"><span>Özay'ın cevabı</span><div id="vm-ans-acts"><button id="vm-ans-spk" type="button" aria-label="Cevabı sesli dinle"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><span>Dinle</span></button><button id="vm-ans-x" type="button" aria-label="Cevabı kapat">×</button></div></div>
+   <div id="vm-ans-txt"></div>
+  </div>
   <div>
    <div id="vm-state">Hazır</div>
    <div id="vm-sub">Konuşmaya başlamak için dokun</div>
@@ -546,7 +578,7 @@ select.oz-native{display:none!important}
   <div id="ozp-list" class="ozp-list"></div>
  </div>
 </div>
-<div id="ozay-auth" role="dialog aria-modal="true" aria-label="Özay Giriş">
+<div id="ozay-auth" role="dialog" aria-modal="true" aria-label="Özay Giriş">
  <div class="oa-card">
   <img id="oa-logo" class="oa-logo" alt="Özay">
   <div class="oa-title">Özay'a Hoş Geldin</div>
@@ -566,7 +598,7 @@ select.oz-native{display:none!important}
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <aside id="drawer">
- <div class="dh">Özay <small style="font-size:11px;font-weight:400;color:var(--m);margin-left:4px">v5.2</small></div>
+ <div class="dh">Özay <small style="font-size:11px;font-weight:400;color:var(--m);margin-left:4px">v6.1</small></div>
  <button class="nc" id="newc2"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Yeni sohbet</button>
  <button class="dl" data-a="tab" data-v="0"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>Sohbet</button>
  <button class="dl" data-a="tab" data-v="1"><svg viewBox="0 0 24 24"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5v-15z"/><path d="M5 20.5A2.5 2.5 0 0 0 7.5 21H19"/></svg>Ders notları</button>
@@ -1059,7 +1091,7 @@ function vmSet(state,sub){
   el.classList.remove('listening','thinking','speaking','paused');
   el.classList.add(state);
   el.classList.toggle('offline',!navigator.onLine);
-  $('#vm-badge').textContent=navigator.onLine?'Özay Sesli Asistan':'Özay · Çevrimdışı Sesli Mod';
+  $('#vm-badge').textContent=!navigator.onLine?'Özay · Çevrimdışı Sesli Mod':(vmCamOn?'Özay Canlı Kamera':'Özay Sesli Asistan');
   const labels={listening:'Dinliyorum…',thinking:'Düşünüyor…',speaking:'Konuşuyor…',paused:'Duraklatıldı'};
   $('#vm-state').textContent=labels[state]||'Hazır';
   if(sub!==undefined)$('#vm-sub').textContent=sub;
@@ -1070,7 +1102,12 @@ const PLY_IC='<svg viewBox="0 0 24 24"><path d="M7.5 5.5l11 6.5-11 6.5z" fill="c
 let curAudio=null,curSrc=null,ttsCtx=null,speakSeq=0,activeSpkBtn=null,activeSpkMsg=null,ozUtt=null;
 let ttsPaused=false,ttsMode=null,localFull='',localPos=0,localSeq=0,pauseWaitResolve=null;
 const ttsCache=new Map();
+let ttsPrimed=false;
 function unlockAudioCtx(){
+  if(!ttsPrimed&&window.speechSynthesis){
+    ttsPrimed=true;
+    try{const z=new SpeechSynthesisUtterance(' ');z.lang='tr-TR';z.volume=0;speechSynthesis.speak(z)}catch(e){}
+  }
   const AC=window.AudioContext||window.webkitAudioContext;
   if(!AC)return null;
   if(!ttsCtx)ttsCtx=new AC();
@@ -1079,15 +1116,16 @@ function unlockAudioCtx(){
 }
 function setSpkUi(state){
   if(!activeSpkBtn)return;
+  const isAns=activeSpkBtn.id==='vm-ans-spk';
   activeSpkBtn.classList.remove('on','busy','paused');
   if(state==='busy'){
-    activeSpkBtn.classList.add('busy');activeSpkBtn.innerHTML=PAU_IC;activeSpkBtn.setAttribute('aria-label','Duraklat');
+    activeSpkBtn.classList.add('busy');activeSpkBtn.innerHTML=isAns?PAU_IC+'<span>Hazırlanıyor</span>':PAU_IC;activeSpkBtn.setAttribute('aria-label','Duraklat');
   }else if(state==='play'){
-    activeSpkBtn.classList.add('on');activeSpkBtn.innerHTML=PAU_IC;activeSpkBtn.setAttribute('aria-label','Duraklat');
+    activeSpkBtn.classList.add('on');activeSpkBtn.innerHTML=isAns?PAU_IC+'<span>Duraklat</span>':PAU_IC;activeSpkBtn.setAttribute('aria-label','Duraklat');
   }else if(state==='pause'){
-    activeSpkBtn.classList.add('paused');activeSpkBtn.innerHTML=PLY_IC;activeSpkBtn.setAttribute('aria-label','Devam et');
+    activeSpkBtn.classList.add('paused');activeSpkBtn.innerHTML=isAns?PLY_IC+'<span>Devam et</span>':PLY_IC;activeSpkBtn.setAttribute('aria-label','Devam et');
   }else{
-    activeSpkBtn.innerHTML=SPK_IC;activeSpkBtn.setAttribute('aria-label','Sesli dinle');
+    activeSpkBtn.innerHTML=isAns?SPK_IC+'<span>Dinle</span>':SPK_IC;activeSpkBtn.setAttribute('aria-label','Sesli dinle');
   }
 }
 function clearSpkBtn(){
@@ -1147,17 +1185,32 @@ function splitSpeechChunks(text){
   if(cur.trim())chunks.push(cur.trim());
   return chunks.length?chunks:[text];
 }
-function bestTrVoice(){
+let aiTtsCooldownUntil=0;
+function voiceMeta(pref){
+  const p=pref||S.cfg.ttsVoice||'ai:Kore';
+  if(p==='ai:Charon')return{male:true,pitch:0.80};
+  if(p==='ai:Puck')return{male:true,pitch:0.92};
+  if(p==='ai:Aoede')return{male:false,pitch:1.10};
+  if(p==='ai:Kore')return{male:false,pitch:1.02};
+  return{male:false,pitch:1.0};
+}
+function bestTrVoice(pref){
   const vs=(window.speechSynthesis?.getVoices()||[]).filter(v=>/^tr/i.test(v.lang));
   if(!vs.length)return null;
+  const wantMale=voiceMeta(pref).male;
   const score=v=>{
     const n=(v.name+' '+(v.voiceURI||'')).toLowerCase();
     let s=0;
-    if(/google/.test(n))s+=50;
-    if(/network|neural|natural|wavenet|online/.test(n))s+=40;
+    if(/google/.test(n))s+=45;
+    if(/network|neural|natural|wavenet|online/.test(n))s+=35;
     if(/tr-tr/.test(v.lang.toLowerCase()))s+=10;
-    if(/espeak|samsung|legacy/.test(n))s-=25;
-    if(!v.localService)s+=15;
+    if(/espeak|legacy/.test(n))s-=25;
+    if(!v.localService)s+=12;
+    const isMale=/mfm|cfs|tmc|male|erkek|tolga|cem|emre|mehmet|ahmet/.test(n);
+    const isFemale=/ama|efu|female|kadin|kadın|yelda|filiz|eda|ayse/.test(n);
+    if(wantMale&&isMale)s+=70;
+    if(!wantMale&&isFemale)s+=45;
+    if(wantMale&&isFemale)s-=35;
     return s;
   };
   return vs.slice().sort((a,b)=>score(b)-score(a))[0];
@@ -1174,13 +1227,23 @@ function pcmToWavUrl(b64,rate=24000){
   return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}));
 }
 async function fetchAiAudio(chunk,vName,key){
+  if(Date.now()<aiTtsCooldownUntil)return null;
   const ck=vName+'|'+chunk;
   if(ttsCache.has(ck))return ttsCache.get(ck);
-  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${encodeURIComponent(key)}`,{
-    method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({contents:[{parts:[{text:'Doğal, akıcı ve sıcak bir Türkçe ile oku: '+chunk}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:vName}}}}})
-  });
-  if(!r.ok)return null;
+  const ac=typeof AbortController!=='undefined'?new AbortController():null;
+  const tm=ac?setTimeout(()=>ac.abort(),4500):null;
+  let r;
+  try{
+    r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${encodeURIComponent(key)}`,{
+      method:'POST',headers:{'Content-Type':'application/json'},signal:ac?ac.signal:undefined,
+      body:JSON.stringify({contents:[{parts:[{text:chunk}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:vName}}}}})
+    });
+  }catch(e){if(tm)clearTimeout(tm);return null}
+  if(tm)clearTimeout(tm);
+  if(!r.ok){
+    if(r.status===429||r.status===404||r.status===403)aiTtsCooldownUntil=Date.now()+35000;
+    return null;
+  }
   const j=await r.json();
   const part=j.candidates?.[0]?.content?.parts?.find(p=>p.inlineData&&p.inlineData.data);
   if(!part)return null;
@@ -1230,29 +1293,53 @@ function playChunkHtmlAudio(res,pbRate,mySeq){
     try{await au.play()}catch(e){if(url.startsWith('blob:'))URL.revokeObjectURL(url);if(curAudio===au)curAudio=null;resolve(false)}
   });
 }
-function startLocalUtt(text,mySeq){
+function startLocalUtt(text,mySeq,safeRetry){
   const lSeq=++localSeq;
   const basePos=localPos;
+  const t0=Date.now();
   ttsMode='local';
   setSpkUi('play');
   const u=new SpeechSynthesisUtterance(text);
+  const vm=voiceMeta(S.cfg.ttsVoice);
   u.lang='tr-TR';
   u.rate=Math.max(0.7,Math.min(1.5,parseFloat(S.cfg.ttsRate||'1.05')||1.05));
-  const v=bestTrVoice();if(v)u.voice=v;
+  const v=safeRetry?null:bestTrVoice(S.cfg.ttsVoice);
+  if(v){
+    u.voice=v;
+    u.pitch=/network|neural|online/i.test((v.name||'')+(v.voiceURI||''))?1.0:vm.pitch;
+  }else{
+    u.pitch=safeRetry?1.0:vm.pitch;
+  }
   ozUtt=u;
   if(vmodeOpen)vmSet('speaking');
   u.onboundary=e=>{if(lSeq===localSeq&&typeof e.charIndex==='number')localPos=basePos+e.charIndex};
   u.onend=()=>{
-    if(lSeq===localSeq&&mySeq===speakSeq&&!ttsPaused){
-      ozUtt=null;clearSpkBtn();
-      if(vmodeOpen&&!vmPaused)setTimeout(()=>{if(vmodeOpen&&!vmPaused)vmListen()},350);
+    if(lSeq!==localSeq||mySeq!==speakSeq||ttsPaused)return;
+    const dur=Date.now()-t0;
+    if(!safeRetry&&dur<450&&text.length>20){
+      setTimeout(()=>{if(mySeq===speakSeq&&!ttsPaused)startLocalUtt(text,mySeq,true)},80);
+      return;
+    }
+    ozUtt=null;clearSpkBtn();
+    if(vmodeOpen&&!vmPaused){
+      if(vmCamOn){
+        vmPaused=true;vmSet('paused','Tekrar sormak için mikrofona dokun');
+      }else if(safeRetry&&dur<400&&text.length>20){
+        vmPaused=true;vmSet('paused');
+        toast("Cihaz sesi çalınamadı · Ayarlar'dan Doğal AI sesi seç");
+      }else{
+        setTimeout(()=>{if(vmodeOpen&&!vmPaused)vmListen(true)},1000);
+      }
     }
   };
   u.onerror=()=>{
-    if(lSeq===localSeq&&mySeq===speakSeq&&!ttsPaused){
-      ozUtt=null;clearSpkBtn();
-      if(vmodeOpen&&!vmPaused)vmSet('paused','Konuşmak için dokun');
+    if(lSeq!==localSeq||mySeq!==speakSeq||ttsPaused)return;
+    if(!safeRetry){
+      setTimeout(()=>{if(mySeq===speakSeq&&!ttsPaused)startLocalUtt(text,mySeq,true)},80);
+      return;
     }
+    ozUtt=null;clearSpkBtn();
+    if(vmodeOpen&&!vmPaused)vmSet('paused','Konuşmak için dokun');
   };
   try{speechSynthesis.resume()}catch(e){}
   speechSynthesis.speak(u);
@@ -1272,7 +1359,12 @@ function speakLocal(clean,mySeq,hadManualTap,wasBusy){
 async function speak(t,opts){
   const force=!!(opts&&opts.force);
   const clean=plainForSpeech(t);
-  if(vmodeOpen)$('#vm-sub').textContent=clean.length>260?clean.slice(0,260)+'…':clean;
+  if(vmodeOpen&&clean){
+    lastVmAns=clean;
+    const ans=$('#vm-ans'),at=$('#vm-ans-txt');
+    if(ans&&at){at.textContent=clean;ans.classList.add('show')}
+    $('#vm-sub').textContent=clean.length>120?clean.slice(0,120)+'…':clean;
+  }
   if(!S.cfg.tts&&!vmodeOpen&&!force){
     if(vmodeOpen&&!vmPaused)setTimeout(()=>{if(vmodeOpen&&!vmPaused)vmListen()},700);
     return;
@@ -1309,7 +1401,7 @@ async function speak(t,opts){
         if(!ok&&i===0)break;
         if(i===chunks.length-1){
           clearSpkBtn();
-          if(vmodeOpen&&!vmPaused)setTimeout(()=>{if(vmodeOpen&&!vmPaused)vmListen()},350);
+          if(vmodeOpen&&!vmPaused){if(vmCamOn){vmPaused=true;vmSet('paused','Tekrar sormak için mikrofona dokun')}else{setTimeout(()=>{if(vmodeOpen&&!vmPaused)vmListen(true)},1000)}}
           return;
         }
       }
@@ -1359,16 +1451,25 @@ function listen(){
   };
   rec.start();
 }
-function vmListen(){
+function vmListen(keepSub){
   if(!vmodeOpen)return;
   if(!SR){toast('Bu tarayıcı ses tanımayı desteklemiyor.');closeVmode();return}
   if(rec){try{rec.stop()}catch(e){}return}
   wrec&&wrec.stop();
   stopSpeak();
   vmPaused=false;
-  let sent=false,lastTxt='';
+  let sent=false,lastTxt='',silT=null;
+  const fire=q=>{
+    q=(q||'').trim();
+    if(sent||q.length<2)return;
+    sent=true;clearTimeout(silT);silT=null;
+    try{rec&&rec.stop()}catch(err){}
+    const frame=vmCamOn?vmCaptureFrame():null;
+    vmSet('thinking',frame?'📷 Bakıyor…':q);
+    handle(q,frame,true);
+  };
   rec=new SR();rec.lang='tr-TR';rec.interimResults=true;
-  rec.onstart=()=>{vmSet('listening','Seni dinliyorum…')};
+  rec.onstart=()=>{vmSet('listening',keepSub?undefined:(vmCamOn?'Kamerayı gösterip konuş…':'Seni dinliyorum…'))};
   rec.onresult=e=>{
     let fin='',intm='';
     for(let i=0;i<e.results.length;i++){
@@ -1376,27 +1477,26 @@ function vmListen(){
       if(e.results[i].isFinal)fin+=tr;else intm+=tr;
     }
     const live=(fin+intm).trim();
-    if(live){lastTxt=live;$('#vm-sub').textContent=live}
-    if(fin.trim()&&!sent){
-      sent=true;const q=fin.trim();
-      try{rec.stop()}catch(err){}
-      const frame=vmCamOn?vmCaptureFrame():null;
-      vmSet('thinking',frame?'📷 '+q:q);
-      handle(q,frame,true);
+    if(live){
+      lastTxt=live;$('#vm-sub').textContent=live;
+      clearTimeout(silT);
+      silT=setTimeout(()=>{if(!sent&&lastTxt&&vmodeOpen)fire(lastTxt)},1000);
     }
+    if(fin.trim()&&!sent)fire(fin.trim());
   };
   rec.onerror=e=>{
+    clearTimeout(silT);
     if(e.error==='not-allowed'||e.error==='service-not-allowed'){toast('Mikrofon izni verilmedi.');closeVmode();return}
     if(vmodeOpen&&!sent){vmPaused=true;vmSet('paused','Ses duyulmadı — tekrar konuşmak için dokun')}
   };
   rec.onend=()=>{
-    rec=null;
-    if(!sent&&lastTxt&&vmodeOpen){const q=lastTxt;lastTxt='';const frame=vmCamOn?vmCaptureFrame():null;vmSet('thinking',frame?'📷 '+q:q);handle(q,frame,true)}
+    clearTimeout(silT);rec=null;
+    if(!sent&&lastTxt&&vmodeOpen){const q=lastTxt;lastTxt='';fire(q)}
     else if(!sent&&vmodeOpen&&!vmPaused){vmPaused=true;vmSet('paused','Konuşmak için dokun')}
   };
   try{rec.start()}catch(e){rec=null;vmPaused=true;vmSet('paused','Konuşmak için dokun')}
 }
-let vmCamStream=null,vmCamOn=false,vmFacing='environment';
+let vmCamStream=null,vmCamOn=false,vmFacing='environment',lastVmAns='';
 function stopVmCam(){
   vmCamOn=false;
   if(vmCamStream){try{vmCamStream.getTracks().forEach(t=>t.stop())}catch(e){}vmCamStream=null}
@@ -1445,12 +1545,27 @@ function flipVmCam(){
 function vmCaptureFrame(){
   const vid=$('#vm-vid');
   if(!vmCamOn||!vid||!vid.videoWidth||!vid.videoHeight)return null;
-  const maxW=768,sc=Math.min(1,maxW/vid.videoWidth);
+  const maxW=384,sc=Math.min(1,maxW/vid.videoWidth);
   const w=Math.max(1,Math.round(vid.videoWidth*sc)),h=Math.max(1,Math.round(vid.videoHeight*sc));
   const cv=document.createElement('canvas');cv.width=w;cv.height=h;
   const ctx=cv.getContext('2d');
   ctx.drawImage(vid,0,0,w,h);
-  const dataUrl=cv.toDataURL('image/jpeg',0.78);
+  try{
+    const id=ctx.getImageData(0,0,w,h),d=id.data;let lum=0,n=0;
+    for(let i=0;i<d.length;i+=32){lum+=(d[i]*0.3+d[i+1]*0.59+d[i+2]*0.11);n++}
+    if(n&&(lum/n)<78){
+      const gain=Math.min(1.75,105/Math.max(25,lum/n));
+      for(let i=0;i<d.length;i+=4){
+        d[i]=Math.min(255,d[i]*gain+12);
+        d[i+1]=Math.min(255,d[i+1]*gain+12);
+        d[i+2]=Math.min(255,d[i+2]*gain+12);
+      }
+      ctx.putImageData(id,0,0);
+    }
+  }catch(e){}
+  const dataUrl=cv.toDataURL('image/jpeg',0.58);
+  const vm=$('#vmode');
+  if(vm){vm.classList.add('cam-flash');setTimeout(()=>vm.classList.remove('cam-flash'),140)}
   return{isImg:true,name:'Canlı Kamera',mime:'image/jpeg',base64:dataUrl.split(',')[1],thumb:dataUrl};
 }
 async function openVmode(){
@@ -1460,6 +1575,7 @@ async function openVmode(){
   $('#vmode').classList.add('open');
   $('#vmode').setAttribute('aria-hidden','false');
   try{vmLock=await navigator.wakeLock.request('screen')}catch(e){}
+  try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('portrait')}catch(e){}
   vmListen();
 }
 function closeVmode(){
@@ -1468,6 +1584,8 @@ function closeVmode(){
   if(rec){try{rec.stop()}catch(e){}rec=null}
   stopSpeak();
   if(vmLock){vmLock.release().catch(()=>{});vmLock=null}
+  try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}
+  $('#vm-ans')?.classList.remove('show');
   $('#vmode').classList.remove('open','listening','thinking','speaking','paused');
   $('#vmode').setAttribute('aria-hidden','true');
   wakeLoop();
@@ -1755,13 +1873,13 @@ function unlockAdmin(){
     schedProfile='uni';wr('schedProfile','uni');
     sched=cloneSched();sEditIdx=-1;saveSched();
     toast('Özel ders programı yüklendi');
-    go('sched');
+    tab(5);
   }else if(h===HOME_HASH){
     $('#adm-pin').value='';
     schedProfile='default';wr('schedProfile','default');
     sched=cloneSched();sEditIdx=-1;saveSched();
     toast('A10C-İ programı yüklendi');
-    go('sched');
+    tab(5);
   }else{
     $('#adm-pin').value='';toast('Hatalı admin şifresi!');
   }
@@ -1817,7 +1935,8 @@ async function ask(q,att){
   const c=cur();
   const promptText=q||(att?.isImg?'Bu fotoğrafı incele ve açıkla.':'Bu dosyayı incele ve özetle.');
   const histEntry=att?.text?`${promptText}\n\n[Dosya: ${att.name}]\n${att.text}`:(att?`${promptText} [Ek: ${att.name}]`:promptText);
-  const prev=(c.h||[]).filter(h=>h&&h.text&&String(h.text).trim()).slice(-6).map(h=>({role:h.role,text:String(h.text).slice(0,1800)}));
+  const histLim=vmodeOpen?2:6;
+  const prev=(c.h||[]).filter(h=>h&&h.text&&String(h.text).trim()).slice(-histLim).map(h=>({role:h.role,text:String(h.text).slice(0,vmodeOpen?500:1800)}));
   const rawHist=prev.concat({role:'user',text:histEntry});
   const merged=[];
   for(const h of rawHist){
@@ -1837,7 +1956,11 @@ async function ask(q,att){
         return{role:h.role==='user'?'user':'model',parts};
       });
       const gModel=model||'gemini-3.5-flash-lite';
-      const gPayload={systemInstruction:{parts:[{text:liveSys()}]},contents,generationConfig:{maxOutputTokens:65536}};
+      const needsCtx=/ders|program|ödev|not|liste|görev|alışveriş|sınav|yarın|bugün|saat|tarih/i.test(promptText);
+      const fastSys='Sen Özay, hızlı ve samimi bir Türkçe sesli/kamera asistanısın. Gördüğünü veya soruyu en fazla 1-2 kısa, net konuşma cümlesiyle doğrudan cevapla; madde işareti, yıldız veya uzun giriş kullanma.';
+      const sysTxt=vmodeOpen?(needsCtx?(liveSys()+'\nCANLI MOD: En fazla 2 kısa cümleyle doğrudan cevap ver.'):fastSys):liveSys();
+      const gCfg=vmodeOpen?{maxOutputTokens:180,temperature:0.5}:{maxOutputTokens:65536};
+      const gPayload={systemInstruction:{parts:[{text:sysTxt}]},contents,generationConfig:gCfg};
       r=await fetchRetry(`https://generativelanguage.googleapis.com/v1beta/models/${gModel}:generateContent?key=${encodeURIComponent(key)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(gPayload)});
       rawBody=await r.text();
       try{j=JSON.parse(rawBody)}catch(pe){throw 'Sunucudan geçersiz yanıt geldi (HTTP '+r.status+')'}
@@ -2316,6 +2439,16 @@ on('vm-toggle',vmToggleAction);
 on('vm-close',closeVmode);
 on('vm-cam',toggleVmCam);
 on('vm-flip',flipVmCam);
+on('vm-ans-x',()=>{stopSpeak();$('#vm-ans')?.classList.remove('show')});
+on('vm-ans-spk',()=>{
+  const txt=lastVmAns||($('#vm-ans-txt')?.textContent||'').trim();
+  if(!txt)return;
+  unlockAudioCtx();
+  if(rec){try{rec.stop()}catch(e){}rec=null}
+  vmPaused=true;
+  if(activeSpkBtn&&activeSpkBtn.id==='vm-ans-spk'){togglePauseSpeak();return}
+  speak(txt,{force:true,btn:$('#vm-ans-spk')});
+});
 on('att-rm',clearAtt);
 $('#fi').addEventListener('change',e=>{pickFile(e.target.files[0]);e.target.value=''});
 $('#ci').addEventListener('change',e=>{pickFile(e.target.files[0]);e.target.value=''});
@@ -2352,7 +2485,7 @@ $('#ozp-list').addEventListener('click',e=>{
 $('#adm-pin').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();unlockAdmin()}});
 $('#tts-v').value=S.cfg.ttsVoice||'ai:Kore';
 $('#tts-r').value=String(S.cfg.ttsRate||'1.05');
-$('#tts-v').addEventListener('change',e=>{S.cfg.ttsVoice=e.target.value;wr('cfg',S.cfg);syncCustomSelect(e.target);toast('Asistan sesi güncellendi')});
+$('#tts-v').addEventListener('change',e=>{S.cfg.ttsVoice=e.target.value;aiTtsCooldownUntil=0;wr('cfg',S.cfg);syncCustomSelect(e.target);toast('Asistan sesi güncellendi');speak('Merhaba, ben Özay.',{force:true})});
 $('#tts-r').addEventListener('change',e=>{S.cfg.ttsRate=e.target.value;wr('cfg',S.cfg);syncCustomSelect(e.target);toast('Konuşma hızı güncellendi')});
 $('#oa-in').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submitAuth()}});
 on('copy-inv',()=>{
