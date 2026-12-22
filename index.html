@@ -416,7 +416,7 @@ small{color:var(--m)}
  <button class="dl" data-a="tab" data-v="1"><svg viewBox="0 0 24 24"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5v-15z"/><path d="M5 20.5A2.5 2.5 0 0 0 7.5 21H19"/></svg>Ders notları</button>
  <button class="dl" data-a="tab" data-v="5"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M8 2.8v3.2M16 2.8v3.2M3.5 9.5h17M8 13.5h3M13 13.5h3M8 17h5"/></svg>Ders programı</button>
  <button class="dl" data-a="tab" data-v="2"><svg viewBox="0 0 24 24"><path d="M5.5 8h13l-1 12h-11l-1-12z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>Alışveriş listesi</button>
- <button class="dl" data-a="tab" data-v="3"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg>Görevler</button>
+ <button class="dl" data-a="tab" data-v="3"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg>Görevler<i class="ydot s" id="gdot" style="display:none;margin-left:-6px"></i></button>
  <button class="dl" data-a="tab" data-v="4"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Ayarlar</button>
  <div class="ds">Son sohbetler</div>
  <div id="clist"></div>
@@ -1585,6 +1585,7 @@ function renderHw(){
     ||'<p class="e">Ödev yok. Ders, ödev ve teslim tarihini ekle.</p>';
   $('#hnote').style.display=hwCan()?'none':'';
   $('#hwdot').classList.toggle('show',S.hw.some(h=>!h.done));
+  $('#gdot').style.display=S.hw.some(h=>!h.done)?'':'none';
   const w=$('#swid');if(w)w.outerHTML=buildSchedWidget();
 }
 function hwCan(){return notifSupported()&&S.cfg.notif&&Notification.permission==='granted'}
