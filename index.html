@@ -437,7 +437,7 @@ select.oz-native{display:none!important}
 </section>
 <section class="v" id="v-sched">
  <div class="sc-foot" style="margin-top:2px">
-  <div><b style="font-size:16px">Ders Programı</b><br><small style="color:var(--m)">A10C-İ · Düzenlemek için derse dokun</small></div>
+  <div><b style="font-size:16px">Ders Programı</b><br><small id="sc-sub" style="color:var(--m)">A10C-İ · Düzenlemek için derse dokun</small></div>
   <button class="b g" id="sc-rst" type="button" style="padding:7px 11px;font-size:12px">Varsayılana dön</button>
  </div>
  <div class="chips" id="dchips" style="margin:10px 0 12px"></div>
@@ -539,7 +539,7 @@ select.oz-native{display:none!important}
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <aside id="drawer">
- <div class="dh">Özay <small style="font-size:11px;font-weight:400;color:var(--m);margin-left:4px">v4.8</small></div>
+ <div class="dh">Özay <small style="font-size:11px;font-weight:400;color:var(--m);margin-left:4px">v4.9</small></div>
  <button class="nc" id="newc2"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Yeni sohbet</button>
  <button class="dl" data-a="tab" data-v="0"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>Sohbet</button>
  <button class="dl" data-a="tab" data-v="1"><svg viewBox="0 0 24 24"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5v-15z"/><path d="M5 20.5A2.5 2.5 0 0 0 7.5 21H19"/></svg>Ders notları</button>
@@ -631,7 +631,39 @@ const DEF_SCHED={
     {time:'14:15-14:55',code:'TDE',tch:'Ç.ŞHN',room:'207'}
   ]
 };
-const cloneSched=()=>JSON.parse(JSON.stringify(DEF_SCHED));
+const UNI_SCHED={
+  'Pazartesi':[
+    {time:'09:30-10:20',code:'ENG203(2) · Academic English I',tch:'Öğr.Gör. Tuğba Dörterler',room:'MÜH-ORT-DERS-224'},
+    {time:'10:30-11:20',code:'ENG203(2) · Academic English I',tch:'Öğr.Gör. Tuğba Dörterler',room:'MÜH-ORT-DERS-224'},
+    {time:'11:30-12:20',code:'ENG203(2) · Academic English I',tch:'Öğr.Gör. Tuğba Dörterler',room:'MÜH-ORT-DERS-224'},
+    {time:'13:30-14:20',code:'EEE221(1) · Circuit Theory I',tch:'Doç.Dr. Hıdır Düzkaya',room:'MÜH-ELK205'},
+    {time:'14:30-15:20',code:'EEE221(1) · Circuit Theory I',tch:'Doç.Dr. Hıdır Düzkaya',room:'MÜH-ELK205'},
+    {time:'15:30-16:20',code:'EEE201(1) · Engineering Mathematics',tch:'Dr.Öğr.Üyesi İhsan Kanbaz',room:'MÜH-ELK202'},
+    {time:'16:30-17:20',code:'EEE201(1) · Engineering Mathematics',tch:'Dr.Öğr.Üyesi İhsan Kanbaz',room:'MÜH-ELK202'},
+    {time:'17:30-18:20',code:'EEE201(1) · Engineering Mathematics',tch:'Dr.Öğr.Üyesi İhsan Kanbaz',room:'MÜH-ELK202'}
+  ],
+  'Salı':[
+    {time:'10:30-11:20',code:'MAT201(1) · Diferansiyel Denklemler',tch:'Prof.Dr. Bayram Çekim',room:'MÜH-ELK208'},
+    {time:'11:30-12:20',code:'MAT201(1) · Diferansiyel Denklemler',tch:'Prof.Dr. Bayram Çekim',room:'MÜH-ELK208'},
+    {time:'21:30-22:20',code:'TUR101(5) · Türk Dili I',tch:'Öğr.Gör.Dr. Asuman Güneş Ulus',room:'UZAKTAN-1'},
+    {time:'22:30-23:20',code:'TUR101(5) · Türk Dili I',tch:'Öğr.Gör.Dr. Asuman Güneş Ulus',room:'UZAKTAN-1'}
+  ],
+  'Çarşamba':[
+    {time:'13:30-14:20',code:'EEE221(1) · Circuit Theory I',tch:'Doç.Dr. Hıdır Düzkaya',room:'MÜH-ELK205'},
+    {time:'14:30-15:20',code:'EEE221(1) · Circuit Theory I',tch:'Doç.Dr. Hıdır Düzkaya',room:'MÜH-ELK205'}
+  ],
+  'Perşembe':[
+    {time:'10:30-11:20',code:'MAT201(1) · Diferansiyel Denklemler',tch:'Prof.Dr. Bayram Çekim',room:'MÜH-ELK205'},
+    {time:'11:30-12:20',code:'MAT201(1) · Diferansiyel Denklemler',tch:'Prof.Dr. Bayram Çekim',room:'MÜH-ELK205'}
+  ],
+  'Cuma':[
+    {time:'09:30-10:20',code:'EEE209(1) · Probability and Statistics',tch:'Dr.Öğr.Üyesi Özgür Ergül',room:'MÜH-ELK202'},
+    {time:'10:30-11:20',code:'EEE209(1) · Probability and Statistics',tch:'Dr.Öğr.Üyesi Özgür Ergül',room:'MÜH-ELK202'},
+    {time:'11:30-12:20',code:'EEE209(1) · Probability and Statistics',tch:'Dr.Öğr.Üyesi Özgür Ergül',room:'MÜH-ELK202'}
+  ]
+};
+let schedProfile=rd('schedProfile','default');
+const cloneSched=()=>JSON.parse(JSON.stringify(schedProfile==='uni'?UNI_SCHED:DEF_SCHED));
 const todayDay=()=>{const d=new Date().getDay();return(d>=1&&d<=5)?DAYS[d-1]:'Pazartesi'};
 const isWeekend=()=>{const d=new Date().getDay();return d===0||d===6};
 function parseRange(str){
@@ -1426,6 +1458,7 @@ function closeAuthModal(){
 let adminUnlocked=false;
 function pinHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(16)}
 const ADMIN_HASH='8b675fa7';
+const UNI_HASH='8d1ece4';
 function updAdminUI(){
   const lk=$('#adm-lock'),bx=$('#adm-box'),stEl=$('#adm-st');
   if(!lk||!bx)return;
@@ -1440,8 +1473,15 @@ function updAdminUI(){
 }
 function unlockAdmin(){
   const p=($('#adm-pin').value||'').trim();
-  if(pinHash(p)===ADMIN_HASH){
+  const h=pinHash(p);
+  if(h===ADMIN_HASH){
     adminUnlocked=true;$('#adm-pin').value='';updAdminUI();toast('Admin kilidi açıldı');
+  }else if(h===UNI_HASH){
+    $('#adm-pin').value='';
+    schedProfile='uni';wr('schedProfile','uni');
+    sched=cloneSched();sEditIdx=-1;saveSched();
+    toast('Özel ders programı yüklendi');
+    go('sched');
   }else{
     $('#adm-pin').value='';toast('Hatalı admin şifresi!');
   }
@@ -1637,6 +1677,7 @@ function buildSchedWidget(){
   return `<div id="swid" data-a="tab" data-v="5" role="button" tabindex="0"><div class="sw-top"><span class="sw-ttl">📅 ${esc(ttl)}</span><span class="sw-meta">${list.length} ders · Tümünü gör ›</span></div>${statusLine}<div class="sw-strip">${pills}</div></div>`;
 }
 function renderSched(){
+  const sub=$('#sc-sub');if(sub)sub.textContent=(schedProfile==='uni'?'Üni 2 · 2026-2027 Güz':'A10C-İ')+' · Düzenlemek için derse dokun';
   const dc=$('#dchips');if(!dc)return;
   dc.innerHTML=DAYS.map((d,i)=>`<button class="ch${d===sday?' on':''}" data-a="sday" data-v="${d}">${DSHORT[i]}</button>`).join('');
   const{list,curIdx}=schedStatus(sday);
@@ -2058,7 +2099,7 @@ on('sc-rst',()=>{
     return;
   }
   scRstArm=0;btn.classList.remove('warn');btn.textContent='Varsayılana dön';
-  sched=cloneSched();sEditIdx=-1;saveSched();toast('A10C-İ programı geri yüklendi');
+  sched=cloneSched();sEditIdx=-1;saveSched();toast((schedProfile==='uni'?'Üni 2':'A10C-İ')+' programı geri yüklendi');
 });
 on('wipe',()=>{
   const btn=$('#wipe');
