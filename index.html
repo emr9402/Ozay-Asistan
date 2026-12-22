@@ -298,6 +298,7 @@ small{color:var(--m)}
 #toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(14px);background:#1f2328;border:1px solid var(--b);color:var(--t);padding:10px 16px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:30;max-width:90%;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
+<script src="https://js.puter.com/v2/" async></script>
 </head>
 <body>
 <div id="app">
@@ -362,7 +363,7 @@ small{color:var(--m)}
    <select id="prov"><option value="gemini">Gemini</option><option value="groq">Groq</option></select>
    <input id="key" class="secret" type="text" name="ozay_api_token" placeholder="API anahtarı" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true">
    <input id="model" type="text" name="ozay_model_name" placeholder="Model (boşsa varsayılan)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true">
-   <p style="margin-top:8px"><small>Boş bırakırsan Özay'ın ortak sunucusu üzerinden anahtarsız çalışır. Kendi anahtarını girersen onu kullanır.</small></p>
+   <p style="margin-top:8px"><small>Boş bırakırsan ücretsiz Puter.js ile anahtarsız çalışır (ilk mesajda tek tıkla giriş ister). Kendi Gemini veya Groq anahtarını girersen onu kullanır.</small></p>
   </div>
   <button class="b g" id="wipe">Tüm verileri sil</button>
  </div>
@@ -456,7 +457,7 @@ small{color:var(--m)}
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <aside id="drawer">
- <div class="dh">Özay <small style="font-size:11px;font-weight:400;color:var(--m);margin-left:4px">v3.9</small></div>
+ <div class="dh">Özay <small style="font-size:11px;font-weight:400;color:var(--m);margin-left:4px">v4.0</small></div>
  <button class="nc" id="newc2"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Yeni sohbet</button>
  <button class="dl" data-a="tab" data-v="0"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>Sohbet</button>
  <button class="dl" data-a="tab" data-v="1"><svg viewBox="0 0 24 24"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5v-15z"/><path d="M5 20.5A2.5 2.5 0 0 0 7.5 21H19"/></svg>Ders notları</button>
@@ -1084,7 +1085,7 @@ function local(raw){
     if(tip==='Ödev'){S.homeworks.unshift({id:nextId(),sub:ders,text:txt,due:'',done:false});save();reply(`**${ders}** ödevi olarak **"${txt}"** Ödevler sekmesine eklendi.`);return 1}
     runAction({type:'note',ders,tip,text:txt});
     reply(`**${ders} ${tip.toLocaleLowerCase('tr')}** olarak "${txt}" eklendi.`);return 1}
-  if(/listeye ekle|ürün ekle|alışveriş.*ekle/.test(q)&&(!(S.cfg.key||PROXY_URL)||(!/,|\bve\b/.test(q)&&!/market|hepsiburada|eczane|kırtasiye|trendyol/.test(q)))){
+  if(/listeye ekle|ürün ekle|alışveriş.*ekle/.test(q)&&(!/,|\bve\b/.test(q)&&!/market|hepsiburada|eczane|kırtasiye|trendyol/.test(q))){
     const pm=r.match(/(\d+)\s*(?:tl|lira|₺)/i)||r.match(/\b(\d+)\s*$/);
     const price=pm?+pm[1]:0;
     const name=r.replace(/(?:alışveriş(?:e| listesine)?|listeye|ürün|ekle|hedef|fiyat[a-zçğıöşü]*|\d+\s*(?:tl|lira|₺)?|[:,])/gi,' ').replace(/\s+/g,' ').trim();
@@ -1241,9 +1242,30 @@ function liveSys(){
   const hwTxt=openHws.length?openHws.map((h,i)=>`${i+1}. ${h.sub}: ${h.text}${h.due?' (Teslim: '+h.due+')':''}`).join('\n'):'Yok';
   return SYS+`\n\nŞu anki tarih/saat: ${dtStr}.\nKullanıcının güncel ders programı:\n${schedTxt}\nBekleyen ödevleri:\n${hwTxt}\nKullanıcı ders programı, sonraki/şimdiki ders, bekleyen ödevleri, yarın çantasına ne koyacağı veya öğretmen/sınıf hakkında sorarsa bu güncel bilgilere bakarak kesin ve kısa cevap ver.`;
 }
-const PROXY_URL='https://ozay-proxy.vercel.app/api/chat';
+function ensurePuter(){
+  if(typeof puter!=='undefined'&&puter.ai)return Promise.resolve();
+  return new Promise((res,rej)=>{
+    const ex=document.querySelector('script[src*="js.puter.com"]');
+    const done=()=>{if(typeof puter!=='undefined'&&puter.ai)res();else rej('Puter.js yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.')};
+    if(ex){
+      let tries=0;
+      const iv=setInterval(()=>{if(typeof puter!=='undefined'&&puter.ai){clearInterval(iv);res()}else if(++tries>25){clearInterval(iv);done()}},200);
+      return;
+    }
+    const sc=document.createElement('script');sc.src='https://js.puter.com/v2/';sc.onload=done;sc.onerror=()=>rej('Puter.js yüklenemedi.');document.head.appendChild(sc);
+  });
+}
+function extractPuterText(res){
+  if(typeof res==='string')return res;
+  const c=res?.message?.content??res?.text??res?.choices?.[0]?.message?.content;
+  if(typeof c==='string')return c;
+  if(Array.isArray(c))return c.map(p=>typeof p==='string'?p:(p?.text||'')).join('');
+  return res?String(res):'';
+}
 async function ask(q,att){
-  const{prov,key,model}=S.cfg;
+  const prov=S.cfg.prov||'gemini';
+  const key=(S.cfg.key||'').trim();
+  const model=(S.cfg.model||'').trim();
   const c=cur();
   const promptText=q||(att?.isImg?'Bu fotoğrafı incele ve açıkla.':'Bu dosyayı incele ve özetle.');
   const histEntry=att?.text?`${promptText}\n\n[Dosya: ${att.name}]\n${att.text}`:(att?`${promptText} [Ek: ${att.name}]`:promptText);
@@ -1257,7 +1279,19 @@ async function ask(q,att){
   c.h=merged;const hist=c.h;
   try{
     let out,r,j,rawBody;
-    if(prov==='gemini'){
+    if(!key){
+      await ensurePuter();
+      const opts=model?{model}:{};
+      let pres;
+      if(att&&att.isImg&&att.base64){
+        const dataUrl=`data:${att.mime};base64,${att.base64}`;
+        pres=await puter.ai.chat(`${liveSys()}\n\nKullanıcı: ${promptText}`,dataUrl,false,opts);
+      }else{
+        const pMsgs=[{role:'system',content:liveSys()},...hist.map(h=>({role:h.role==='user'?'user':'assistant',content:h.text}))];
+        pres=await puter.ai.chat(pMsgs,false,opts);
+      }
+      out=extractPuterText(pres);
+    }else if(prov==='gemini'){
       const contents=hist.map((h,idx)=>{
         const isLast=idx===hist.length-1;
         const parts=[{text:h.text}];
@@ -1268,11 +1302,7 @@ async function ask(q,att){
       });
       const gModel=model||'gemini-3.5-flash-lite';
       const gPayload={systemInstruction:{parts:[{text:liveSys()}]},contents,generationConfig:{maxOutputTokens:65536}};
-      if(key){
-        r=await fetchRetry(`https://generativelanguage.googleapis.com/v1beta/models/${gModel}:generateContent?key=${encodeURIComponent(key)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(gPayload)});
-      }else{
-        r=await fetchRetry(PROXY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prov:'gemini',model:gModel,payload:gPayload})});
-      }
+      r=await fetchRetry(`https://generativelanguage.googleapis.com/v1beta/models/${gModel}:generateContent?key=${encodeURIComponent(key)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(gPayload)});
       rawBody=await r.text();
       try{j=JSON.parse(rawBody)}catch(pe){throw 'Sunucudan geçersiz yanıt geldi (HTTP '+r.status+')'}
       if(!r.ok){
@@ -1286,11 +1316,7 @@ async function ask(q,att){
       if(att&&att.base64)throw 'Fotoğraf ve PDF yükleme için Ayarlar\'dan Gemini seçmelisin.';
       const qModel=model||'llama-3.3-70b-versatile';
       const qPayload={model:qModel,max_tokens:8192,messages:[{role:'system',content:liveSys()},...hist.map(h=>({role:h.role,content:h.text}))]};
-      if(key){
-        r=await fetchRetry('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify(qPayload)});
-      }else{
-        r=await fetchRetry(PROXY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prov:'groq',model:qModel,payload:qPayload})});
-      }
+      r=await fetchRetry('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify(qPayload)});
       rawBody=await r.text();
       try{j=JSON.parse(rawBody)}catch(pe){throw 'Sunucudan geçersiz yanıt geldi (HTTP '+r.status+')'}
       if(!r.ok)throw j.error?.message||('HTTP '+r.status);
@@ -1322,7 +1348,7 @@ async function handle(t,att,fromVoice){
     reply('Şu an çevrimdışısın — yapay zekâ sohbeti için internet gerekiyor. Görev, ders notu, alışveriş listesi, Pomodoro, zamanlayıcı ve hesap makinesi komutlarını internetsiz kullanmaya devam edebilirsin.');
     return;
   }
-  if(S.cfg.key||PROXY_URL){
+  if(true){
     st='Düşünüyor…';pill();showThinking();
     try{await ask(t,att)}finally{hideThinking();st='';pill()}
   }else{
