@@ -20,7 +20,7 @@ self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(
-        keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))
+        keys.filter(k => k !== CACHE_NAME && k !== 'ozay-data').map(k => caches.delete(k))
       ))
       .then(() => self.clients.claim())
   );
@@ -81,3 +81,27 @@ self.addEventListener('notificationclick', event => {
     })
   );
 });
+self.addEventListener('periodicsync', event => {
+  if (event.tag === 'ozay-hw') event.waitUntil(hwBg());
+});
+async function hwBg() {
+  const c = await caches.open('ozay-data'), r = await c.match('hw.json');
+  if (!r) return;
+  const d = await r.json();
+  if (!d.on || Notification.permission !== 'granted') return;
+  const ymd = x => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+  const today = ymd(new Date());
+  let ch = false;
+  for (const h of d.hw) {
+    if (h.done || h.n === today) continue;
+    const n = Math.round((new Date(h.due + 'T00:00:00') - new Date(today + 'T00:00:00')) / 864e5);
+    if (n < 0 || n > 3) continue;
+    h.n = today; ch = true;
+    const dd = new Date(h.due + 'T00:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' });
+    await self.registration.showNotification('Ödev hatırlatma', {
+      body: `Sizin ${h.ders} dersinden “${h.text}” ödeviniz var. Teslim: ${dd} (${n === 0 ? 'bugün' : n === 1 ? 'yarın' : n + ' gün kaldı'}).`,
+      icon: 'icon-192.png', badge: 'icon-192.png', tag: 'ozay-hw-' + h.id
+    });
+  }
+  if (ch) await c.put('hw.json', new Response(JSON.stringify(d)));
+}

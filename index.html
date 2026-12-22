@@ -270,6 +270,10 @@ small{color:var(--m)}
 .ci.on{background:rgba(255,255,255,.07)}
 #toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(14px);background:#1f2328;border:1px solid var(--b);color:var(--t);padding:10px 16px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:30;max-width:90%;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hw-d{font-size:12px;color:var(--m);white-space:nowrap}
+.hw-d.hot{color:var(--a);font-weight:600}
+.sw-hw{margin-top:10px;padding:9px 12px;border-radius:12px;background:rgba(138,216,255,.12);border:1px solid rgba(138,216,255,.3);font-size:13px;line-height:1.4}
+.sw-hw span{color:var(--a);font-weight:600}
 </style>
 </head>
 <body>
@@ -295,9 +299,19 @@ small{color:var(--m)}
  <div id="items"></div>
 </section>
 <section class="v">
+ <div class="chips" id="gtabs" style="margin-bottom:12px"><button class="ch on" data-a="gt" data-v="0">Görevler</button><button class="ch" data-a="gt" data-v="1">Ödevler <span id="hwn"></span></button></div>
+ <div id="gp0">
  <div class="row"><input id="ti" type="text" placeholder="Bugün ne yapacaksın?" autocomplete="off" data-lpignore="true" data-1p-ignore="true"><button class="b" id="ta">Ekle</button></div>
  <div id="todos"></div>
  <button class="b g" id="clr">Tamamlananları temizle</button>
+ </div>
+ <div id="gp1" style="display:none">
+  <div class="row"><select id="hd"></select></div>
+  <div class="row"><input id="ht" type="text" placeholder="Ödev ne? (ör. hücre bölünmesi soruları)" autocomplete="off" data-lpignore="true" data-1p-ignore="true"></div>
+  <div class="row"><input id="hdt" type="date"><button class="b" id="ha">Ekle</button></div>
+  <div class="c it" id="hnote"><div><b>Hatırlatma bildirimi kapalı</b><br><small>Teslime 3 gün kala başlayıp her gün bildirim gelir</small></div><button class="b" data-a="hn">Aç</button></div>
+  <div id="hws"></div>
+ </div>
 </section>
 <section class="v">
  <div class="stabs">
@@ -421,7 +435,7 @@ const FONTS=[
   {id:'Lexend',desc:'Göz yormayan rahat okuma tasarımı',url:'https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap'}
 ];
 const loadedFonts=new Set(['Google Sans']);
-const S={chats:rd('chats',[]),notes:rd('notes',[]),items:rd('items',[]),todos:rd('todos',[]),cfg:Object.assign({prov:'gemini',key:'',model:'',tts:true,notif:false,font:'Google Sans'},rd('cfg',{}))};
+const S={hw:rd('hw',[]),chats:rd('chats',[]),notes:rd('notes',[]),items:rd('items',[]),todos:rd('todos',[]),cfg:Object.assign({prov:'gemini',key:'',model:'',tts:true,notif:false,font:'Google Sans'},rd('cfg',{}))};
 const DAYS=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma'];
 const DSHORT=['Pzt','Sal','Çar','Per','Cum'];
 const DEF_SCHED={
@@ -1003,6 +1017,15 @@ function local(raw){
     const txt=tail(m[1]);
     runAction({type:'todo',text:txt});
     reply(`**"${txt}"** görevlere eklendi.`);return 1}
+  if(/ödevlerim|ödevim var mı|hangi ödev|yaklaşan ödev/.test(q)){
+    const l=S.hw.filter(h=>!h.done).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,5);
+    reply(l.length?l.map(h=>`${h.ders}: ${h.text} (${dfmt(h.due)}, ${dtxt(dleft(h.due)).toLowerCase()})`).join('\n'):'Kayıtlı ödevin yok.');return 1}
+  if(m=q.match(/^(.*?)\s*ödev[a-zçğıöşü]*\s+ekle\s*[:,]?\s*(.+)$/)){
+    const due=parseDue(q);
+    if(!due){reply('Teslim tarihini de söyle. Mesela “yarın”, “cuma” ya da “25 Aralık”.');return 1}
+    const txt=tail(m[2]),ders=dersOf(m[1]);
+    S.hw.push({id:nextId(),ders,text:txt,due,done:false,n:''});save();hwCheck();
+    reply(`**${ders}** ödevi eklendi: “${txt}”. Teslim: ${dfmt(due)}.`);return 1}
   if(m=q.match(/^(.*?)\s*(not|ödev|özet)[a-zçğıöşü]*\s+(?:ekle|yaz|kaydet)\s*[:,]?\s*(.+)$/)){
     const tip={not:'Not',ödev:'Ödev',özet:'Özet'}[m[2]],ders=dersOf(m[1]),txt=tail(m[3]);
     runAction({type:'note',ders,tip,text:txt});
@@ -1260,7 +1283,7 @@ function buildSchedWidget(){
     statusLine=`<div class="sw-now"><span style="color:var(--m)">Hafta sonu · ${dayName} günü ${list.length} ders var.</span></div>`;
   }
   const pills=list.map((it,i)=>`<div class="sw-pill${i===curIdx?' now':''}"><b>${i+1}. ${esc(it.code)}</b><small>${esc(it.time.split('-')[0]||it.time)}${it.room?' · '+esc(it.room):''}</small></div>`).join('');
-  return `<div id="swid" data-a="tab" data-v="5" role="button" tabindex="0"><div class="sw-top"><span class="sw-ttl">📅 ${esc(ttl)}</span><span class="sw-meta">${list.length} ders · Tümünü gör ›</span></div>${statusLine}<div class="sw-strip">${pills}</div></div>`;
+  return `<div id="swid" data-a="tab" data-v="5" role="button" tabindex="0"><div class="sw-top"><span class="sw-ttl">📅 ${esc(ttl)}</span><span class="sw-meta">${list.length} ders · Tümünü gör ›</span></div>${statusLine}<div class="sw-strip">${pills}</div>${hwLine()}</div>`;
 }
 function renderSched(){
   const dc=$('#dchips');if(!dc)return;
@@ -1305,9 +1328,9 @@ function render(){
     ||'<p class="e">Bugün için görev yok.</p>';
   $('#snd').innerHTML=S.cfg.tts?IC.on:IC.off;
   $('#clist').innerHTML=S.chats.filter(c=>c.msgs.length).map(c=>`<div class="ci${c.id===cid?' on':''}" data-a="oc" data-v="${c.id}"><span>${esc(c.title)}</span><button class="x" data-a="xc" data-v="${c.id}">×</button></div>`).join('')||'<small style="padding:0 10px">Henüz sohbet yok</small>';
-  renderSched();
+  renderSched();renderHw();
 }
-const save=()=>{['chats','notes','items','todos','cfg'].forEach(k=>wr(k,S[k]));render()};
+const save=()=>{['hw','chats','notes','items','todos','cfg'].forEach(k=>wr(k,S[k]));render()};
 let cid=rd('cid',0);
 const cur=()=>S.chats.find(c=>c.id===cid);
 const GO={mic:'<svg viewBox="0 0 24 24"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4zm6-4a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-3.1A8 8 0 0 0 20 11z"/></svg>',send:'<svg viewBox="0 0 24 24"><path d="M3.4 20.4l17.4-8.4L3.4 3.6l-.1 6.5 12.5 1.9-12.5 1.9z"/></svg>'};
@@ -1376,6 +1399,11 @@ document.addEventListener('click',e=>{
   else if(a==='xt'){S.todos=S.todos.filter(x=>x.id!==id);save()}
   else if(a==='di'){f('items').done=b.checked;save()}
   else if(a==='dt'){f('todos').done=b.checked;save()}
+  else if(a==='gt')gtab(+v);
+  else if(a==='dh'){const h=S.hw.find(x=>x.id===id);if(h){h.done=b.checked;save()}}
+  else if(a==='xh'){S.hw=S.hw.filter(x=>x.id!==id);save()}
+  else if(a==='hn'){toggleNotif(true).then(()=>{renderHw();hwCheck()})}
+  else if(a==='hwgo'){tab(3);gtab(1)}
   else if(a==='sg')handle(b.textContent);
   else if(a==='oc')openChat(id);
   else if(a==='xc'){S.chats=S.chats.filter(x=>x.id!==id);if(id===cid){mk();showChat()}save()}
@@ -1501,6 +1529,76 @@ addEventListener('popstate',()=>{
 if(!cur())mk();tab(0);showChat();updGo();updNotifUI();pill();
 $('#wk').checked=wake;
 if(wake){navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{});wakeLoop()}
+
+/* ---------- Ödevler ve hatırlatma ---------- */
+const MON=['ocak','şubat','mart','nisan','mayıs','haziran','temmuz','ağustos','eylül','ekim','kasım','aralık'];
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dleft(due){return Math.round((new Date(due+'T00:00:00')-new Date(ymd(new Date())+'T00:00:00'))/864e5)}
+function dtxt(n){return n<0?`${-n} gün geçti`:n===0?'Bugün':n===1?'Yarın':`${n} gün kaldı`}
+function dfmt(due){return new Date(due+'T00:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long'})}
+function parseDue(q){
+  const t=new Date();t.setHours(12,0,0,0);let m,r=null;
+  const add=n=>{const d=new Date(t);d.setDate(d.getDate()+n);return d};
+  if(/öbür gün|ertesi gün/.test(q))r=add(2);
+  else if(/yarın/.test(q))r=add(1);
+  else if(/bugün/.test(q))r=add(0);
+  else if(m=q.match(/(\d+)\s*gün sonra/))r=add(+m[1]);
+  else if(m=q.match(/(\d{1,2})\s*(ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık)/)){r=new Date(t.getFullYear(),MON.indexOf(m[2]),+m[1],12);if(r<add(-1))r.setFullYear(r.getFullYear()+1)}
+  else if(m=q.match(/(pazartesi|salı|çarşamba|perşembe|cumartesi|cuma|pazar)/)){
+    const w=['pazar','pazartesi','salı','çarşamba','perşembe','cuma','cumartesi'].indexOf(m[1]);r=add((w-t.getDay()+7)%7||7)}
+  return r?ymd(r):null;
+}
+function gtab(i){
+  $('#gp0').style.display=i?'none':'';$('#gp1').style.display=i?'':'none';
+  document.querySelectorAll('#gtabs .ch').forEach((b,n)=>b.classList.toggle('on',n===i));
+}
+function hwSoon(){return S.hw.filter(h=>!h.done&&dleft(h.due)<=3).sort((a,b)=>a.due.localeCompare(b.due))}
+function hwLine(){
+  const l=hwSoon();if(!l.length)return '';const h=l[0];
+  return `<div class="sw-hw" data-a="hwgo"><b>Ödeviniz var</b> · ${esc(h.ders)}: ${esc(h.text)} <span>${dtxt(dleft(h.due))}</span>${l.length>1?` <small>+${l.length-1} ödev daha</small>`:''}</div>`;
+}
+function renderHw(){
+  const el=$('#hws');if(!el)return;
+  $('#hwn').textContent=S.hw.filter(h=>!h.done).length?`(${S.hw.filter(h=>!h.done).length})`:'';
+  el.innerHTML=S.hw.slice().sort((a,b)=>a.done-b.done||a.due.localeCompare(b.due)).map(h=>{
+    const n=dleft(h.due),hot=!h.done&&n<=3;
+    return `<div class="c it"><input type="checkbox" ${h.done?'checked':''} data-a="dh" data-v="${h.id}"><div class="${h.done?'dn':''}"><small>${esc(h.ders)} · ${dfmt(h.due)}</small><div>${esc(h.text)}</div></div><span class="hw-d${hot?' hot':''}">${h.done?'Bitti':dtxt(n)}</span><button class="x" data-a="xh" data-v="${h.id}">×</button></div>`}).join('')
+    ||'<p class="e">Ödev yok. Ders, ödev ve teslim tarihini ekle.</p>';
+  $('#hnote').style.display=hwCan()?'none':'';
+  const w=$('#swid');if(w)w.outerHTML=buildSchedWidget();
+}
+function hwCan(){return notifSupported()&&S.cfg.notif&&Notification.permission==='granted'}
+async function hwNotify(title,body,tag){
+  const o={body,icon:'icon-192.png',badge:'icon-192.png',tag};
+  try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg&&reg.showNotification){await reg.showNotification(title,o);return}}catch(e){}
+  try{new Notification(title,o)}catch(e){}
+}
+function hwSync(){try{caches.open('ozay-data').then(c=>c.put('hw.json',new Response(JSON.stringify({on:hwCan(),hw:S.hw.filter(h=>!h.done)}))))}catch(e){}}
+function hwCheck(){
+  if(hwCan()){
+    const today=ymd(new Date());let ch=0;
+    S.hw.forEach(h=>{
+      if(h.done||h.n===today)return;const n=dleft(h.due);if(n<0||n>3)return;
+      h.n=today;ch=1;
+      hwNotify('Ödev hatırlatma',`Sizin ${h.ders} dersinden “${h.text}” ödeviniz var. Teslim: ${dfmt(h.due)} (${dtxt(n).toLowerCase()}).`,'ozay-hw-'+h.id);
+    });
+    if(ch)wr('hw',S.hw);
+  }
+  hwSync();
+}
+$('#hd').innerHTML=DERS.map(d=>`<option>${d}</option>`).join('');
+on('ha',()=>{
+  const t=$('#ht').value.trim(),d=$('#hdt').value;
+  if(!t||!d){toast('Ödevi ve teslim tarihini yaz');return}
+  S.hw.push({id:nextId(),ders:$('#hd').value,text:t,due:d,done:false,n:''});
+  $('#ht').value='';$('#hdt').value='';save();hwCheck();
+});
+setInterval(hwCheck,6e4);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')hwCheck()});
+if('serviceWorker'in navigator)navigator.serviceWorker.ready.then(async r=>{
+  try{if(r.periodicSync&&(await navigator.permissions.query({name:'periodic-background-sync'})).state==='granted')await r.periodicSync.register('ozay-hw',{minInterval:12*36e5})}catch(e){}
+});
+hwCheck();renderHw();
 </script>
 </body>
 </html>
