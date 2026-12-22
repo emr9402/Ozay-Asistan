@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
@@ -13,12 +14,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Özay</title>
 <style>
-:root{--a:#8ad8ff;--a2:#4db3e6;--t:#eef3f6;--m:#7c868c;--g:rgba(255,255,255,.045);--b:rgba(255,255,255,.08);--font:'Google Sans'}
+:root{color-scheme:dark only;--a:#90dcff;--a2:#58beee;--t:#f3f7fa;--m:#9ca7b0;--c:#14171f;--g:rgba(255,255,255,.075);--b:rgba(255,255,255,.13);--font:'Google Sans'}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#000;color:var(--t);font:400 15px/1.45 var(--font),'Google Sans',system-ui,Roboto,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font-family:inherit}
 input::-webkit-search-cancel-button,input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
-#app{height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);position:relative}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);position:relative}
 #pill{align-self:center;min-width:112px;max-width:90%;padding:8px 18px;border-radius:99px;background:#000;border:1px solid var(--b);font-size:13px;display:flex;gap:9px;align-items:center;justify-content:center;transition:border-color .4s,box-shadow .4s;cursor:pointer}
 #pill i{width:7px;height:7px;border-radius:50%;background:var(--m);transition:.4s}
 #pill.on{border-color:rgba(138,216,255,.45);box-shadow:0 0 24px -6px var(--a)}
@@ -31,9 +32,9 @@ input::-webkit-search-cancel-button,input::-webkit-search-decoration{-webkit-app
 #hero{text-align:left;padding:3vh 4px 0}
 #clk{font-size:64px;font-weight:400;letter-spacing:-.04em;line-height:1}
 #dt{margin-top:10px;color:var(--m);font-size:14px}
-#gr{margin:5vh 0 16px;font-size:30px;font-weight:400;line-height:1.2;background:linear-gradient(90deg,#4285f4,#9b72cb,#8ad8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#gr{margin:5vh 0 16px;font-size:30px;font-weight:500;line-height:1.2;background:linear-gradient(90deg,#6cb0ff,#be95ff,#9ee4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 #sg{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start}
-.c{background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.028));border:1px solid var(--b);border-radius:22px;padding:14px 16px;margin-bottom:10px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.c{background:linear-gradient(180deg,rgba(255,255,255,.095),rgba(255,255,255,.05));border:1px solid var(--b);border-radius:22px;padding:14px 16px;margin-bottom:10px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .m{max-width:92%;margin-bottom:14px;word-break:break-word}
 .m.u{max-width:86%;margin-left:auto;padding:9px 15px;border-radius:20px 20px 6px 20px;background:rgba(138,216,255,.14);border:1px solid rgba(138,216,255,.22);white-space:pre-wrap;position:relative;overflow:hidden}
 .m.u.anim{animation:msgUp .32s cubic-bezier(.22,1,.36,1) both}
@@ -172,8 +173,12 @@ small{color:var(--m)}
 .v.on{display:block}
 #comp{display:none;padding:8px 12px 12px}
 #comp.show{display:block}
-#cbox{display:flex;align-items:center;gap:4px;background:#1a1b1d;border:1px solid var(--b);border-radius:30px;padding:6px 6px 6px 8px}
-#cbox input{border:0;background:none;border-radius:0;padding:10px 4px}
+#cbox{display:flex;align-items:center;flex-wrap:nowrap;gap:4px;background:#1a1b1d;border:1px solid var(--b);border-radius:28px;padding:6px 6px 6px 8px}
+#cbox.exp{flex-wrap:wrap;align-items:center;border-radius:24px;padding:10px 10px 8px;row-gap:6px}
+#cbox textarea#qi{flex:1;min-width:0;border:0;background:none;border-radius:0;padding:7px 4px;color:var(--t);font-size:15px;line-height:1.45;resize:none;overflow-y:auto;min-height:36px;max-height:150px;outline:none;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+#cbox.exp textarea#qi{order:-1;flex:0 0 100%;width:100%;padding:2px 6px 4px}
+#cbox.exp #livebtn{margin-left:auto}
+#cbox textarea#qi::placeholder{color:var(--m)}
 #cbox{transition:border-color .25s,box-shadow .3s}
 #cbox.voice{border-color:rgba(138,216,255,.55);box-shadow:0 0 24px -6px rgba(138,216,255,.55),0 0 14px -6px rgba(155,114,203,.45)}
 #cbox.voice #qi{color:var(--a)}
@@ -254,12 +259,33 @@ small{color:var(--m)}
 .sc-add{margin-top:12px;padding:12px;border-radius:16px;background:var(--c);border:1px solid var(--b);display:grid;gap:8px}
 .sc-add-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sc-foot{display:flex;justify-content:space-between;align-items:center;margin:10px 2px 4px;gap:8px;flex-wrap:wrap}
+/* Ozay Ozel Secim Menusu (Custom Picker) */
+select.oz-native{display:none!important}
+.oz-sel{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:42px;padding:10px 13px;border-radius:14px;background:var(--g);border:1px solid var(--b);color:var(--t);font-size:14.5px;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.oz-sel:active{transform:scale(.985);background:rgba(255,255,255,.1)}
+.oz-sel span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oz-sel svg{width:16px;height:16px;flex:none;stroke:var(--m);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#oz-pick{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:flex-end;justify-content:center}
+#oz-pick.open{display:flex}
+.ozp-sheet{width:100%;max-width:460px;max-height:76vh;max-height:76dvh;background:var(--c);border:1px solid var(--b);border-bottom:0;border-radius:26px 26px 0 0;padding:10px 14px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;box-shadow:0 -18px 50px rgba(0,0,0,.75);animation:ozpUp .22s cubic-bezier(.22,1,.36,1)}
+@keyframes ozpUp{from{transform:translateY(26px);opacity:.4}to{transform:none;opacity:1}}
+.ozp-bar{width:38px;height:4px;border-radius:99px;background:rgba(255,255,255,.22);margin:2px auto 4px}
+.ozp-hd{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 6px}
+.ozp-hd b{font-size:15.5px;font-weight:600;color:var(--t)}
+.ozp-list{overflow-y:auto;display:grid;gap:6px;padding-right:2px}
+.ozp-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:12px 14px;border-radius:15px;background:rgba(255,255,255,.045);border:1px solid transparent;color:var(--t);font-size:14.5px;text-align:left;cursor:pointer;transition:background .15s,border-color .15s}
+.ozp-opt:active{transform:scale(.99)}
+.ozp-opt.on{background:rgba(144,220,255,.14);border-color:rgba(144,220,255,.42);color:#b7ecff;font-weight:600}
+.ozp-chk{width:18px;height:18px;flex:none;border-radius:50%;border:1.5px solid rgba(255,255,255,.22);display:grid;place-items:center}
+.ozp-opt.on .ozp-chk{background:var(--a);border-color:var(--a)}
+.ozp-chk svg{width:11px;height:11px;stroke:#000;fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.ozp-opt.on .ozp-chk svg{opacity:1}
 /* Ozay Giris Ekrani */
 #ozay-auth{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:none;align-items:center;justify-content:center;padding:20px}
 #ozay-auth.open{display:flex}
 .oa-card{width:100%;max-width:370px;background:var(--c);border:1px solid var(--b);border-radius:24px;padding:24px 20px;display:grid;gap:12px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.7)}
 .oa-logo{width:64px;height:64px;border-radius:18px;margin:0 auto;object-fit:cover;display:none}
-.oa-title{font-size:22px;font-weight:700;background:linear-gradient(135deg,#8ad8ff,#4285f4,#b78cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.oa-title{font-size:22px;font-weight:700;background:linear-gradient(135deg,#9ee4ff,#6cb0ff,#c89eff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .oa-sub{font-size:13.5px;color:var(--m);line-height:1.45}
 .oa-card input,.oa-card select{width:100%;box-sizing:border-box;text-align:left}
 .oa-err{font-size:12.5px;color:#ff8a8a;min-height:16px}
@@ -321,7 +347,7 @@ small{color:var(--m)}
 <section class="v">
  <div class="c row" style="margin:0 0 8px"><button class="b" id="pomo">Pomodoro 25/5</button><button class="b g" id="pstop">Durdur</button></div>
  <div id="chips" class="chips"></div>
- <div class="row"><input id="ni" type="text" placeholder="Not, ödev veya özet…" autocomplete="off" data-lpignore="true" data-1p-ignore="true"><select id="nt" style="flex:none;width:84px"><option>Not</option><option>Ödev</option><option>Özet</option></select><button class="b" id="na">Ekle</button></div>
+ <div class="row"><input id="ni" type="text" placeholder="Not, ödev veya özet…" autocomplete="off" data-lpignore="true" data-1p-ignore="true"><select id="nt" aria-label="Kayıt Türü" style="flex:none;width:88px"><option>Not</option><option>Ödev</option><option>Özet</option></select><button class="b" id="na">Ekle</button></div>
  <div id="notes"></div>
 </section>
 <section class="v">
@@ -368,6 +394,26 @@ small{color:var(--m)}
   <label class="c it sw"><div><b>Hey Özay</b><br><small>Uygulama açık ve ekran açıkken uyandırma kelimesini dinler</small></div><input type="checkbox" id="wk"></label>
   <label class="c it sw"><div><b>Arka plan bildirimleri</b><br><small id="ntf-st">Soru sorup çıktığında yanıt gelince üstten bildirim gönderir</small></div><input type="checkbox" id="ntf"></label>
   <div class="c set">
+   <b>Sesli asistan sesi</b>
+   <div class="sc-add-row" style="margin-top:8px">
+    <select id="tts-v" aria-label="Asistan Sesi">
+     <option value="ai:Kore">Doğal AI · Kadın (Kore)</option>
+     <option value="ai:Aoede">Doğal AI · Sıcak (Aoede)</option>
+     <option value="ai:Puck">Doğal AI · Erkek (Puck)</option>
+     <option value="ai:Charon">Doğal AI · Tok (Charon)</option>
+     <option value="local">Cihaz Sesi (Kotasız · Google TR)</option>
+    </select>
+    <select id="tts-r" aria-label="Konuşma Hızı">
+     <option value="0.9">0.9x Yavaş</option>
+     <option value="1">1.0x Normal</option>
+     <option value="1.05">1.05x Akıcı</option>
+     <option value="1.15">1.15x Hızlı</option>
+     <option value="1.25">1.25x Çok Hızlı</option>
+    </select>
+   </div>
+   <p style="margin-top:8px"><small>Doğal AI sesi Gemini TTS kullanır; kota dolarsa veya çevrimdışıysan otomatik en iyi Google Türkçe cihaz sesine geçer.</small></p>
+  </div>
+  <div class="c set">
    <b>Yapay zekâ ayarları</b>
    <div id="adm-lock" style="margin-top:8px">
     <p style="margin:0 0 8px"><small id="adm-st">Kilitli · API anahtarını görmek veya değiştirmek için admin şifresini gir.</small></p>
@@ -375,7 +421,7 @@ small{color:var(--m)}
     <button class="b g" id="open-auth" type="button" style="margin-top:8px;width:100%;font-size:13px">Özay Giriş Ekranı (Davet Kodu Gir)</button>
    </div>
    <div id="adm-box" style="display:none;margin-top:8px">
-    <select id="prov"><option value="gemini">Gemini</option><option value="groq">Groq</option></select>
+    <select id="prov" aria-label="Yapay Zekâ Sağlayıcısı"><option value="gemini">Gemini</option><option value="groq">Groq</option></select>
     <input id="key" class="secret" type="text" name="ozay_api_token" placeholder="API anahtarı" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true">
     <input id="model" type="text" name="ozay_model_name" placeholder="Model (boşsa varsayılan)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true">
     <p style="margin-top:8px"><small>Doğrudan Google Gemini veya Groq'a bağlanır (4.5G ve Wi-Fi'da sorunsuz). Arkadaşlarına tek tıkla Özay Davet Kodu kopyalayabilirsin.</small></p>
@@ -423,7 +469,7 @@ small{color:var(--m)}
  <div id="cbox">
   <button class="ic" id="att" type="button" aria-label="Fotoğraf veya dosya ekle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   <button class="ic" id="cam" type="button" aria-label="Kamera ile çek"><svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h2l1.3-2h4.4l1.3 2h2A2.5 2.5 0 0 1 20 8.5v9A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5v-9z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
-  <span id="vwave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><input id="qi" type="text" name="ozay_prompt" placeholder="Özay'a sor" enterkeyhint="send" autocomplete="off" data-lpignore="true" data-1p-ignore="true">
+  <span id="vwave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><textarea id="qi" rows="1" name="ozay_prompt" placeholder="Özay'a sor" enterkeyhint="send" autocomplete="off" data-lpignore="true" data-1p-ignore="true"></textarea>
   <button class="ic" id="livebtn" type="button" aria-label="Sesli Asistan Modu"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></button>
   <button class="ic" id="snd" type="button" aria-label="Sesli yanıt"></button>
   <button id="mic" type="button" aria-label="Konuş"></button>
@@ -466,7 +512,14 @@ small{color:var(--m)}
   </div>
  </div>
 </div>
-<div id="ozay-auth" role="dialog" aria-modal="true" aria-label="Özay Giriş">
+<div id="oz-pick" role="dialog" aria-modal="true" aria-label="Seçim Menüsü">
+ <div class="ozp-sheet">
+  <div class="ozp-bar"></div>
+  <div class="ozp-hd"><b id="ozp-t">Seç</b><button class="x" id="ozp-x" type="button" aria-label="Kapat">×</button></div>
+  <div id="ozp-list" class="ozp-list"></div>
+ </div>
+</div>
+<div id="ozay-auth" role="dialog aria-modal="true" aria-label="Özay Giriş">
  <div class="oa-card">
   <img id="oa-logo" class="oa-logo" alt="Özay">
   <div class="oa-title">Özay'a Hoş Geldin</div>
@@ -486,7 +539,7 @@ small{color:var(--m)}
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <aside id="drawer">
- <div class="dh">Özay <small style="font-size:11px;font-weight:400;color:var(--m);margin-left:4px">v4.2</small></div>
+ <div class="dh">Özay <small style="font-size:11px;font-weight:400;color:var(--m);margin-left:4px">v4.8</small></div>
  <button class="nc" id="newc2"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Yeni sohbet</button>
  <button class="dl" data-a="tab" data-v="0"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>Sohbet</button>
  <button class="dl" data-a="tab" data-v="1"><svg viewBox="0 0 24 24"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5v-15z"/><path d="M5 20.5A2.5 2.5 0 0 0 7.5 21H19"/></svg>Ders notları</button>
@@ -518,7 +571,7 @@ const FONTS=[
   {id:'Lexend',desc:'Göz yormayan rahat okuma tasarımı',url:'https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap'}
 ];
 const loadedFonts=new Set(['Google Sans']);
-const S={chats:rd('chats',[]),notes:rd('notes',[]),items:rd('items',[]),todos:rd('todos',[]),homeworks:rd('homeworks',[]),cfg:Object.assign({prov:'gemini',key:'',model:'',tts:true,notif:false,hwNotif:false,font:'Google Sans'},rd('cfg',{}))};
+const S={chats:rd('chats',[]),notes:rd('notes',[]),items:rd('items',[]),todos:rd('todos',[]),homeworks:rd('homeworks',[]),cfg:Object.assign({prov:'gemini',key:'',model:'',tts:true,notif:false,hwNotif:false,font:'Google Sans',ttsVoice:'ai:Kore',ttsRate:'1.05'},rd('cfg',{}))};
 const DAYS=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma'];
 const DSHORT=['Pzt','Sal','Çar','Per','Cum'];
 const DEF_SCHED={
@@ -932,22 +985,93 @@ function vmSet(state,sub){
   $('#vm-state').textContent=labels[state]||'Hazır';
   if(sub!==undefined)$('#vm-sub').textContent=sub;
 }
-function speak(t){
-  const clean=plainForSpeech(t);
-  if(vmodeOpen)$('#vm-sub').textContent=clean.length>260?clean.slice(0,260)+'…':clean;
-  if((!S.cfg.tts&&!vmodeOpen)||!window.speechSynthesis){
+let curAudio=null,speakSeq=0;
+function stopSpeak(){
+  speakSeq++;
+  if(curAudio){try{curAudio.pause();curAudio.src=''}catch(e){}curAudio=null}
+  if(window.speechSynthesis){try{speechSynthesis.cancel()}catch(e){}}
+}
+function bestTrVoice(){
+  const vs=(window.speechSynthesis?.getVoices()||[]).filter(v=>/^tr/i.test(v.lang));
+  if(!vs.length)return null;
+  const score=v=>{
+    const n=(v.name+' '+(v.voiceURI||'')).toLowerCase();
+    let s=0;
+    if(/google/.test(n))s+=50;
+    if(/network|neural|natural|wavenet|online/.test(n))s+=40;
+    if(/tr-tr/.test(v.lang.toLowerCase()))s+=10;
+    if(/espeak|samsung|legacy/.test(n))s-=25;
+    if(!v.localService)s+=15;
+    return s;
+  };
+  return vs.slice().sort((a,b)=>score(b)-score(a))[0];
+}
+if(window.speechSynthesis&&'onvoiceschanged' in speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+function pcmToWavUrl(b64,rate=24000){
+  const bin=atob(b64),len=bin.length,buf=new ArrayBuffer(44+len),v=new DataView(buf);
+  const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+len,true);w(8,'WAVE');w(12,'fmt ');
+  v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);
+  w(36,'data');v.setUint32(40,len,true);
+  const out=new Uint8Array(buf,44);for(let i=0;i<len;i++)out[i]=bin.charCodeAt(i);
+  return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}));
+}
+function speakLocal(clean,mySeq){
+  if(mySeq!==speakSeq||!window.speechSynthesis){
     if(vmodeOpen&&!vmPaused)setTimeout(()=>{if(vmodeOpen&&!vmPaused)vmListen()},700);
     return;
   }
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(clean);u.lang='tr-TR';
-  const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('tr'));if(v)u.voice=v;
+  const u=new SpeechSynthesisUtterance(clean);
+  u.lang='tr-TR';
+  u.rate=Math.max(0.7,Math.min(1.5,parseFloat(S.cfg.ttsRate||'1.05')||1.05));
+  const v=bestTrVoice();if(v)u.voice=v;
   if(vmodeOpen){
     vmSet('speaking');
-    u.onend=()=>{if(vmodeOpen&&!vmPaused)setTimeout(()=>{if(vmodeOpen&&!vmPaused)vmListen()},350)};
-    u.onerror=()=>{if(vmodeOpen&&!vmPaused)vmSet('paused','Konuşmak için dokun')};
+    u.onend=()=>{if(mySeq===speakSeq&&vmodeOpen&&!vmPaused)setTimeout(()=>{if(vmodeOpen&&!vmPaused)vmListen()},350)};
+    u.onerror=()=>{if(mySeq===speakSeq&&vmodeOpen&&!vmPaused)vmSet('paused','Konuşmak için dokun')};
   }
   speechSynthesis.speak(u);
+}
+async function speak(t){
+  const clean=plainForSpeech(t);
+  if(vmodeOpen)$('#vm-sub').textContent=clean.length>260?clean.slice(0,260)+'…':clean;
+  if(!S.cfg.tts&&!vmodeOpen){
+    if(vmodeOpen&&!vmPaused)setTimeout(()=>{if(vmodeOpen&&!vmPaused)vmListen()},700);
+    return;
+  }
+  stopSpeak();
+  const mySeq=speakSeq;
+  const vPref=S.cfg.ttsVoice||'ai:Kore';
+  const key=(S.cfg.key||'').trim();
+  const useAI=vPref.startsWith('ai:')&&key&&(S.cfg.prov||'gemini')==='gemini'&&navigator.onLine&&clean.length>0&&clean.length<900;
+  if(useAI){
+    try{
+      if(vmodeOpen)vmSet('speaking');
+      const vName=vPref.slice(3)||'Kore';
+      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${encodeURIComponent(key)}`,{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({contents:[{parts:[{text:'Doğal, akıcı ve sıcak bir Türkçe ile oku: '+clean}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:vName}}}}})
+      });
+      if(mySeq!==speakSeq)return;
+      if(r.ok){
+        const j=await r.json();
+        const part=j.candidates?.[0]?.content?.parts?.find(p=>p.inlineData&&p.inlineData.data);
+        if(part&&mySeq===speakSeq){
+          const mime=part.inlineData.mimeType||'';
+          const url=/pcm|L16/i.test(mime)?pcmToWavUrl(part.inlineData.data,24000):`data:${mime||'audio/wav'};base64,${part.inlineData.data}`;
+          const au=new Audio(url);
+          au.playbackRate=Math.max(0.8,Math.min(1.4,parseFloat(S.cfg.ttsRate||'1.05')||1.05));
+          curAudio=au;
+          au.onended=()=>{if(url.startsWith('blob:'))URL.revokeObjectURL(url);if(curAudio===au)curAudio=null;if(mySeq===speakSeq&&vmodeOpen&&!vmPaused)setTimeout(()=>{if(vmodeOpen&&!vmPaused)vmListen()},350)};
+          au.onerror=()=>{if(url.startsWith('blob:'))URL.revokeObjectURL(url);if(curAudio===au)curAudio=null;speakLocal(clean,mySeq)};
+          await au.play();
+          return;
+        }
+      }
+    }catch(e){}
+  }
+  speakLocal(clean,mySeq);
 }
 function reply(t,link){say(t,'s',link,null,'a',true);speak(t)}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -962,7 +1086,7 @@ function listen(){
   if(!SR)return toast('Bu tarayıcı ses tanımayı desteklemiyor.');
   if(rec){rec.stop();return}
   wrec&&wrec.stop();
-  window.speechSynthesis&&speechSynthesis.cancel();
+  stopSpeak();
   let sent=false,lastTxt='';
   rec=new SR();rec.lang='tr-TR';rec.interimResults=true;
   rec.onstart=()=>{st='Dinliyorum…';$('#mic').classList.add('l');$('#cbox').classList.add('voice');pill()};
@@ -996,7 +1120,7 @@ function vmListen(){
   if(!SR){toast('Bu tarayıcı ses tanımayı desteklemiyor.');closeVmode();return}
   if(rec){try{rec.stop()}catch(e){}return}
   wrec&&wrec.stop();
-  window.speechSynthesis&&speechSynthesis.cancel();
+  stopSpeak();
   vmPaused=false;
   let sent=false,lastTxt='';
   rec=new SR();rec.lang='tr-TR';rec.interimResults=true;
@@ -1038,7 +1162,7 @@ async function openVmode(){
 function closeVmode(){
   vmodeOpen=false;vmPaused=true;
   if(rec){try{rec.stop()}catch(e){}rec=null}
-  window.speechSynthesis&&speechSynthesis.cancel();
+  stopSpeak();
   if(vmLock){vmLock.release().catch(()=>{});vmLock=null}
   $('#vmode').classList.remove('open','listening','thinking','speaking','paused');
   $('#vmode').setAttribute('aria-hidden','true');
@@ -1293,6 +1417,7 @@ function openAuthModal(){
   $('#oa-prov').value=S.cfg.prov||'gemini';
   $('#oa-in').value='';
   $('#oa-err').textContent='';
+  syncAllSelects();
   $('#ozay-auth').classList.add('open');
 }
 function closeAuthModal(){
@@ -1323,6 +1448,39 @@ function unlockAdmin(){
 }
 function lockAdmin(){
   adminUnlocked=false;updAdminUI();toast('Ayarlar kilitlendi');
+}
+let activePickSel=null;
+function syncCustomSelect(sel){
+  if(!sel)return;
+  if(!sel.classList.contains('oz-native')){
+    sel.classList.add('oz-native');
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.className='oz-sel';
+    if(sel.getAttribute('style'))btn.setAttribute('style',sel.getAttribute('style'));
+    btn.innerHTML='<span></span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
+    btn.addEventListener('click',()=>openCustomPicker(sel));
+    sel.insertAdjacentElement('afterend',btn);
+    sel._ozBtn=btn;
+  }
+  const opt=sel.options[sel.selectedIndex]||sel.options[0];
+  if(sel._ozBtn)sel._ozBtn.querySelector('span').textContent=opt?opt.textContent:'Seç';
+}
+function syncAllSelects(){
+  document.querySelectorAll('select').forEach(syncCustomSelect);
+}
+function openCustomPicker(sel){
+  activePickSel=sel;
+  $('#ozp-t').textContent=sel.getAttribute('aria-label')||'Seçim yap';
+  const curVal=sel.value;
+  $('#ozp-list').innerHTML=[...sel.options].map((o,i)=>
+    `<button type="button" class="ozp-opt${o.value===curVal?' on':''}" data-pi="${i}"><span>${esc(o.textContent)}</span><span class="ozp-chk"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></button>`
+  ).join('');
+  $('#oz-pick').classList.add('open');
+}
+function closeCustomPicker(){
+  activePickSel=null;
+  $('#oz-pick').classList.remove('open');
 }
 function submitAuth(){
   const parsed=parseInviteOrKey($('#oa-in').value,$('#oa-prov').value);
@@ -1524,6 +1682,7 @@ function render(){
   renderSched();
   renderHws();
   updAdminUI();
+  syncAllSelects();
 }
 const save=()=>{['chats','notes','items','todos','homeworks','cfg'].forEach(k=>wr(k,S[k]));render()};
 let hwFilter='all';
@@ -1628,7 +1787,8 @@ function addHw(){
 let cid=rd('cid',0);
 const cur=()=>S.chats.find(c=>c.id===cid);
 const GO={mic:'<svg viewBox="0 0 24 24"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4zm6-4a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-3.1A8 8 0 0 0 20 11z"/></svg>',send:'<svg viewBox="0 0 24 24"><path d="M3.4 20.4l17.4-8.4L3.4 3.6l-.1 6.5 12.5 1.9-12.5 1.9z"/></svg>'};
-const updGo=()=>{$('#mic').innerHTML=($('#qi').value.trim()||pendingAtt)?GO.send:GO.mic};
+function autoGrowQi(){const q=$('#qi'),cb=$('#cbox');if(!q||!cb)return;const v=q.value;if(!v){cb.classList.remove('exp');q.style.height='';return}q.style.height='auto';const wantExp=v.includes('\n')||v.length>16||q.scrollHeight>40;cb.classList.toggle('exp',wantExp);q.style.height='auto';q.style.height=Math.min(q.scrollHeight,150)+'px'}
+const updGo=()=>{$('#mic').innerHTML=($('#qi').value.trim()||pendingAtt)?GO.send:GO.mic;autoGrowQi()};
 function dw(o){$('#drawer').classList.toggle('open',!!o);$('#scrim').classList.toggle('open',!!o)}
 function tab(i){
   curTab=i;
@@ -1839,9 +1999,9 @@ $('#fi').addEventListener('change',e=>{pickFile(e.target.files[0]);e.target.valu
 $('#ci').addEventListener('change',e=>{pickFile(e.target.files[0]);e.target.value=''});
 on('menu',()=>dw(1));on('scrim',()=>dw(0));on('newc',newChat);on('newc2',newChat);
 $('#qi').addEventListener('input',updGo);
-on('snd',()=>{S.cfg.tts=!S.cfg.tts;if(!S.cfg.tts)speechSynthesis.cancel();wr('cfg',S.cfg);render()});
-const sendQ=()=>{const v=$('#qi').value,a=pendingAtt;$('#qi').value='';clearAtt();tab(0);handle(v,a)};
-$('#qi').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendQ()}});
+on('snd',()=>{S.cfg.tts=!S.cfg.tts;if(!S.cfg.tts)stopSpeak();wr('cfg',S.cfg);render()});
+const sendQ=()=>{const v=$('#qi').value,a=pendingAtt;$('#qi').value='';updGo();clearAtt();tab(0);handle(v,a)};
+$('#qi').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendQ()}});
 on('pomo',()=>{runAction({type:'pomodoro',work:25,break:5})});
 on('pstop',stop);
 on('na',()=>{const t=$('#ni').value.trim();if(!t)return;S.notes.unshift({id:nextId(),ders:sel==='Hepsi'?'Diğer':sel,tip:$('#nt').value,text:t});$('#ni').value='';save()});
@@ -1855,12 +2015,31 @@ on('oa-skip',()=>{wr('authSkip',1);closeAuthModal()});
 on('open-auth',openAuthModal);
 on('adm-btn',unlockAdmin);
 on('adm-re',lockAdmin);
+on('ozp-x',closeCustomPicker);
+$('#oz-pick').addEventListener('click',e=>{if(e.target.id==='oz-pick')closeCustomPicker()});
+$('#ozp-list').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-pi]');
+  if(!btn||!activePickSel)return;
+  const opt=activePickSel.options[+btn.dataset.pi];
+  if(opt){
+    activePickSel.value=opt.value;
+    syncCustomSelect(activePickSel);
+    activePickSel.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+  closeCustomPicker();
+});
 $('#adm-pin').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();unlockAdmin()}});
+$('#tts-v').value=S.cfg.ttsVoice||'ai:Kore';
+$('#tts-r').value=String(S.cfg.ttsRate||'1.05');
+$('#tts-v').addEventListener('change',e=>{S.cfg.ttsVoice=e.target.value;wr('cfg',S.cfg);syncCustomSelect(e.target);toast('Asistan sesi güncellendi')});
+$('#tts-r').addEventListener('change',e=>{S.cfg.ttsRate=e.target.value;wr('cfg',S.cfg);syncCustomSelect(e.target);toast('Konuşma hızı güncellendi')});
 $('#oa-in').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submitAuth()}});
 on('copy-inv',()=>{
   const code=makeInviteCode();
   if(!code){toast('Önce yukarıya kendi API anahtarını gir');return}
-  copyText(code).then(()=>toast('Özay Davet Kodu kopyalandı! Arkadaşına atabilirsin.')).catch(()=>toast('Kopyalanamadı'));
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(code).then(()=>toast('Özay Davet Kodu kopyalandı! Arkadaşına atabilirsin.')).catch(()=>{fallbackCopy(code);toast('Özay Davet Kodu kopyalandı!')});
+  }else{fallbackCopy(code);toast('Özay Davet Kodu kopyalandı!')}
 });
 on('hw-clr',()=>{S.homeworks=S.homeworks.filter(x=>!x.done);save();toast('Tamamlanan ödevler temizlendi')});
 $('#hw-txt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addHw()}});
@@ -1949,6 +2128,7 @@ if(!(S.cfg.key||'').trim()&&!rd('authSkip',0))openAuthModal();
 pushBackGuard(1);
 addEventListener('popstate',()=>{
   guardArmed=0;
+  if($('#oz-pick').classList.contains('open')){closeCustomPicker();pushBackGuard(1);return}
   if($('#ozay-auth').classList.contains('open')){closeAuthModal();pushBackGuard(1);return}
   if($('#selmod').classList.contains('open')){closeSelModal();pushBackGuard(1);return}
   if($('#msgmenu').classList.contains('open')){closeMsgMenu();pushBackGuard(1);return}
