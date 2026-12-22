@@ -254,6 +254,16 @@ small{color:var(--m)}
 .sc-add{margin-top:12px;padding:12px;border-radius:16px;background:var(--c);border:1px solid var(--b);display:grid;gap:8px}
 .sc-add-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sc-foot{display:flex;justify-content:space-between;align-items:center;margin:10px 2px 4px;gap:8px;flex-wrap:wrap}
+/* Ozay Giris Ekrani */
+#ozay-auth{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:none;align-items:center;justify-content:center;padding:20px}
+#ozay-auth.open{display:flex}
+.oa-card{width:100%;max-width:370px;background:var(--c);border:1px solid var(--b);border-radius:24px;padding:24px 20px;display:grid;gap:12px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.oa-logo{width:64px;height:64px;border-radius:18px;margin:0 auto;object-fit:cover;display:none}
+.oa-title{font-size:22px;font-weight:700;background:linear-gradient(135deg,#8ad8ff,#4285f4,#b78cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.oa-sub{font-size:13.5px;color:var(--m);line-height:1.45}
+.oa-card input,.oa-card select{width:100%;box-sizing:border-box;text-align:left}
+.oa-err{font-size:12.5px;color:#ff8a8a;min-height:16px}
+.oa-skip{background:none;border:0;color:var(--m);font-size:12.5px;padding:6px;cursor:pointer;text-decoration:underline}
 /* Odevler sekmesi */
 .hw-item{display:flex;align-items:flex-start;gap:10px;padding:12px 13px;border-radius:16px;background:var(--c);border:1px solid var(--b);margin-bottom:8px}
 .hw-item input[type=checkbox]{margin-top:3px;flex:none}
@@ -298,7 +308,6 @@ small{color:var(--m)}
 #toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(14px);background:#1f2328;border:1px solid var(--b);color:var(--t);padding:10px 16px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:30;max-width:90%;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
-<script src="https://js.puter.com/v2/" async></script>
 </head>
 <body>
 <div id="app">
@@ -359,11 +368,19 @@ small{color:var(--m)}
   <label class="c it sw"><div><b>Hey Özay</b><br><small>Uygulama açık ve ekran açıkken uyandırma kelimesini dinler</small></div><input type="checkbox" id="wk"></label>
   <label class="c it sw"><div><b>Arka plan bildirimleri</b><br><small id="ntf-st">Soru sorup çıktığında yanıt gelince üstten bildirim gönderir</small></div><input type="checkbox" id="ntf"></label>
   <div class="c set">
-   <b>Yapay zekâ (isteğe bağlı)</b>
-   <select id="prov"><option value="gemini">Gemini</option><option value="groq">Groq</option></select>
-   <input id="key" class="secret" type="text" name="ozay_api_token" placeholder="API anahtarı" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true">
-   <input id="model" type="text" name="ozay_model_name" placeholder="Model (boşsa varsayılan)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true">
-   <p style="margin-top:8px"><small>Boş bırakırsan ücretsiz Puter.js ile anahtarsız çalışır (ilk mesajda tek tıkla giriş ister). Kendi Gemini veya Groq anahtarını girersen onu kullanır.</small></p>
+   <b>Yapay zekâ ayarları</b>
+   <div id="adm-lock" style="margin-top:8px">
+    <p style="margin:0 0 8px"><small id="adm-st">Kilitli · API anahtarını görmek veya değiştirmek için admin şifresini gir.</small></p>
+    <div class="row"><input id="adm-pin" type="password" inputmode="numeric" placeholder="Admin şifresi" autocomplete="off" data-lpignore="true" data-1p-ignore="true"><button class="b" id="adm-btn" type="button" style="flex:none">Aç</button></div>
+    <button class="b g" id="open-auth" type="button" style="margin-top:8px;width:100%;font-size:13px">Özay Giriş Ekranı (Davet Kodu Gir)</button>
+   </div>
+   <div id="adm-box" style="display:none;margin-top:8px">
+    <select id="prov"><option value="gemini">Gemini</option><option value="groq">Groq</option></select>
+    <input id="key" class="secret" type="text" name="ozay_api_token" placeholder="API anahtarı" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true">
+    <input id="model" type="text" name="ozay_model_name" placeholder="Model (boşsa varsayılan)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true">
+    <p style="margin-top:8px"><small>Doğrudan Google Gemini veya Groq'a bağlanır (4.5G ve Wi-Fi'da sorunsuz). Arkadaşlarına tek tıkla Özay Davet Kodu kopyalayabilirsin.</small></p>
+    <div class="row" style="margin-top:10px"><button class="b g" id="copy-inv" type="button" style="flex:1;font-size:13px">Özay Davet Kodu Kopyala</button><button class="b g" id="adm-re" type="button" style="flex:none;font-size:13px">Kilitle</button></div>
+   </div>
   </div>
   <button class="b g" id="wipe">Tüm verileri sil</button>
  </div>
@@ -449,6 +466,18 @@ small{color:var(--m)}
   </div>
  </div>
 </div>
+<div id="ozay-auth" role="dialog" aria-modal="true" aria-label="Özay Giriş">
+ <div class="oa-card">
+  <img id="oa-logo" class="oa-logo" alt="Özay">
+  <div class="oa-title">Özay'a Hoş Geldin</div>
+  <div class="oa-sub">Sohbete başlamak için <b>Özay Davet Kodunu</b> veya API anahtarını gir. Bir kere girmen yeterli.</div>
+  <select id="oa-prov" aria-label="Sağlayıcı"><option value="gemini">Gemini (Önerilen)</option><option value="groq">Groq</option></select>
+  <input id="oa-in" type="text" placeholder="OZAY-... davet kodu veya API anahtarı" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true">
+  <div id="oa-err" class="oa-err"></div>
+  <button class="b" id="oa-go" type="button">Giriş Yap</button>
+  <button class="oa-skip" id="oa-skip" type="button">Şimdilik atla (Sadece ders programı, ödev ve notlar)</button>
+ </div>
+</div>
 <div id="scrim"></div>
 <div id="loader" aria-live="polite">
  <div class="oz-orb-wrap"><div class="oz-ring"></div><div class="oz-logo"><img id="ld-img" alt="" style="display:none"></div></div>
@@ -457,7 +486,7 @@ small{color:var(--m)}
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <aside id="drawer">
- <div class="dh">Özay <small style="font-size:11px;font-weight:400;color:var(--m);margin-left:4px">v4.0</small></div>
+ <div class="dh">Özay <small style="font-size:11px;font-weight:400;color:var(--m);margin-left:4px">v4.2</small></div>
  <button class="nc" id="newc2"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Yeni sohbet</button>
  <button class="dl" data-a="tab" data-v="0"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>Sohbet</button>
  <button class="dl" data-a="tab" data-v="1"><svg viewBox="0 0 24 24"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5v-15z"/><path d="M5 20.5A2.5 2.5 0 0 0 7.5 21H19"/></svg>Ders notları</button>
@@ -1242,25 +1271,66 @@ function liveSys(){
   const hwTxt=openHws.length?openHws.map((h,i)=>`${i+1}. ${h.sub}: ${h.text}${h.due?' (Teslim: '+h.due+')':''}`).join('\n'):'Yok';
   return SYS+`\n\nŞu anki tarih/saat: ${dtStr}.\nKullanıcının güncel ders programı:\n${schedTxt}\nBekleyen ödevleri:\n${hwTxt}\nKullanıcı ders programı, sonraki/şimdiki ders, bekleyen ödevleri, yarın çantasına ne koyacağı veya öğretmen/sınıf hakkında sorarsa bu güncel bilgilere bakarak kesin ve kısa cevap ver.`;
 }
-function ensurePuter(){
-  if(typeof puter!=='undefined'&&puter.ai)return Promise.resolve();
-  return new Promise((res,rej)=>{
-    const ex=document.querySelector('script[src*="js.puter.com"]');
-    const done=()=>{if(typeof puter!=='undefined'&&puter.ai)res();else rej('Puter.js yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.')};
-    if(ex){
-      let tries=0;
-      const iv=setInterval(()=>{if(typeof puter!=='undefined'&&puter.ai){clearInterval(iv);res()}else if(++tries>25){clearInterval(iv);done()}},200);
-      return;
-    }
-    const sc=document.createElement('script');sc.src='https://js.puter.com/v2/';sc.onload=done;sc.onerror=()=>rej('Puter.js yüklenemedi.');document.head.appendChild(sc);
-  });
+function makeInviteCode(){
+  const key=(S.cfg.key||'').trim();
+  if(!key)return '';
+  const data=JSON.stringify({p:S.cfg.prov||'gemini',k:key,m:(S.cfg.model||'').trim()});
+  return 'OZAY-'+btoa(unescape(encodeURIComponent(data)));
 }
-function extractPuterText(res){
-  if(typeof res==='string')return res;
-  const c=res?.message?.content??res?.text??res?.choices?.[0]?.message?.content;
-  if(typeof c==='string')return c;
-  if(Array.isArray(c))return c.map(p=>typeof p==='string'?p:(p?.text||'')).join('');
-  return res?String(res):'';
+function parseInviteOrKey(raw,fallbackProv){
+  const v=(raw||'').trim();
+  if(!v)return null;
+  if(/^OZAY-/i.test(v)){
+    try{
+      const obj=JSON.parse(decodeURIComponent(escape(atob(v.slice(5).trim()))));
+      if(obj&&obj.k)return{prov:obj.p||'gemini',key:String(obj.k).trim(),model:String(obj.m||'').trim()};
+    }catch(e){return null}
+  }
+  const p=v.startsWith('gsk_')?'groq':(v.startsWith('AIza')?'gemini':(fallbackProv||'gemini'));
+  return{prov:p,key:v,model:''};
+}
+function openAuthModal(){
+  $('#oa-prov').value=S.cfg.prov||'gemini';
+  $('#oa-in').value='';
+  $('#oa-err').textContent='';
+  $('#ozay-auth').classList.add('open');
+}
+function closeAuthModal(){
+  $('#ozay-auth').classList.remove('open');
+}
+let adminUnlocked=false;
+function pinHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(16)}
+const ADMIN_HASH='8b675fa7';
+function updAdminUI(){
+  const lk=$('#adm-lock'),bx=$('#adm-box'),stEl=$('#adm-st');
+  if(!lk||!bx)return;
+  lk.style.display=adminUnlocked?'none':'block';
+  bx.style.display=adminUnlocked?'block':'none';
+  if(stEl){
+    const has=!!(S.cfg.key||'').trim();
+    stEl.textContent=has
+      ?`Bağlı (${S.cfg.prov==='groq'?'Groq':'Gemini'}) · API anahtarı kilitli. Görmek için admin şifresini gir.`
+      :'Kilitli · API anahtarı henüz girilmedi. Görmek veya düzenlemek için admin şifresini gir.';
+  }
+}
+function unlockAdmin(){
+  const p=($('#adm-pin').value||'').trim();
+  if(pinHash(p)===ADMIN_HASH){
+    adminUnlocked=true;$('#adm-pin').value='';updAdminUI();toast('Admin kilidi açıldı');
+  }else{
+    $('#adm-pin').value='';toast('Hatalı admin şifresi!');
+  }
+}
+function lockAdmin(){
+  adminUnlocked=false;updAdminUI();toast('Ayarlar kilitlendi');
+}
+function submitAuth(){
+  const parsed=parseInviteOrKey($('#oa-in').value,$('#oa-prov').value);
+  if(!parsed||!parsed.key){$('#oa-err').textContent='Geçerli bir Özay Davet Kodu veya API anahtarı gir.';return}
+  S.cfg.prov=parsed.prov;S.cfg.key=parsed.key;if(parsed.model!==undefined)S.cfg.model=parsed.model;
+  $('#prov').value=S.cfg.prov;$('#key').value=S.cfg.key;$('#model').value=S.cfg.model||'';
+  wr('authSkip',0);
+  save();closeAuthModal();toast('Özay girişi tamamlandı!');
 }
 async function ask(q,att){
   const prov=S.cfg.prov||'gemini';
@@ -1279,19 +1349,7 @@ async function ask(q,att){
   c.h=merged;const hist=c.h;
   try{
     let out,r,j,rawBody;
-    if(!key){
-      await ensurePuter();
-      const opts=model?{model}:{};
-      let pres;
-      if(att&&att.isImg&&att.base64){
-        const dataUrl=`data:${att.mime};base64,${att.base64}`;
-        pres=await puter.ai.chat(`${liveSys()}\n\nKullanıcı: ${promptText}`,dataUrl,false,opts);
-      }else{
-        const pMsgs=[{role:'system',content:liveSys()},...hist.map(h=>({role:h.role==='user'?'user':'assistant',content:h.text}))];
-        pres=await puter.ai.chat(pMsgs,false,opts);
-      }
-      out=extractPuterText(pres);
-    }else if(prov==='gemini'){
+    if(prov==='gemini'){
       const contents=hist.map((h,idx)=>{
         const isLast=idx===hist.length-1;
         const parts=[{text:h.text}];
@@ -1348,11 +1406,12 @@ async function handle(t,att,fromVoice){
     reply('Şu an çevrimdışısın — yapay zekâ sohbeti için internet gerekiyor. Görev, ders notu, alışveriş listesi, Pomodoro, zamanlayıcı ve hesap makinesi komutlarını internetsiz kullanmaya devam edebilirsin.');
     return;
   }
-  if(true){
+  if((S.cfg.key||'').trim()){
     st='Düşünüyor…';pill();showThinking();
     try{await ask(t,att)}finally{hideThinking();st='';pill()}
   }else{
-    reply('Bunu yerel olarak yapamıyorum. Ayarlardan API anahtarı girersen fotoğraf, dosya ve tüm soruları cevaplarım.');
+    openAuthModal();
+    reply('Yapay zekâ sohbeti için açılan **Özay Giriş** ekranından davet kodunu veya API anahtarını girmen yeterli.');
   }
 }
 /* ---------- Arayüz (Gruplu Alışveriş Listesi dahil) ---------- */
@@ -1464,6 +1523,7 @@ function render(){
   $('#clist').innerHTML=S.chats.filter(c=>c.msgs.length).map(c=>`<div class="ci${c.id===cid?' on':''}" data-a="oc" data-v="${c.id}"><span>${esc(c.title)}</span><button class="x" data-a="xc" data-v="${c.id}">×</button></div>`).join('')||'<small style="padding:0 10px">Henüz sohbet yok</small>';
   renderSched();
   renderHws();
+  updAdminUI();
 }
 const save=()=>{['chats','notes','items','todos','homeworks','cfg'].forEach(k=>wr(k,S[k]));render()};
 let hwFilter='all';
@@ -1790,6 +1850,18 @@ on('ta',()=>{const t=$('#ti').value.trim();if(!t)return;S.todos.push({id:nextId(
 on('clr',()=>{S.todos=S.todos.filter(x=>!x.done);save()});
 on('hw-add',addHw);
 on('hw-ntf-btn',toggleHwNotif);
+on('oa-go',submitAuth);
+on('oa-skip',()=>{wr('authSkip',1);closeAuthModal()});
+on('open-auth',openAuthModal);
+on('adm-btn',unlockAdmin);
+on('adm-re',lockAdmin);
+$('#adm-pin').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();unlockAdmin()}});
+$('#oa-in').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submitAuth()}});
+on('copy-inv',()=>{
+  const code=makeInviteCode();
+  if(!code){toast('Önce yukarıya kendi API anahtarını gir');return}
+  copyText(code).then(()=>toast('Özay Davet Kodu kopyalandı! Arkadaşına atabilirsin.')).catch(()=>toast('Kopyalanamadı'));
+});
 on('hw-clr',()=>{S.homeworks=S.homeworks.filter(x=>!x.done);save();toast('Tamamlanan ödevler temizlendi')});
 $('#hw-txt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addHw()}});
 on('sa-btn',()=>{
@@ -1872,10 +1944,12 @@ document.addEventListener('visibilitychange',async()=>{
 addEventListener('offline',()=>{pill();if(vmodeOpen)$('#vmode').classList.add('offline');toast('Çevrimdışı mod — yerel özellikler aktif')});
 addEventListener('online',()=>{pill();if(vmodeOpen)$('#vmode').classList.remove('offline');toast('İnternet bağlantısı geri geldi')});
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').then(r=>r.update&&r.update()).catch(()=>{});
-initFont();['#ld-img','#vm-img'].forEach(sel=>{const im=$(sel);if(im){im.onload=()=>{im.style.display='block'};im.src='icon-512.png'}});
+initFont();['#ld-img','#vm-img','#oa-logo'].forEach(sel=>{const im=$(sel);if(im){im.onload=()=>{im.style.display='block'};im.src='icon-512.png'}});
+if(!(S.cfg.key||'').trim()&&!rd('authSkip',0))openAuthModal();
 pushBackGuard(1);
 addEventListener('popstate',()=>{
   guardArmed=0;
+  if($('#ozay-auth').classList.contains('open')){closeAuthModal();pushBackGuard(1);return}
   if($('#selmod').classList.contains('open')){closeSelModal();pushBackGuard(1);return}
   if($('#msgmenu').classList.contains('open')){closeMsgMenu();pushBackGuard(1);return}
   if(vmodeOpen){closeVmode();pushBackGuard(1);return}
