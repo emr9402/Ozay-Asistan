@@ -326,6 +326,26 @@ select.oz-native{display:none!important}
 /* Ozay Giris Ekrani */
 #ozay-auth{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:none;align-items:center;justify-content:center;padding:20px}
 #ozay-auth.open{display:flex}
+#ozay-info{position:fixed;inset:0;z-index:96;background:rgba(0,0,0,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;padding:16px}
+#ozay-info.open{display:flex}
+.inf-card{width:100%;max-width:410px;max-height:82vh;background:var(--c);border:1px solid var(--b);border-radius:24px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.inf-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 12px;border-bottom:1px solid var(--b)}
+.inf-hd h3{font-size:17px;font-weight:600;margin:0;display:flex;align-items:center;gap:8px}
+.inf-body{overflow-y:auto;padding:12px 16px 18px;display:grid;gap:10px;-webkit-overflow-scrolling:touch}
+.inf-item{background:rgba(255,255,255,.03);border:1px solid var(--b);border-radius:16px;padding:11px 13px;display:grid;gap:5px}
+.inf-item.cur{border-color:rgba(138,180,248,.45);background:rgba(138,180,248,.07)}
+.inf-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.inf-ver{font-size:12.5px;font-weight:700;color:var(--a);background:rgba(138,180,248,.14);padding:2px 9px;border-radius:99px}
+.inf-cur{font-size:11px;font-weight:600;color:#081018;background:var(--a);padding:2px 8px;border-radius:99px}
+.inf-title{font-size:13.5px;font-weight:600;color:var(--t)}
+.inf-desc{font-size:12.5px;line-height:1.45;color:var(--m)}
+.act-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.act-chip{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:99px;background:rgba(138,180,248,.13);border:1px solid rgba(138,180,248,.32);color:var(--a);font-size:12.5px;font-weight:500;text-decoration:none;cursor:pointer;font-family:inherit;line-height:1.2}
+.act-chip:active{transform:scale(.97);background:rgba(138,180,248,.22)}
+.ct-list{display:grid;gap:6px;margin-top:8px}
+.ct-it{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--b);font-size:13px}
+.ct-it b{color:var(--t);font-weight:600}
+.ct-it small{color:var(--m);font-size:12px}
 .oa-card{width:100%;max-width:370px;background:var(--c);border:1px solid var(--b);border-radius:24px;padding:24px 20px;display:grid;gap:12px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.7)}
 .oa-logo{width:64px;height:64px;border-radius:18px;margin:0 auto;object-fit:cover;display:none}
 .oa-title{font-size:22px;font-weight:700;background:linear-gradient(135deg,#9ee4ff,#6cb0ff,#c89eff);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -383,7 +403,10 @@ select.oz-native{display:none!important}
 <header id="top">
  <button class="ib" id="menu" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
  <div id="pill"><i></i><span id="pt">Hazır</span></div>
- <button class="ib" id="newc" aria-label="Yeni sohbet"><svg viewBox="0 0 24 24"><path d="M12 20h8"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
+ <div style="display:flex;align-items:center;gap:2px">
+  <button class="ib" id="info-btn" aria-label="Sürüm bilgisi ve yenilikler"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".7" fill="currentColor"/></svg></button>
+  <button class="ib" id="newc" aria-label="Yeni sohbet"><svg viewBox="0 0 24 24"><path d="M12 20h8"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
+ </div>
 </header>
 <main id="pages">
 <section class="v on"><div id="chat"></div></section>
@@ -471,15 +494,22 @@ select.oz-native{display:none!important}
     <div class="row" style="margin-top:10px"><button class="b g" id="copy-inv" type="button" style="flex:1;font-size:13px">Özay Davet Kodu Kopyala</button><button class="b g" id="adm-re" type="button" style="flex:none;font-size:13px">Kilitle</button></div>
    </div>
   </div>
+  <div class="c set" style="margin-top:10px;margin-bottom:10px">
+   <div style="margin-bottom:8px"><b>Hızlı Kişiler (WP · SMS · Arama)</b><br><small>Kayıtlı kişileri numara yazmadan "Anneme WP at" veya "Ali'yi ara" diye kullanabilirsin</small></div>
+   <div class="row" style="margin:0"><input id="ct-n" type="text" placeholder="İsim (Annem, Ali…)" autocomplete="off" data-lpignore="true"><input id="ct-p" type="tel" inputmode="tel" placeholder="05xx..." autocomplete="off"><button class="b" id="ct-a" type="button" style="flex:none;padding:9px 14px">Ekle</button></div>
+   <div class="ct-list" id="ct-list"></div>
+  </div>
   <button class="b g" id="wipe">Tüm verileri sil</button>
   <div class="c set" style="margin-top:12px">
-   <div class="abt-hd"><b>Özay Hakkında</b><span class="abt-ver">v6.1</span></div>
+   <div class="abt-hd"><b>Özay Hakkında</b><span class="abt-ver">v6.8</span></div>
    <ul class="abt-list">
+    <li><i>•</i><span><b>Akıllı algılama:</b> Ürün veya ders programı fotoğrafı ya da WhatsApp ödev mesajı at; Özay özetleyip ilgili sekmeye otomatik eklesin.</span></li>
     <li><i>•</i><span><b>Sesli dinleme:</b> Her cevabın altındaki hoparlöre dokun; okunurken mesajın üstüne basınca duraklar, tekrar basınca devam eder.</span></li>
     <li><i>•</i><span><b>Canlı kamera:</b> Sesli modda kamerayı açıp sorabilir, cevabı karttaki Dinle butonuyla tekrar dinleyebilirsin.</span></li>
-    <li><i>•</i><span><b>Hızlı işlemler:</b> Mesaja basılı tutarak kopyala, düzenle veya metin seç; sağa kaydırarak menüyü aç.</span></li>
+    <li><i>•</i><span><b>Uygulama bağlantıları:</b> WhatsApp, SMS, arama, Google & Yandex Haritalar, MYT Müzik, YouTube Music, Spotify (kitaplık/playlist kısayolları) ve e-posta komutla açılır.</span></li>
     <li><i>•</i><span><b>Çevrimdışı araçlar:</b> Ders programı, ödev hatırlatıcı, Pomodoro, notlar ve alışveriş listesi internetsiz çalışır.</span></li>
    </ul>
+   <button class="b g" id="abt-chg" type="button" style="width:100%;margin-top:8px;padding:8px 12px;font-size:13px">Sürüm Geçmişi (v1.0 – v6.8)</button>
    <div class="abt-ft"><span>Emir tarafından geliştirildi</span><span>Özay Kişisel Asistan</span></div>
   </div>
  </div>
@@ -522,7 +552,7 @@ select.oz-native{display:none!important}
  <div id="cbox">
   <button class="ic" id="att" type="button" aria-label="Fotoğraf veya dosya ekle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   <button class="ic" id="cam" type="button" aria-label="Kamera ile çek"><svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h2l1.3-2h4.4l1.3 2h2A2.5 2.5 0 0 1 20 8.5v9A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5v-9z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
-  <span id="vwave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><textarea id="qi" rows="1" name="ozay_prompt" placeholder="Özay'a sor" enterkeyhint="send" autocomplete="off" data-lpignore="true" data-1p-ignore="true"></textarea>
+  <span id="vwave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><textarea id="qi" rows="1" name="ozay_prompt" placeholder="Özay'a sor" enterkeyhint="enter" autocomplete="off" data-lpignore="true" data-1p-ignore="true"></textarea>
   <button class="ic" id="livebtn" type="button" aria-label="Sesli Asistan Modu"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></button>
   <button id="mic" type="button" aria-label="Konuş"></button>
  </div>
@@ -578,6 +608,15 @@ select.oz-native{display:none!important}
   <div id="ozp-list" class="ozp-list"></div>
  </div>
 </div>
+<div id="ozay-info" role="dialog" aria-modal="true" aria-label="Sürüm Geçmişi">
+ <div class="inf-card">
+  <div class="inf-hd">
+   <h3>Özay Sürüm Geçmişi <span class="abt-ver">v6.8</span></h3>
+   <button class="ib" id="inf-x" type="button" aria-label="Kapat" style="width:36px;height:36px"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="inf-body" id="inf-list"></div>
+ </div>
+</div>
 <div id="ozay-auth" role="dialog" aria-modal="true" aria-label="Özay Giriş">
  <div class="oa-card">
   <img id="oa-logo" class="oa-logo" alt="Özay">
@@ -598,7 +637,7 @@ select.oz-native{display:none!important}
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <aside id="drawer">
- <div class="dh">Özay <small style="font-size:11px;font-weight:400;color:var(--m);margin-left:4px">v6.1</small></div>
+ <div class="dh">Özay <small style="font-size:11px;font-weight:400;color:var(--m);margin-left:4px">v6.8</small></div>
  <button class="nc" id="newc2"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Yeni sohbet</button>
  <button class="dl" data-a="tab" data-v="0"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>Sohbet</button>
  <button class="dl" data-a="tab" data-v="1"><svg viewBox="0 0 24 24"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5v-15z"/><path d="M5 20.5A2.5 2.5 0 0 0 7.5 21H19"/></svg>Ders notları</button>
@@ -630,7 +669,7 @@ const FONTS=[
   {id:'Lexend',desc:'Göz yormayan rahat okuma tasarımı',url:'https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap'}
 ];
 const loadedFonts=new Set(['Google Sans']);
-const S={chats:rd('chats',[]),notes:rd('notes',[]),items:rd('items',[]),todos:rd('todos',[]),homeworks:rd('homeworks',[]),cfg:Object.assign({prov:'gemini',key:'',model:'',tts:true,notif:false,hwNotif:false,font:'Google Sans',ttsVoice:'ai:Kore',ttsRate:'1.05'},rd('cfg',{}))};
+const S={chats:rd('chats',[]),notes:rd('notes',[]),items:rd('items',[]),todos:rd('todos',[]),homeworks:rd('homeworks',[]),contacts:rd('contacts',[]),playlists:rd('playlists',[]),cfg:Object.assign({prov:'gemini',key:'',model:'',tts:true,notif:false,hwNotif:false,font:'Google Sans',ttsVoice:'ai:Kore',ttsRate:'1.05'},rd('cfg',{}))};
 const DAYS=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma'];
 const DSHORT=['Pzt','Sal','Çar','Per','Cum'];
 const DEF_SCHED={
@@ -1017,7 +1056,35 @@ function put(t,w,link,att,anim,stream,mi){
     }
   }
   const pg=$('#chat').parentElement;
-  const appendLink=()=>{if(link){const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.textContent='Aç ↗';d.append(' ',a)}};
+  const appendLink=()=>{
+    if(!link)return;
+    const arr=Array.isArray(link)?link:[link];
+    const valid=arr.filter(Boolean);
+    if(!valid.length)return;
+    const wrap=document.createElement('div');wrap.className='act-chips';
+    valid.forEach(item=>{
+      if(typeof item==='string'){
+        const a=document.createElement('a');a.className='act-chip';a.href=item;a.target='_blank';a.rel='noopener';a.textContent='Aç ↗';wrap.append(a);
+      }else if(item.url){
+        const a=document.createElement('a');a.className='act-chip';a.href=item.url;
+        if(/^https?:/i.test(item.url)){a.target='_blank';a.rel='noopener'}
+        a.textContent=item.label||'Aç ↗';wrap.append(a);
+      }else if(typeof item.tab==='number'){
+        const b=document.createElement('button');b.type='button';b.className='act-chip';b.textContent=item.label||'Sekmeye git →';
+        b.addEventListener('click',e=>{
+          e.stopPropagation();
+          tab(item.tab);
+          if(item.tab===3&&typeof item.sub==='number'){
+            document.querySelectorAll('[data-a="ttab"]').forEach((x,idx)=>x.classList.toggle('on',idx===item.sub));
+            $('#tp0')?.classList.toggle('on',item.sub===0);
+            $('#tp1')?.classList.toggle('on',item.sub===1);
+          }
+        });
+        wrap.append(b);
+      }
+    });
+    if(wrap.children.length)d.append(wrap);
+  };
   const appendSpeak=()=>{
     if(w!=='s'||!t)return;
     const row=document.createElement('div');row.className='m-acts';
@@ -1140,6 +1207,7 @@ function stopSpeak(){
   if(curSrc){try{curSrc.onended=null;curSrc.stop()}catch(e){}curSrc=null}
   if(curAudio){try{curAudio.pause();curAudio.src=''}catch(e){}curAudio=null}
   if(window.speechSynthesis){try{speechSynthesis.cancel()}catch(e){}}
+  if(ttsCtx&&ttsCtx.state==='running'){try{ttsCtx.suspend()}catch(e){}}
   ozUtt=null;
 }
 function togglePauseSpeak(){
@@ -1418,12 +1486,27 @@ function showVpop(txt){
   vt.innerHTML=words.map((w,i)=>`<span class="vw" style="animation-delay:${Math.min(i*25,180)}ms">${esc(w)}</span>`).join(' ');
   vp.classList.add('show');
 }
-function listen(){
+async function ensureMicPerm(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return false;
+  try{
+    const s=await navigator.mediaDevices.getUserMedia({audio:true});
+    s.getTracks().forEach(t=>t.stop());
+    return true;
+  }catch(e){return false}
+}
+function stopWakeNow(){
+  if(!wrec)return false;
+  const old=wrec;wrec=null;
+  try{old.onend=null;old.onerror=null;old.abort()}catch(e){}
+  return true;
+}
+function listen(retried){
   if(!SR)return toast('Bu tarayıcı ses tanımayı desteklemiyor.');
-  if(rec){rec.stop();return}
-  wrec&&wrec.stop();
+  if(rec){try{rec.stop()}catch(e){}return}
+  const hadWake=stopWakeNow();
   stopSpeak();
-  let sent=false,lastTxt='';
+  if(hadWake&&!retried){setTimeout(()=>listen(true),180);return}
+  let sent=false,lastTxt='',retrying=false;
   rec=new SR();rec.lang='tr-TR';rec.interimResults=true;
   rec.onstart=()=>{st='Dinliyorum…';$('#mic').classList.add('l');$('#cbox').classList.add('voice');pill()};
   rec.onresult=e=>{
@@ -1441,24 +1524,42 @@ function listen(){
       handle(q,null,true);
     }
   };
-  rec.onerror=e=>{if(!['no-speech','aborted'].includes(e.error))toast('Mikrofon hatası: '+e.error)};
+  rec.onerror=e=>{
+    const err=e.error||'';
+    if(['not-allowed','service-not-allowed','audio-capture'].includes(err)){
+      if(!retried){
+        retrying=true;
+        ensureMicPerm().then(()=>setTimeout(()=>{if(!rec&&!vmodeOpen)listen(true)},260));
+        return;
+      }
+      toast('Mikrofon açılamadı — Ayarlar > Uygulamalar > Özay > İzinler\'den Mikrofonu aç.');
+      return;
+    }
+    if(!['no-speech','aborted'].includes(err))toast('Mikrofon hatası: '+err);
+  };
   rec.onend=()=>{
     rec=null;
     if(st==='Dinliyorum…')st='';
     $('#mic').classList.remove('l');$('#cbox').classList.remove('voice');showVpop('');pill();
+    if(retrying)return;
     if(!sent&&lastTxt){const q=lastTxt;lastTxt='';handle(q,null,true)}
     wakeLoop();
   };
-  rec.start();
+  try{rec.start()}catch(e){
+    rec=null;
+    if(!retried)ensureMicPerm().then(()=>setTimeout(()=>{if(!rec&&!vmodeOpen)listen(true)},260));
+    else toast('Mikrofon başlatılamadı, tekrar dokun.');
+  }
 }
-function vmListen(keepSub){
+function vmListen(keepSub,retried){
   if(!vmodeOpen)return;
   if(!SR){toast('Bu tarayıcı ses tanımayı desteklemiyor.');closeVmode();return}
   if(rec){try{rec.stop()}catch(e){}return}
-  wrec&&wrec.stop();
+  const hadWake=stopWakeNow();
   stopSpeak();
+  if(hadWake&&!retried){setTimeout(()=>{if(vmodeOpen&&!vmPaused)vmListen(keepSub,true)},180);return}
   vmPaused=false;
-  let sent=false,lastTxt='',silT=null;
+  let sent=false,lastTxt='',silT=null,retrying=false;
   const fire=q=>{
     q=(q||'').trim();
     if(sent||q.length<2)return;
@@ -1486,15 +1587,35 @@ function vmListen(keepSub){
   };
   rec.onerror=e=>{
     clearTimeout(silT);
-    if(e.error==='not-allowed'||e.error==='service-not-allowed'){toast('Mikrofon izni verilmedi.');closeVmode();return}
+    const err=e.error||'';
+    if(['not-allowed','service-not-allowed','audio-capture'].includes(err)){
+      if(!retried&&vmodeOpen){
+        retrying=true;
+        vmSet('listening','Mikrofon bağlanıyor…');
+        ensureMicPerm().then(()=>setTimeout(()=>{if(vmodeOpen&&!rec&&!vmPaused)vmListen(keepSub,true)},260));
+        return;
+      }
+      vmPaused=true;
+      vmSet('paused','Mikrofon açılamadı — tekrar dokun');
+      toast('Mikrofon izni kapalıysa Ayarlar > Uygulamalar > Özay > İzinler\'den aç.');
+      return;
+    }
     if(vmodeOpen&&!sent){vmPaused=true;vmSet('paused','Ses duyulmadı — tekrar konuşmak için dokun')}
   };
   rec.onend=()=>{
     clearTimeout(silT);rec=null;
+    if(retrying)return;
     if(!sent&&lastTxt&&vmodeOpen){const q=lastTxt;lastTxt='';fire(q)}
     else if(!sent&&vmodeOpen&&!vmPaused){vmPaused=true;vmSet('paused','Konuşmak için dokun')}
   };
-  try{rec.start()}catch(e){rec=null;vmPaused=true;vmSet('paused','Konuşmak için dokun')}
+  try{rec.start()}catch(e){
+    rec=null;
+    if(!retried&&vmodeOpen){
+      ensureMicPerm().then(()=>setTimeout(()=>{if(vmodeOpen&&!rec&&!vmPaused)vmListen(keepSub,true)},260));
+    }else{
+      vmPaused=true;vmSet('paused','Konuşmak için dokun');
+    }
+  }
 }
 let vmCamStream=null,vmCamOn=false,vmFacing='environment',lastVmAns='';
 function stopVmCam(){
@@ -1568,15 +1689,15 @@ function vmCaptureFrame(){
   if(vm){vm.classList.add('cam-flash');setTimeout(()=>vm.classList.remove('cam-flash'),140)}
   return{isImg:true,name:'Canlı Kamera',mime:'image/jpeg',base64:dataUrl.split(',')[1],thumb:dataUrl};
 }
-async function openVmode(){
+function openVmode(){
   if(!SR)return toast('Bu tarayıcı ses tanımayı desteklemiyor.');
   unlockAudioCtx();
   vmodeOpen=true;vmPaused=false;
   $('#vmode').classList.add('open');
   $('#vmode').setAttribute('aria-hidden','false');
-  try{vmLock=await navigator.wakeLock.request('screen')}catch(e){}
-  try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('portrait')}catch(e){}
   vmListen();
+  if(navigator.wakeLock&&navigator.wakeLock.request)navigator.wakeLock.request('screen').then(l=>{vmLock=l}).catch(()=>{});
+  if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('portrait').catch(()=>{});
 }
 function closeVmode(){
   vmodeOpen=false;vmPaused=true;
@@ -1609,10 +1730,26 @@ function vmToggleAction(){
 /* ---------- Uygulama içi eylemler (yerel + AI ortak) ---------- */
 const dersOf=s=>{const l=low(s||'');return DERS.find(d=>d!=='Diğer'&&l.includes(low(d).slice(0,4)))||'Diğer'};
 const cap=s=>s?s.charAt(0).toLocaleUpperCase('tr')+s.slice(1):'';
-const SITES=[['youtube','https://www.youtube.com/results?search_query=','YouTube'],['google','https://www.google.com/search?q=','Google'],['hepsiburada','https://www.hepsiburada.com/ara?q=','Hepsiburada']];
+const SITES=[['ytmusic','https://music.youtube.com/search?q=','YouTube Music'],['youtube','https://www.youtube.com/results?search_query=','YouTube'],['spotify','https://open.spotify.com/search/','Spotify'],['maps','https://www.google.com/maps/search/?api=1&query=','Google Haritalar'],['yandex','https://yandex.com.tr/maps/?text=','Yandex Haritalar'],['google','https://www.google.com/search?q=','Google'],['hepsiburada','https://www.hepsiburada.com/ara?q=','Hepsiburada']];
 const UNIT={dakika:6e4,dk:6e4,saniye:1e3,sn:1e3,saat:36e5};
 let uidSeq=0;
 const nextId=()=>Date.now()*100+(++uidSeq%100);
+function findContact(txt){
+  const list=S.contacts||[];
+  if(!txt||!list.length)return null;
+  const q=low(String(txt)).replace(/['’]/g,'');
+  let best=null;
+  for(const c of list){
+    const n=low(c.name||'').trim();
+    if(!n)continue;
+    const stems=[n];
+    if(n.length>=4)stems.push(n.slice(0,-1));
+    if(stems.some(st=>q===st||q.includes(st))){
+      if(!best||n.length>best.name.length)best=c;
+    }
+  }
+  return best;
+}
 function runAction(act){
   if(!act||!act.type)return null;
   if(act.type==='pomodoro'){
@@ -1627,37 +1764,283 @@ function runAction(act){
     return null;
   }
   if(act.type==='stop_timer'){stop();toast('Zamanlayıcı durduruldu');return null}
+  if(act.type==='contact'&&act.name&&act.phone){
+    const name=String(act.name).trim(),phone=String(act.phone).replace(/[^0-9+]/g,'').trim();
+    if(name&&phone){
+      S.contacts=(S.contacts||[]).filter(x=>low(x.name)!==low(name));
+      S.contacts.push({id:nextId(),name,phone});save();
+      toast(`${name} hızlı kişilere eklendi`);
+    }
+    return {label:'Kişileri gör →',tab:4};
+  }
   if(act.type==='todo'&&act.text){
     S.todos.push({id:nextId(),text:String(act.text).trim(),done:false});save();
-    toast('Göreve eklendi');return null;
+    toast('Göreve eklendi');return {label:'Görevlere git →',tab:3,sub:0};
   }
   if(act.type==='note'&&act.text){
     const ders=dersOf(act.ders||''),tip=['Not','Ödev','Özet'].includes(act.tip)?act.tip:'Not';
     S.notes.unshift({id:nextId(),ders,tip,text:String(act.text).trim()});save();
-    toast(`${ders} ${tip.toLocaleLowerCase('tr')} eklendi`);return null;
+    toast(`${ders} ${tip.toLocaleLowerCase('tr')} eklendi`);return {label:'Notlara git →',tab:1};
   }
   if(act.type==='item'&&act.name){
     const grp=cap(String(act.group||'Genel').trim())||'Genel';
-    S.items.push({id:nextId(),name:String(act.name).trim(),price:Math.max(0,+act.price||0),group:grp,done:false});save();
-    toast(`${grp} grubuna eklendi`);return null;
+    const rawP=typeof act.price==='number'?act.price:parseFloat(String(act.price||'0').replace(/\.(?=\d{3}\b)/g,'').replace(',','.').replace(/[^0-9.]/g,''));
+    const price=Math.max(0,isFinite(rawP)?Math.round(rawP):0);
+    S.items.push({id:nextId(),name:String(act.name).trim(),price,group:grp,done:false});save();
+    toast(`Alışverişe eklendi (${grp})`);return {label:'Alışverişe git →',tab:2};
+  }
+  if(act.type==='hw'&&act.text){
+    const sub=dersOf(act.sub||act.ders||'');
+    const due=/^\d{4}-\d{2}-\d{2}$/.test(String(act.due||'').trim())?String(act.due).trim():'';
+    S.homeworks=S.homeworks||[];
+    S.homeworks.unshift({id:nextId(),sub,text:String(act.text).trim(),due,done:false});save();
+    toast(`${sub} ödevi eklendi`);return {label:'Ödevlere git →',tab:3,sub:1};
+  }
+  if(act.type==='sched'&&Array.isArray(act.items)&&act.items.length){
+    const dayMap={pazartesi:'Pazartesi',pzt:'Pazartesi',sali:'Salı','salı':'Salı',sal:'Salı',carsamba:'Çarşamba','çarşamba':'Çarşamba',car:'Çarşamba',persembe:'Perşembe','perşembe':'Perşembe',per:'Perşembe',cuma:'Cuma',cum:'Cuma'};
+    const normDay=d=>{const k=low(String(d||'')).replace(/ı/g,'i').replace(/ç/g,'c').replace(/ş/g,'s').trim();return dayMap[k]||DAYS.find(x=>low(x)===low(String(d||'')))||''};
+    const grouped={};
+    for(const it of act.items){
+      const d=normDay(it.day||it.gun);
+      const code=String(it.code||it.name||it.ders||'').trim();
+      if(!d||!code)continue;
+      (grouped[d]=grouped[d]||[]).push({time:String(it.time||it.saat||'08:30-09:10').trim(),code,tch:String(it.tch||it.teacher||it.hoca||'').trim(),room:String(it.room||it.sinif||'').trim()});
+    }
+    const touched=Object.keys(grouped);
+    if(touched.length){
+      if(act.replace){
+        const clrDays=touched.length>=4?DAYS:touched;
+        clrDays.forEach(d=>{sched[d]=[]});
+      }
+      let added=0;
+      touched.forEach(d=>{
+        sched[d]=sched[d]||[];
+        grouped[d].forEach(it=>{
+          const dup=sched[d].some(x=>low(x.time)===low(it.time)&&low(x.code)===low(it.code));
+          if(!dup){sched[d].push(it);added++}
+        });
+      });
+      saveSched();
+      toast(`${added} ders programa eklendi`);
+      return {label:'Ders Programına git →',tab:5};
+    }
+    return null;
   }
   if(act.type==='search'&&act.query){
-    const found=SITES.find(x=>x[0]===low(act.site||''))||SITES[1];
-    const url=found[1]+encodeURIComponent(String(act.query).trim());
+    const q=String(act.query).trim();
+    const found=SITES.find(x=>x[0]===low(act.site||''))||SITES[5];
+    const url=found[1]+encodeURIComponent(q);
     window.open(url,'_blank','noopener');
-    return url;
+    if(found[0]==='ytmusic')return [{label:'YouTube Music ↗',url},{label:'Spotify ↗',url:'https://open.spotify.com/search/'+encodeURIComponent(q)}];
+    if(found[0]==='spotify')return [{label:'Spotify ↗',url},{label:'YouTube Music ↗',url:'https://music.youtube.com/search?q='+encodeURIComponent(q)}];
+    return {label:`${found[2]}'da Aç ↗`,url};
+  }
+  if(act.type==='whatsapp'){
+    const ct=!act.phone&&act.name?findContact(act.name):null;
+    let ph=String(act.phone||ct?.phone||'').replace(/[^0-9+]/g,'').replace(/^\+/,'');
+    if(ph.length===11&&ph.startsWith('0'))ph='90'+ph.slice(1);
+    else if(ph.length===10&&ph.startsWith('5'))ph='90'+ph;
+    const tx=encodeURIComponent(String(act.text||'').trim());
+    const url=`https://wa.me/${ph}${tx?'?text='+tx:''}`;
+    window.open(url,'_blank','noopener');
+    toast('WhatsApp açılıyor');
+    return {label:ct?`WhatsApp (${ct.name}) ↗`:'WhatsApp\'ta Gönder ↗',url};
+  }
+  if(act.type==='call'){
+    const ct=!act.phone&&act.name?findContact(act.name):null;
+    const ph=String(act.phone||ct?.phone||'').replace(/[^0-9+*#]/g,'');
+    if(!ph)return null;
+    const url='tel:'+ph;
+    try{location.href=url}catch(e){window.open(url,'_self')}
+    toast('Arama ekranı açılıyor');
+    return {label:ct?`${ct.name} Ara ↗`:`${ph} Ara ↗`,url};
+  }
+  if(act.type==='sms'){
+    const ct=!act.phone&&act.name?findContact(act.name):null;
+    const ph=String(act.phone||ct?.phone||'').replace(/[^0-9+]/g,'');
+    const tx=encodeURIComponent(String(act.text||'').trim());
+    const url=`sms:${ph}${tx?'?body='+tx:''}`;
+    try{location.href=url}catch(e){window.open(url,'_self')}
+    toast('SMS ekranı açılıyor');
+    return {label:ct?`SMS (${ct.name}) ↗`:'SMS Gönder ↗',url};
+  }
+  if(act.type==='maps'&&act.destination){
+    const dest=String(act.destination).trim();
+    const gUrl='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest);
+    const yUrl='https://yandex.com.tr/maps/?text='+encodeURIComponent(dest);
+    window.open(gUrl,'_blank','noopener');
+    toast('Google Haritalar açılıyor');
+    return [{label:'Google Haritalar ↗',url:gUrl},{label:'Yandex Haritalar ↗',url:yUrl}];
+  }
+  if(act.type==='yandex_maps'&&act.destination){
+    const dest=String(act.destination).trim();
+    const yUrl='https://yandex.com.tr/maps/?text='+encodeURIComponent(dest);
+    const gUrl='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest);
+    window.open(yUrl,'_blank','noopener');
+    toast('Yandex Haritalar açılıyor');
+    return [{label:'Yandex Haritalar ↗',url:yUrl},{label:'Google Haritalar ↗',url:gUrl}];
+  }
+  if(act.type==='music_lib'){
+    const app=low(act.app||'ytmusic'),sec=low(act.section||'playlists');
+    if(app==='myt'){
+      const url='intent://#Intent;package=com.myt.music;end';
+      try{location.href=url}catch(e){}
+      toast('MYT Müzik açılıyor');
+      return [{label:'MYT Müzik Aç ↗',url},{label:'YouTube Music Kitaplık ↗',url:'https://music.youtube.com/library/playlists'}];
+    }
+    if(app==='spotify'){
+      const url=sec==='liked'?'https://open.spotify.com/collection/tracks':'https://open.spotify.com/collection/playlists';
+      window.open(url,'_blank','noopener');
+      toast('Spotify açılıyor');
+      return [{label:sec==='liked'?'Spotify Beğenilenler ↗':'Spotify Playlistler ↗',url},{label:'YouTube Music Kitaplık ↗',url:'https://music.youtube.com/library/playlists'}];
+    }
+    const url=sec==='liked'?'https://music.youtube.com/playlist?list=LM':(sec==='downloads'||sec==='library'?'https://music.youtube.com/library':'https://music.youtube.com/library/playlists');
+    window.open(url,'_blank','noopener');
+    toast('YouTube Music açılıyor');
+    return [{label:sec==='liked'?'YT Music Beğenilenler ↗':'YT Music Kitaplık ↗',url},{label:'Spotify Playlistler ↗',url:'https://open.spotify.com/collection/playlists'}];
+  }
+  if(act.type==='playlist'&&act.name&&act.url){
+    const name=String(act.name).trim(),url=String(act.url).trim();
+    if(name&&/^https?:\/\//i.test(url)){
+      S.playlists=(S.playlists||[]).filter(x=>low(x.name)!==low(name));
+      S.playlists.push({id:nextId(),name,url});save();
+      toast(`${name} playlisti kaydedildi`);
+      return {label:`${name} Aç ↗`,url};
+    }
+    return null;
+  }
+  if(act.type==='email'){
+    const to=encodeURIComponent(String(act.to||'').trim());
+    const ps=[];
+    if(act.subject)ps.push('subject='+encodeURIComponent(String(act.subject).trim()));
+    if(act.body)ps.push('body='+encodeURIComponent(String(act.body).trim()));
+    const url=`mailto:${to}${ps.length?'?'+ps.join('&'):''}`;
+    try{location.href=url}catch(e){window.open(url,'_self')}
+    toast('E-posta açılıyor');
+    return {label:'E-posta Gönder ↗',url};
   }
   return null;
 }
 /* ---------- Yerel komutlar (basit tekli komutlar; çoklu/gruplu cümleler AI'a gider) ---------- */
 function local(raw){
   const r=raw.trim(),q=low(r),tail=s=>r.slice(r.length-s.length).trim();let m;
+  if(/rehber|kişi.*ekle|numara.*kaydet|kaydet/i.test(q)){
+    const pm=r.match(/(?:\+?90\s*)?0?[2-5]\d{2}[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}/);
+    if(pm){
+      const nm=r.replace(pm[0],'').replace(/\b(?:rehbere|rehber|kişilere|hızlı kişilere|numarasını|numara|ekle|kaydet|olarak)\b/ig,'').replace(/['’]?(?:yi|yı|yu|yü|i|ı|u|ü)\s*$/i,'').trim();
+      if(nm){
+        const chip=runAction({type:'contact',name:cap(nm),phone:pm[0]});
+        reply(`**${cap(nm)}** (${pm[0].trim()}) hızlı kişilere kaydedildi.`,chip);return 1;
+      }
+    }
+  }
+  if(/(?:whatsap+|watsap+|vatsap+|wp|vp)(?:['’]?(?:tan|dan|ta|da|ten|den|te))?\b/i.test(q)&&/yaz|gönder|at|hazırla|mesaj|aç|söyle|ilet/i.test(q)){
+    const pm=r.match(/(?:\+?90\s*)?0?5\d{2}[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}/);
+    const ct=!pm?findContact(r):null;
+    const ph=pm?pm[0]:(ct?ct.phone:'');
+    let msg=r.replace(/(?:\+?90\s*)?0?5\d{2}[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}/,'');
+    if(ct)msg=msg.replace(new RegExp(ct.name.slice(0,Math.max(3,ct.name.length-1))+'[a-zçğıöşü\'’]*','ig'),'');
+    msg=msg.replace(/(?:whatsap+|watsap+|vatsap+|\bwp|\bvp)(?:['’]?(?:tan|dan|ta|da|ten|den|te))?/ig,'').replace(/\s*(?:diye\s+)?(?:yaz|gönder|at|hazırla|mesaj(?:\s+at|\s+gönder|\s+yaz)?|aç|söyle|ilet)\s*$/i,'').replace(/^['"“”\s,:]+|['"“”\s]+$/g,'').trim();
+    let unknownWho='';
+    if(!ph&&msg){
+      const wm=msg.match(/^((?:annem|babam|abim|ablam|kardeşim|hocam|hoca|kanka|arkadaşım|[a-zçğıöşü]{2,14})(?:['’]?(?:ye|ya|e|a)))\s+(.+)$/i);
+      if(wm&&!/^(?:eve|okula|buraya|oraya|dışarıya|içeriye)$/i.test(wm[1])){unknownWho=wm[1];msg=wm[2].trim()}
+    }
+    const chip=runAction({type:'whatsapp',phone:ph,name:ct?.name||'',text:msg});
+    const note=unknownWho?` (**${unknownWho}** Hızlı Kişiler'de kayıtlı değil — numarasız direkt seçmek için bir kez \`${cap(unknownWho.replace(/['’]?(?:ye|ya|e|a)$/i,''))} kaydet 05xx...\` yazabilirsin; şimdilik WhatsApp'tan kişiyi seçip gönder.)`:'';
+    reply(`**WhatsApp**${ct?' ('+ct.name+')':''} hazırlandı${msg?`: **"${msg}"**`:''}.${note}`,chip);return 1;
+  }
+  if(m=r.match(/((?:\+?90\s*)?0?[2-5]\d{2}[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2})\s*(?:numarasını\s*)?(?:ara|çaldır)\b/i)){
+    const chip=runAction({type:'call',phone:m[1]});
+    reply(`**${m[1].trim()}** aranıyor…`,chip);return 1;
+  }
+  if(/\b(?:ara|çaldır)\s*$/i.test(q)&&!/youtube|google|spotify|hepsiburada|harita|maps|yandex|music|müzik/i.test(q)){
+    const ct=findContact(r);
+    if(ct){
+      const chip=runAction({type:'call',phone:ct.phone,name:ct.name});
+      reply(`**${ct.name}** (${ct.phone}) aranıyor…`,chip);return 1;
+    }
+  }
+  if(/^sms\b|sms\s+(?:at|gönder|yaz|hazırla)/i.test(q)){
+    const pm=r.match(/(?:\+?90\s*)?0?5\d{2}[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}/);
+    const ct=!pm?findContact(r):null;
+    const ph=pm?pm[0]:(ct?ct.phone:'');
+    let msg=r.replace(/(?:\+?90\s*)?0?5\d{2}[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}/,'');
+    if(ct)msg=msg.replace(new RegExp(ct.name.slice(0,Math.max(3,ct.name.length-1))+'[a-zçğıöşü\'’]*','ig'),'');
+    msg=msg.replace(/\bsms\b/ig,'').replace(/\b(?:at|gönder|yaz|hazırla)\b/ig,'').trim();
+    const chip=runAction({type:'sms',phone:ph,name:ct?.name||'',text:msg});
+    reply(`**SMS**${ct?' ('+ct.name+')':''} hazırlandı${msg?`: "${msg}"`:''}.`,chip);return 1;
+  }
+  if(/playlist|çalma listesi/i.test(q)&&/https?:\/\//i.test(r)&&/kaydet|ekle/i.test(q)){
+    const um=r.match(/https?:\/\/\S+/i);
+    const nm=r.replace(um[0],'').replace(/\b(?:playlist(?:i|ini|im)?|çalma listesi(?:ni)?|kaydet|ekle|olarak)\b/ig,'').trim();
+    if(um&&nm){
+      const chip=runAction({type:'playlist',name:cap(nm),url:um[0]});
+      reply(`**${cap(nm)}** playlisti kaydedildi.`,chip);return 1;
+    }
+  }
+  if((S.playlists||[]).length&&/playlist|çalma listesi|aç|çal|dinle/i.test(q)){
+    const pl=(S.playlists||[]).find(p=>q.includes(low(p.name)));
+    if(pl){
+      window.open(pl.url,'_blank','noopener');
+      reply(`**${pl.name}** playlisti açılıyor.`,{label:`${pl.name} Aç ↗`,url:pl.url});return 1;
+    }
+  }
+  if(/\bmyt\b|myt\s*müzik|myt\s*music/i.test(q)){
+    const qry=r.replace(/\bmyt\b(?:\s*(?:müzik|music))?(?:['’]?(?:te|ten|ta|tan|de|den|da|dan))?/ig,'').replace(/\b(?:aç|çal|dinle|ara|bul|indirilenler(?:i|im)?|playlist(?:ler|leri|im)?|kitaplık|şarkı(?:lar|larım)?)\b/ig,'').trim();
+    const chip=runAction({type:'music_lib',app:'myt',section:'downloads'});
+    if(qry){
+      const ytUrl='https://music.youtube.com/search?q='+encodeURIComponent(qry);
+      reply(`**MYT Müzik** açılıyor${qry?` ("${qry}" için YouTube Music araması da hazır)`:''}.`,[chip[0],{label:`YT Music: ${qry} ↗`,url:ytUrl}]);
+    }else{
+      reply('**MYT Müzik** açılıyor. (Android güvenlik kısıtı gereği indirilen dosyalar uygulama dışından okunamaz, doğrudan uygulamaya yönlendiriyorum.)',chip);
+    }
+    return 1;
+  }
+  if(/(?:yt\s*music|youtube\s*music|yt\s*müzik|youtube\s*müzik|spotify)/i.test(q)&&/playlist|çalma liste|kitaplık|kitaplığ|beğenilen|indirilen|şarkılarım/i.test(q)){
+    const isSpot=/spotify/i.test(q);
+    const sec=/beğenilen/i.test(q)?'liked':(/indirilen|kitaplık|kitaplığ/i.test(q)?'library':'playlists');
+    const chip=runAction({type:'music_lib',app:isSpot?'spotify':'ytmusic',section:sec});
+    reply(`**${isSpot?'Spotify':'YouTube Music'}** ${sec==='liked'?'beğenilen şarkılar':'kitaplık / playlistler'} açılıyor.`,chip);return 1;
+  }
+  if(/yandex|yandeks/i.test(q)&&/harita|maps|navigasyon|yol tarifi|götür|git|rota|konum|aç|ara|bul|göster/i.test(q)){
+    const dest=r.replace(/(?:yandex|yandeks)(?:['’]?(?:ten|tan|den|dan|te|ta|de|da))?/ig,'').replace(/(?:maps|harita(?:lar)?|navigasyon)(?:['’]?(?:ten|tan|den|dan|te|ta|de|da))?/ig,'').replace(/\b(?:için|yol tarifi(?:ni)?|navigasyon(?:u)?|nasıl giderim|götür|gidelim|git|rota(?:sı)?|konum(?:u)?|aç|başlat|göster|ara|bul|ver|bana)\b/ig,'').replace(/['’](?:ye|ya|ne|na|e|a)\s*$/i,'').replace(/\s+/g,' ').trim();
+    if(dest){
+      const chip=runAction({type:'yandex_maps',destination:dest});
+      reply(`**${dest}** için **Yandex Haritalar** açılıyor.`,chip);return 1;
+    }
+  }
+  if(/(?:google|gugıl)?\s*(?:harita(?:lar)?|maps)(?:['’]?(?:ten|tan|den|dan|te|ta|de|da))?|yol tarifi|navigasyon|nasıl giderim|\bgötür\b/i.test(q)&&!/nasıl\s+(?:yapılır|olur|çalışır)/i.test(q)){
+    const dest=r.replace(/(?:google|gugıl)(?:['’]?(?:dan|tan|da|ta))?/ig,'').replace(/(?:harita(?:lar)?|maps)(?:['’]?(?:ten|tan|den|dan|te|ta|de|da))?/ig,'').replace(/\b(?:için|yol tarifi(?:ni)?|navigasyon(?:u)?|nasıl giderim|götür|gidelim|git|rota(?:sı)?|konum(?:u)?|aç|başlat|göster|ara|bul|ver|bana)\b/ig,'').replace(/['’](?:ye|ya|ne|na|e|a)\s*$/i,'').replace(/\s+/g,' ').trim();
+    if(dest&&dest.length>=2){
+      const chip=runAction({type:'maps',destination:dest});
+      reply(`**${dest}** için **Google Haritalar** yol tarifi açılıyor.`,chip);return 1;
+    }
+  }
+  if(m=r.match(/^(?:yt\s*music|youtube\s*music|yt\s*müzik|youtube\s*müzik|şarkı\s*aç|müzik\s*aç)(?:['’]?(?:te|ten|ta|tan|de|den|da|dan))?\s+(.+?)\s*(?:çal|aç|ara|bul|dinle)?$/i)){
+    const qry=m[1].trim();
+    if(qry){
+      const chip=runAction({type:'search',site:'ytmusic',query:qry});
+      reply(`**YouTube Music** üzerinde **"${qry}"** açılıyor.`,chip);return 1;
+    }
+  }
+  if(m=r.match(/^spotify(?:['’]?(?:da|dan|ta|tan|de|den))?\s+(.+?)\s*(?:çal|aç|ara|bul|dinle)?$/i)){
+    const qry=m[1].trim();
+    const chip=runAction({type:'search',site:'spotify',query:qry});
+    reply(`**Spotify** üzerinde **"${qry}"** aranıyor.`,chip);return 1;
+  }
+  if(m=r.match(/([a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,})\s*(?:adresine\s*)?(?:mail|e-?posta)\s*(?:at|gönder|yaz|hazırla)?\s*(.*)$/i)){
+    const url=runAction({type:'email',to:m[1],body:(m[2]||'').trim()});
+    reply(`**${m[1]}** için e-posta taslağı açılıyor.`,url);return 1;
+  }
   if(m=q.match(/^(?:görev|yapılacak)[a-zçğıöşü]*\s*(?:ekle)?\s*[:,]\s*(.+)$/)||q.match(/^(?:görev|yapılacak)[a-zçğıöşü]*\s+ekle\s+(.+)$/)){
     const txt=tail(m[1]);
     runAction({type:'todo',text:txt});
     reply(`**"${txt}"** görevlere eklendi.`);return 1}
   if(m=q.match(/^(.*?)\s*(not|ödev|özet)[a-zçğıöşü]*\s+(?:ekle|yaz|kaydet)\s*[:,]?\s*(.+)$/)){
     const tip={not:'Not',ödev:'Ödev',özet:'Özet'}[m[2]],ders=dersOf(m[1]),txt=tail(m[3]);
+    const hasAi=navigator.onLine&&(S.cfg.key||'').trim();
+    if(tip==='Ödev'&&hasAi&&(txt.length>65||/\n/.test(r)||/yarın|pazartesi|salı|çarşamba|perşembe|cuma|haftaya|\d{1,2}[./-]\d{1,2}/i.test(txt)))return 0;
     if(tip==='Ödev'){S.homeworks.unshift({id:nextId(),sub:ders,text:txt,due:'',done:false});save();reply(`**${ders}** ödevi olarak **"${txt}"** Ödevler sekmesine eklendi.`);return 1}
     runAction({type:'note',ders,tip,text:txt});
     reply(`**${ders} ${tip.toLocaleLowerCase('tr')}** olarak "${txt}" eklendi.`);return 1}
@@ -1779,20 +2162,16 @@ Cevap stili:
 
 | Özellik | A Modeli | B Modeli |
 | :--- | :--- | :--- |
-| ... | ... | ... |
+| ... | ... | ... | <br> Tablonun hemen altına da hangisinin kime daha uygun olduğunu **kalın** vurgularla kısaca özetle. <br> - Kullanıcı "listele", "özellikleri dahil", "hepsini say", "öner" gibi çoklu bir şey istediğinde ASLA 1 örnekle geçiştirme; ilgili tüm seçenekleri madde işaretleri (- ) ile eksiksiz listele. <br> - Okunabilirliği artırmak için ürün adlarını, önemli kavramları, sayıları ve kritik noktaları mutlaka **kalın** (**metin**) yaz. Gerektiğinde kısa başlıklar (### Başlık) ve maddeler (- ) kullan. <br> - Kullanıcı uygulama içinde bir işlem yapmak isterse (pomodoro, zamanlayıcı, görev, ders notu/ödevi/özeti, alışveriş listesi veya site araması), cevabının en sonuna her bir öğe için ayrı satırda tam şu formatta gizli komut ekle ve kullanıcının yazdığı metinleri/grupları birebir koru: <br> - Pomodoro: [[ACTION:{"type":"pomodoro","work":25,"break":10}]] <br> - Zamanlayıcı: [[ACTION:{"type":"timer","minutes":15,"label":"Zamanlayıcı"}]] <br> - Zamanlayıcı durdur: [[ACTION:{"type":"stop_timer"}]] <br> - Görev ekle: [[ACTION:{"type":"todo","text":"kullanıcının tam metni"}]] <br> - Ödev ekle (Ödevler sekmesine gider; due teslim tarihi YYYY-MM-DD, bilinmiyorsa ""): [[ACTION:{"type":"hw","sub":"Fizik","text":"Kısa net ödev özeti","due":"2026-12-28"}]] <br> - Ders programı ekle (Ders Programı sekmesine gider; tam haftalık yeni programda "replace":true, eklemede false): [[ACTION:{"type":"sched","replace":false,"items":[{"day":"Pazartesi","time":"08:30-09:10","code":"Matematik","tch":"Öğretmen Adı","room":"Sınıf"}]}]] <br> - Ders notu/özeti (Notlar sekmesine gider): [[ACTION:{"type":"note","ders":"Matematik","tip":"Not","text":"kısa özet"}]] <br> - Alışveriş ürünü (her ürün için ayrı [[ACTION:...]] satırı yaz; price sadece TL sayı olsun): [[ACTION:{"type":"item","name":"Marka Model (opsiyonel 1 kısa özellik)","price":450,"group":"Teknoloji"}]] <br> - Site/uygulama araması (ytmusic, youtube, spotify, maps, yandex, google, hepsiburada): [[ACTION:{"type":"search","site":"ytmusic","query":"aranacak ifade"}]] <br> - Hızlı kişi kaydet (WP/SMS/arama için): [[ACTION:{"type":"contact","name":"Annem","phone":"05321234567"}]] <br> - WhatsApp mesajı hazırla (ASLA "WhatsApp'a erişemiyorum" deme; kişi kayıtlı değilse phone:"" bırakıp sadece temiz mesajı yaz): [[ACTION:{"type":"whatsapp","phone":"","name":"","text":"mesaj metni"}]] <br> - Telefon araması: [[ACTION:{"type":"call","phone":"05551234567","name":""}]] <br> - SMS hazırla: [[ACTION:{"type":"sms","phone":"","name":"","text":"mesaj metni"}]] <br> - Google Haritalar yol tarifi (ASLA "haritalara erişemiyorum" deme): [[ACTION:{"type":"maps","destination":"gidilecek yer"}]] <br> - Yandex Haritalar konum/yol tarifi: [[ACTION:{"type":"yandex_maps","destination":"gidilecek yer"}]] <br> - Müzik kitaplık/playlist/MYT aç (app: ytmusic|spotify|myt, section: playlists|liked|library|downloads): [[ACTION:{"type":"music_lib","app":"ytmusic","section":"playlists"}]]
 
-  Tablonun hemen altına da hangisinin kime daha uygun olduğunu **kalın** vurgularla kısaca özetle.
-- Kullanıcı "listele", "özellikleri dahil", "hepsini say", "öner" gibi çoklu bir şey istediğinde ASLA 1 örnekle geçiştirme; ilgili tüm seçenekleri madde işaretleri (- ) ile eksiksiz listele.
-- Okunabilirliği artırmak için ürün adlarını, önemli kavramları, sayıları ve kritik noktaları mutlaka **kalın** (**metin**) yaz. Gerektiğinde kısa başlıklar (### Başlık) ve maddeler (- ) kullan.
-- Kullanıcı uygulama içinde bir işlem yapmak isterse (pomodoro, zamanlayıcı, görev, ders notu/ödevi/özeti, alışveriş listesi veya site araması), cevabının en sonuna her bir öğe için ayrı satırda tam şu formatta gizli komut ekle ve kullanıcının yazdığı metinleri/grupları birebir koru:
-  - Pomodoro: [[ACTION:{"type":"pomodoro","work":25,"break":10}]]
-  - Zamanlayıcı: [[ACTION:{"type":"timer","minutes":15,"label":"Zamanlayıcı"}]]
-  - Zamanlayıcı durdur: [[ACTION:{"type":"stop_timer"}]]
-  - Görev ekle: [[ACTION:{"type":"todo","text":"kullanıcının tam metni"}]]
-  - Ders notu/ödevi/özeti: [[ACTION:{"type":"note","ders":"Matematik","tip":"Ödev","text":"kullanıcının tam metni"}]]
-  - Alışveriş ürünü (her ürün için ayrı [[ACTION:...]] satırı yaz, market/hepsiburada/eczane gibi yer belirtildiyse "group" alanına yaz): [[ACTION:{"type":"item","name":"Ekmek","price":0,"group":"Market"}]]
-  - Site araması: [[ACTION:{"type":"search","site":"youtube","query":"aranacak ifade"}]]
-- Normal sohbet, karşılaştırma veya ürün listeleme sorularında (kullanıcı "listeme ekle" demedikçe) [[ACTION:...]] ekleme.`;
+  - Playlist linki kaydet: [[ACTION:{"type":"playlist","name":"Antrenman","url":"https://..."}]]
+  - E-posta hazırla: [[ACTION:{"type":"email","to":"kisi@ornek.com","subject":"Konu","body":"Mesaj"}]]
+- AKILLI OTOMATİK ALGILAMA (fotoğraf, ekran görüntüsü veya yapıştırılan mesaj):
+  1. Ürün fotoğrafı/sepet ekran görüntüsü (mouse, kulaklık, kitap vb.): Birden fazla ürün varsa her biri için ayrı [[ACTION:{"type":"item",...}]] yaz. Tüm teknik özellikleri DÖKME! Sadece **Marka Model** ve isteğe bağlı **en önemli 1 kısa özellik** (parantez içinde 2-3 kelime) yaz, fiyatı TL sayı olarak "price" alanına, uygun kategoriyi/mağazayı "group" alanına koyup Alışveriş'e ekle.
+  2. Ders programı fotoğrafı: Fotoğraftaki tüm gün, saat, ders, hoca ve sınıf bilgilerini okuyup tek bir [[ACTION:{"type":"sched",...}]] komutuyla Ders Programı'na ekle.
+  3. WhatsApp / sınıf grubu ödev mesajı (metin veya ekran görüntüsü): Grupta yazılanları BİREBİR KOPYALAMA! Mesajda birden fazla ödev varsa her biri için ayrı [[ACTION:{"type":"hw",...}]] yaz. Gereksiz sohbeti ayıkla; sadece ders adı ("sub"), kısa net görev ("text") ve bugünün tarihine göre hesapladığın teslim tarihini ("due":"YYYY-MM-DD") çıkarıp Ödevler'e ekle.
+  4. Tahta/defter notu fotoğrafı ise temiz özetleyip "note" ile Notlar'a, yapılacak iş ise "todo" ile Görevler'e ekle.
+  5. Normal sohbet, soru çözümü, karşılaştırma veya genel ürün önerisi sorularında gereksiz yere [[ACTION:...]] ekleme.`;
 async function fetchRetry(url,opts){
   let lastErr;
   for(let attempt=0;attempt<3;attempt++){
@@ -1816,7 +2195,8 @@ function liveSys(){
   const schedTxt=DAYS.map(d=>`${d}: `+(sched[d]||[]).map((x,i)=>`${i+1}.${x.code}(${x.time}${x.tch?','+x.tch:''}${x.room?','+x.room:''})`).join(', ')).join('\n');
   const openHws=(S.homeworks||[]).filter(x=>!x.done);
   const hwTxt=openHws.length?openHws.map((h,i)=>`${i+1}. ${h.sub}: ${h.text}${h.due?' (Teslim: '+h.due+')':''}`).join('\n'):'Yok';
-  return SYS+`\n\nŞu anki tarih/saat: ${dtStr}.\nKullanıcının güncel ders programı:\n${schedTxt}\nBekleyen ödevleri:\n${hwTxt}\nKullanıcı ders programı, sonraki/şimdiki ders, bekleyen ödevleri, yarın çantasına ne koyacağı veya öğretmen/sınıf hakkında sorarsa bu güncel bilgilere bakarak kesin ve kısa cevap ver.`;
+  const ctTxt=(S.contacts||[]).length?(S.contacts||[]).map(c=>`${c.name}: ${c.phone}`).join(', '):'Yok';
+  return SYS+`\n\nŞu anki tarih/saat: ${dtStr}.\nKayıtlı hızlı kişiler: ${ctTxt}\nKullanıcının güncel ders programı:\n${schedTxt}\nBekleyen ödevleri:\n${hwTxt}\nKullanıcı ders programı, sonraki/şimdiki ders, bekleyen ödevleri, yarın çantasına ne koyacağı veya öğretmen/sınıf hakkında sorarsa bu güncel bilgilere bakarak kesin ve kısa cevap ver.`;
 }
 function makeInviteCode(){
   const key=(S.cfg.key||'').trim();
@@ -1845,6 +2225,34 @@ function openAuthModal(){
 }
 function closeAuthModal(){
   $('#ozay-auth').classList.remove('open');
+}
+const CHANGELOG=[
+  {v:'v1.0',t:'İlk Sürüm',d:'Özay kişisel asistan doğdu: yapay zekâ sohbeti, Notlar, Alışveriş listesi, Görevler, Pomodoro ve zamanlayıcı.'},
+  {v:'v2.0',t:'Çevrimdışı PWA & Kişiselleştirme',d:'İnternetsiz çalışma desteği, koyu tema, yazı tipi seçici ve hızlı yerel komutlar eklendi.'},
+  {v:'v3.0',t:'Ders Programı & Kamera',d:'Haftalık Ders Programı sekmesi, ana ekran günlük ders kartı ve fotoğraf yükleyerek soru çözme geldi.'},
+  {v:'v4.0',t:'Ödevler, Davet Kodu & Sesli Okuma',d:'Ödevler alt sekmesi ve 3 gün kala teslim hatırlatıcıları, Özay Davet Kodu ile giriş ekranı, Türkçe sesli cevap okuma ve Huawei uyumu eklendi.'},
+  {v:'v4.5',t:'Tek Dokunuşla Dinle & Duraklat',d:'Her cevabın altına hoparlör ikonu, mesaja dokunarak ses duraklat/devam et ve Android otomatik ses oynatma düzeltmesi geldi.'},
+  {v:'v5.0',t:'Canlı Sesli & Canlı Kamera Modu',d:'Tam ekran canlı kamera eklendi: kamerayı gösterip konuşarak anında soru sorma, ön/arka kamera değiştirme ve düşük ışık iyileştirmesi.'},
+  {v:'v5.5',t:'Hızlı Parçalı Ses & Canlı Cevap Kartı',d:'İlk cümleden hızlı sesli okuma, erkek/kadın Türkçe ses seçimi, canlı modda sabit Dinle/Duraklat cevap kartı ve dar ekran uyumu.'},
+  {v:'v6.0',t:'Özay Hakkında & Arayüz Testleri',d:'Ayarlar altına Özay Hakkında kartı eklendi, tüm sekmeler ve dar ekranlar baştan sona test edilip pürüzler giderildi.'},
+  {v:'v6.2',t:'Telefon Uygulama Bağlantıları',d:'WhatsApp mesajı, telefon araması, SMS, Google Haritalar yol tarifi, Spotify, YouTube ve e-posta komutla açılabilir hale geldi.'},
+  {v:'v6.3',t:'Huawei & Android Mikrofon Kararlılığı',d:'Aralıklı "mikrofon izni verilmedi" hatası için otomatik izin tazeleme, ses odağı bırakma ve anlık başlatma düzeltmesi.'},
+  {v:'v6.4',t:'Akıllı Fotoğraf/Mesaj Algılama & Sürüm Geçmişi',d:'Ürün fotoğrafını marka/model/fiyatla Alışverişe, ders programı fotoğrafını öğretmen/saatle Ders Programına, WhatsApp ödev mesajlarını özetleyip Ödevlere otomatik ekleme ve Info (Sürüm Geçmişi) tuşu eklendi.'},
+  {v:'v6.5',t:'YouTube Music & Yandex Haritalar Bağlantıları',d:'WhatsApp, SMS, arama, Spotify, YouTube ve Google Haritalar yanına YouTube Music şarkı açma ve Yandex Haritalar konum/yol tarifi bağlantıları eklendi.'},
+  {v:'v6.6',t:'Hızlı Kişiler & Tek Dokunuşlu Aksiyon Kartları',d:'Numara yazmadan isimle WhatsApp/SMS/arama için Hızlı Kişiler rehberi, cevapların altında tek dokunuşla ilgili sekmeye veya uygulamaya (Google/Yandex Haritalar, YT Music/Spotify) geçiş butonları ve çoklu ürün/ödev algılama eklendi.'},
+  {v:'v6.7',t:'Akıllı WhatsApp Mesaj Ayrıştırma',d:'Sesli/yazılı tüm WhatsApp yazımlarını (vatsap, watsap, wp) tanıma, kayıtlı olmayan kişi adını mesaj metninden otomatik ayıklama ve Hızlı Kişiler yönlendirmesi eklendi.'},
+  {v:'v6.8',t:'Klavye Alt Satır, Gelişmiş Harita & Müzik Kısayolları',d:'Klavyedeki Enter tuşu alt satıra geçecek şekilde ayarlandı; Google/Yandex Haritalar doğal Türkçe komutları güçlendirildi; MYT Müzik açma, Spotify & YouTube Music kitaplık/playlist kısayolları ve playlist kaydetme eklendi.',cur:1}
+];
+function openInfoModal(){
+  const box=$('#inf-list');
+  if(box&&!box.children.length){
+    box.innerHTML=CHANGELOG.map(x=>`<div class="inf-item${x.cur?' cur':''}"><div class="inf-top"><span class="inf-ver">${x.v}</span>${x.cur?'<span class="inf-cur">Güncel</span>':''}<span class="inf-title">${esc(x.t)}</span></div><div class="inf-desc">${esc(x.d)}</div></div>`).join('');
+  }
+  $('#ozay-info').classList.add('open');
+  if(box)setTimeout(()=>{box.scrollTop=box.scrollHeight},40);
+}
+function closeInfoModal(){
+  $('#ozay-info').classList.remove('open');
 }
 let adminUnlocked=false;
 function pinHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(16)}
@@ -1933,7 +2341,7 @@ async function ask(q,att){
   const key=(S.cfg.key||'').trim();
   const model=(S.cfg.model||'').trim();
   const c=cur();
-  const promptText=q||(att?.isImg?'Bu fotoğrafı incele ve açıkla.':'Bu dosyayı incele ve özetle.');
+  const promptText=q||(att?.isImg?'Bu fotoğrafı incele; ürün, ders programı, WhatsApp ödev mesajı, görev veya ders notu ise otomatik özetleyip ilgili sekmeye ekle, değilse kısaca açıkla.':'Bu dosyayı incele ve özetle.');
   const histEntry=att?.text?`${promptText}\n\n[Dosya: ${att.name}]\n${att.text}`:(att?`${promptText} [Ek: ${att.name}]`:promptText);
   const histLim=vmodeOpen?2:6;
   const prev=(c.h||[]).filter(h=>h&&h.text&&String(h.text).trim()).slice(-histLim).map(h=>({role:h.role,text:String(h.text).slice(0,vmodeOpen?500:1800)}));
@@ -1982,11 +2390,21 @@ async function ask(q,att){
       out=j.choices?.[0]?.message?.content;
     }
     if(!out)throw 'Boş cevap geldi, tekrar dener misin?';
-    let link=null;
+    const links=[];
     const clean=out.replace(/\[\[ACTION:(\{[\s\S]*?\})\]\]/g,(_,js)=>{
-      try{const res=runAction(JSON.parse(js));if(res)link=res}catch(e){}
+      try{
+        const res=runAction(JSON.parse(js));
+        if(res){
+          const arr=Array.isArray(res)?res:[res];
+          arr.forEach(x=>{
+            const key=typeof x==='string'?x:(x.url||('tab:'+x.tab+':'+(x.sub||0)));
+            if(!links.some(y=>(typeof y==='string'?y:(y.url||('tab:'+y.tab+':'+(y.sub||0))))===key))links.push(x);
+          });
+        }
+      }catch(e){}
       return '';
     }).trim()||'Tamamdır, hallettim.';
+    const link=links.length?(links.length===1?links[0]:links):null;
     hist.push({role:'assistant',text:clean.slice(0,1800)});
     hideThinking();
     reply(clean,link);
@@ -2124,10 +2542,15 @@ function render(){
   $('#clist').innerHTML=S.chats.filter(c=>c.msgs.length).map(c=>`<div class="ci${c.id===cid?' on':''}" data-a="oc" data-v="${c.id}"><span>${esc(c.title)}</span><button class="x" data-a="xc" data-v="${c.id}">×</button></div>`).join('')||'<small style="padding:0 10px">Henüz sohbet yok</small>';
   renderSched();
   renderHws();
+  const ctl=$('#ct-list');
+  if(ctl){
+    const cs=S.contacts||[];
+    ctl.innerHTML=cs.length?cs.map(c=>`<div class="ct-it"><div><b>${esc(c.name)}</b> <small>${esc(c.phone)}</small></div><button class="b g" type="button" data-a="xct" data-v="${c.id}" style="padding:4px 10px;font-size:12px">Sil</button></div>`).join(''):'<small style="color:var(--m)">Henüz kayıtlı kişi yok. Örn: "Annem kaydet 0532..."</small>';
+  }
   updAdminUI();
   syncAllSelects();
 }
-const save=()=>{['chats','notes','items','todos','homeworks','cfg'].forEach(k=>wr(k,S[k]));render()};
+const save=()=>{['chats','notes','items','todos','homeworks','contacts','playlists','cfg'].forEach(k=>wr(k,S[k]));render()};
 let hwFilter='all';
 const HW_SUBS=['Matematik','Biyoloji','Fizik','Kimya','Edebiyat','Tarih','Coğrafya','Felsefe','İngilizce','Din Kültürü','Meslek / Atölye','Diğer'];
 function hwDueInfo(due){
@@ -2420,6 +2843,7 @@ document.addEventListener('click',e=>{
   else if(a==='xi'){S.items=S.items.filter(x=>x.id!==id);save()}
   else if(a==='xt'){S.todos=S.todos.filter(x=>x.id!==id);save()}
   else if(a==='xhw'){S.homeworks=S.homeworks.filter(x=>x.id!==id);save()}
+  else if(a==='xct'){S.contacts=(S.contacts||[]).filter(x=>x.id!==id);save();toast('Kişi silindi')}
   else if(a==='ttab'){ttab(+b.dataset.v)}
   else if(a==='hwf'){hwFilter=b.dataset.v;renderHws()}
   else if(a==='di'){f('items').done=b.checked;save()}
@@ -2452,10 +2876,10 @@ on('vm-ans-spk',()=>{
 on('att-rm',clearAtt);
 $('#fi').addEventListener('change',e=>{pickFile(e.target.files[0]);e.target.value=''});
 $('#ci').addEventListener('change',e=>{pickFile(e.target.files[0]);e.target.value=''});
-on('menu',()=>dw(1));on('scrim',()=>dw(0));on('newc',newChat);on('newc2',newChat);
+on('menu',()=>dw(1));on('scrim',()=>dw(0));on('info-btn',openInfoModal);on('abt-chg',openInfoModal);on('inf-x',closeInfoModal);$('#ozay-info').addEventListener('click',e=>{if(e.target.id==='ozay-info')closeInfoModal()});on('newc',newChat);on('newc2',newChat);
 $('#qi').addEventListener('input',updGo);
 const sendQ=()=>{const v=$('#qi').value,a=pendingAtt;$('#qi').value='';updGo();clearAtt();tab(0);handle(v,a)};
-$('#qi').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendQ()}});
+$('#qi').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();sendQ()}});
 on('pomo',()=>{runAction({type:'pomodoro',work:25,break:5})});
 on('pstop',stop);
 on('na',()=>{const t=$('#ni').value.trim();if(!t)return;S.notes.unshift({id:nextId(),ders:sel==='Hepsi'?'Diğer':sel,tip:$('#nt').value,text:t});$('#ni').value='';save()});
@@ -2496,6 +2920,7 @@ on('copy-inv',()=>{
   }else{fallbackCopy(code);toast('Özay Davet Kodu kopyalandı!')}
 });
 on('hw-clr',()=>{S.homeworks=S.homeworks.filter(x=>!x.done);save();toast('Tamamlanan ödevler temizlendi')});
+on('ct-a',()=>{const n=$('#ct-n').value.trim(),p=$('#ct-p').value.trim();if(!n||!p)return toast('İsim ve numara gir.');runAction({type:'contact',name:n,phone:p});$('#ct-n').value='';$('#ct-p').value=''});
 $('#hw-txt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addHw()}});
 on('sa-btn',()=>{
   const time=$('#sa-time').value.trim(),code=$('#sa-code').value.trim();
@@ -2583,6 +3008,7 @@ pushBackGuard(1);
 addEventListener('popstate',()=>{
   guardArmed=0;
   if($('#oz-pick').classList.contains('open')){closeCustomPicker();pushBackGuard(1);return}
+  if($('#ozay-info').classList.contains('open')){closeInfoModal();pushBackGuard(1);return}
   if($('#ozay-auth').classList.contains('open')){closeAuthModal();pushBackGuard(1);return}
   if($('#selmod').classList.contains('open')){closeSelModal();pushBackGuard(1);return}
   if($('#msgmenu').classList.contains('open')){closeMsgMenu();pushBackGuard(1);return}
