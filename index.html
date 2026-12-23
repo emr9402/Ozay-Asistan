@@ -82,10 +82,12 @@ input::-webkit-search-cancel-button,input::-webkit-search-decoration{-webkit-app
 .m-img{display:block;max-width:100%;max-height:220px;border-radius:14px;margin-bottom:6px;object-fit:cover;border:1px solid rgba(255,255,255,.12)}
 .m-file{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:6px 10px;font-size:13px;margin-bottom:6px;max-width:100%}
 .m-file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
 /* Alışveriş grubu başlıkları */
 .gh{display:flex;align-items:center;justify-content:space-between;margin:14px 4px 8px;font-size:13px;font-weight:600;color:var(--a);letter-spacing:.01em}
 .gh:first-child{margin-top:2px}
 .gh small{color:var(--m);font-weight:400}
+
 /* Dönen dairesel Özay logosu düşünme animasyonu */
 .gem-think{display:flex;align-items:flex-start;gap:14px;max-width:88%;margin-bottom:14px;padding:8px 4px;animation:gemIn .28s ease-out}
 @keyframes gemIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -105,6 +107,7 @@ input::-webkit-search-cancel-button,input::-webkit-search-decoration{-webkit-app
 .gem-bar:nth-child(2){width:74%;animation-delay:.18s}
 .gem-bar:nth-child(3){width:48%;animation-delay:.36s}
 @keyframes gemFlow{0%{background-position:120% 0}100%{background-position:-120% 0}}
+
 /* Ekran ortası yükleniyor (font geçişi) katmanı */
 #loader{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(0,0,0,.76);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);opacity:0;pointer-events:none;transition:opacity .22s ease}
 #loader.show{opacity:1;pointer-events:auto}
@@ -114,6 +117,7 @@ input::-webkit-search-cancel-button,input::-webkit-search-decoration{-webkit-app
 #loader .oz-logo{width:54px;height:54px;animation-duration:2.2s}
 .ld-txt{font-size:17px;font-weight:500;letter-spacing:.01em;background:linear-gradient(90deg,#8ad8ff,#4285f4,#9b72cb,#d96570,#8ad8ff);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gemFlow 2s linear infinite}
 .ld-sub{font-size:13px;color:var(--m);margin-top:-10px}
+
 /* Ayarlar alt sekmeleri & Yazı Tipleri kartları */
 .stabs{display:flex;gap:8px;margin-bottom:14px}
 .stab{flex:1;background:var(--g);border:1px solid var(--b);color:var(--m);border-radius:16px;padding:10px 14px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:.2s}
@@ -128,6 +132,7 @@ input::-webkit-search-cancel-button,input::-webkit-search-decoration{-webkit-app
 .fbadge{font-size:11.5px;padding:3px 9px;border-radius:99px;background:rgba(138,216,255,.18);color:var(--a);font-weight:500}
 .fdesc{font-size:12.5px;color:var(--m);margin-bottom:8px}
 .fsamp{font-size:14.5px;color:rgba(238,243,246,.88);line-height:1.45}
+
 /* Ek dosya / fotoğraf önizleme çubuğu */
 #attbar{display:none;align-items:center;gap:10px;background:#141618;border:1px solid var(--b);border-radius:18px;padding:8px 10px;margin-bottom:8px}
 #attbar.show{display:flex}
@@ -137,6 +142,7 @@ input::-webkit-search-cancel-button,input::-webkit-search-decoration{-webkit-app
 #att-name{font-size:13.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #att-sub{font-size:12px;color:var(--m)}
 #att-rm{background:rgba(255,255,255,.08);border:0;color:var(--t);width:28px;height:28px;border-radius:50%;font-size:18px;line-height:1;display:grid;place-items:center;cursor:pointer;flex:none}
+
 .row{display:flex;gap:8px;margin-bottom:10px}
 input,select{flex:1;min-width:0;background:var(--g);border:1px solid var(--b);color:var(--t);border-radius:16px;padding:12px 14px;font:inherit;font-size:16px;outline:0;transition:border-color .2s}
 input:focus,select:focus{border-color:rgba(138,216,255,.5)}
@@ -262,6 +268,8 @@ html,body{overscroll-behavior:none}
 /* Ders Programi & Gunluk Widget */
 #swid{margin:18px 0 6px;padding:13px 14px;border-radius:18px;background:linear-gradient(150deg,rgba(26,31,38,.92),rgba(17,19,24,.95));border:1px solid rgba(138,216,255,.18);cursor:pointer;transition:border-color .2s,transform .15s}
 #swid:active{transform:scale(.99)}
+body.is-pc #swid{width:fit-content;min-width:290px;max-width:100%}
+body.is-pc #swid .sw-top{gap:24px}
 .sw-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .sw-ttl{font-size:13px;font-weight:600;color:var(--a);display:flex;align-items:center;gap:6px}
 .sw-meta{font-size:11.5px;color:var(--m)}
@@ -326,6 +334,16 @@ select.oz-native{display:none!important}
 /* Ozay Giris Ekrani */
 #ozay-auth{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:none;align-items:center;justify-content:center;padding:20px}
 #ozay-auth.open{display:flex}
+.pc-only,.pc-only-row{display:none}
+.pc-sep{display:flex;align-items:center;gap:8px;color:var(--m);font-size:11.5px;margin:2px 0}
+.pc-sep::before,.pc-sep::after{content:'';flex:1;height:1px;background:var(--b)}
+.pc-drop{border:1.5px dashed rgba(138,180,248,.42);border-radius:14px;padding:12px 10px;text-align:center;font-size:12.5px;color:var(--m);background:rgba(138,180,248,.05);cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.pc-drop:hover,.pc-drop.over{border-color:var(--a);background:rgba(138,180,248,.14);color:var(--t)}
+.pc-drop b{color:var(--t);font-weight:600}
+.pc-box{margin-top:10px;padding-top:10px;border-top:1px solid var(--b)}
+.pc-box small{display:block;color:var(--m);margin-bottom:6px;line-height:1.4}
+body.is-pc .pc-only{display:grid;gap:8px}
+body.is-pc .pc-only-row{display:flex;gap:8px}
 #ozay-info{position:fixed;inset:0;z-index:96;background:rgba(0,0,0,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;padding:16px}
 #ozay-info.open{display:flex}
 .inf-card{width:100%;max-width:410px;max-height:82vh;background:var(--c);border:1px solid var(--b);border-radius:24px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.7)}
@@ -420,12 +438,14 @@ select.oz-native{display:none!important}
 </header>
 <main id="pages">
 <section class="v on"><div id="chat"></div></section>
+
 <section class="v">
  <div class="c row" style="margin:0 0 8px"><button class="b" id="pomo">Pomodoro 25/5</button><button class="b g" id="pstop">Durdur</button></div>
  <div id="chips" class="chips"></div>
  <div class="row"><input id="ni" type="text" placeholder="Not, ödev veya özet…" autocomplete="off" data-lpignore="true" data-1p-ignore="true"><select id="nt" aria-label="Kayıt Türü" style="flex:none;width:88px"><option>Not</option><option>Ödev</option><option>Özet</option></select><button class="b" id="na">Ekle</button></div>
  <div id="notes"></div>
 </section>
+
 <section class="v">
  <div class="c" id="tot"></div>
  <div id="ichips" class="chips"></div>
@@ -433,16 +453,19 @@ select.oz-native{display:none!important}
  <div class="row"><input id="ig" type="text" list="glist" placeholder="Grup (Hepsiburada, Market…)" autocomplete="off" data-lpignore="true" data-1p-ignore="true"><datalist id="glist"></datalist><button class="b" id="ia">Ekle</button></div>
  <div id="items"></div>
 </section>
+
 <section class="v">
  <div class="stabs">
   <button class="stab on" type="button" data-a="ttab" data-v="0">Görevler</button>
   <button class="stab" type="button" data-a="ttab" data-v="1">Ödevler</button>
  </div>
+
  <div class="spane on" id="tp0">
   <div class="row"><input id="ti" type="text" placeholder="Bugün ne yapacaksın?" autocomplete="off" data-lpignore="true" data-1p-ignore="true"><button class="b" id="ta">Ekle</button></div>
   <div id="todos"></div>
   <button class="b g" id="clr">Tamamlananları temizle</button>
  </div>
+
  <div class="spane" id="tp1">
   <div class="c it" style="justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
    <div style="min-width:0"><b id="hw-ntf-t">Hatırlatma bildirimi kapalı</b><br><small id="hw-ntf-s" style="color:var(--m)">Teslime 3 gün kala başlayıp her gün bildirim gelir</small></div>
@@ -461,14 +484,17 @@ select.oz-native{display:none!important}
   <button class="b g" id="hw-clr" type="button" style="margin-top:6px">Tamamlananları temizle</button>
  </div>
 </section>
+
 <section class="v">
  <div class="stabs">
   <button class="stab on" type="button" data-a="stab" data-v="0">Genel</button>
   <button class="stab" type="button" data-a="stab" data-v="1">Yazı Tipleri</button>
  </div>
+
  <div class="spane on" id="sp0">
   <label class="c it sw"><div><b>Hey Özay</b><br><small>Uygulama açık ve ekran açıkken uyandırma kelimesini dinler</small></div><input type="checkbox" id="wk"></label>
   <label class="c it sw"><div><b>Arka plan bildirimleri</b><br><small id="ntf-st">Soru sorup çıktığında yanıt gelince üstten bildirim gönderir</small></div><input type="checkbox" id="ntf"></label>
+  <label class="c it sw"><div><b>Otomatik sesli okuma</b><br><small>Kapalıyken cevaplar sessiz gelir; istediğin mesajın altındaki hoparlöre basıp dinleyebilirsin</small></div><input type="checkbox" id="auto-tts"></label>
   <div class="c set">
    <b>Sesli asistan sesi</b>
    <div class="tts-row">
@@ -502,11 +528,18 @@ select.oz-native{display:none!important}
     <input id="model" type="text" name="ozay_model_name" placeholder="Model (boşsa varsayılan)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true">
     <p style="margin-top:8px"><small>Doğrudan Google Gemini veya Groq'a bağlanır (4.5G ve Wi-Fi'da sorunsuz). Arkadaşlarına tek tıkla Özay Davet Kodu kopyalayabilirsin.</small></p>
     <div class="row" style="margin-top:10px"><button class="b g" id="copy-inv" type="button" style="flex:1;font-size:13px">Özay Davet Kodu Kopyala</button><button class="b g" id="adm-re" type="button" style="flex:none;font-size:13px">Kilitle</button></div>
+    <div class="pc-only pc-box">
+     <small><b>Bilgisayar Hızlı Girişi (Sadece PC):</b> Sihirli linki yer imlerine ekle ya da <code>.ozay</code> anahtar dosyasını indir; bir daha API anahtarı kopyalamadan tek tıkla gir.</small>
+     <div class="pc-only-row">
+      <button class="b g" id="pc-magic-link" type="button" style="flex:1;font-size:12.5px">PC Sihirli Link Kopyala</button>
+      <button class="b g" id="pc-dl-key" type="button" style="flex:1;font-size:12.5px">.ozay Dosyası İndir</button>
+     </div>
+    </div>
    </div>
   </div>
   <button class="b g" id="wipe">Tüm verileri sil</button>
   <div class="c set" style="margin-top:12px">
-   <div class="abt-hd"><b>Özay Hakkında</b><span class="abt-ver">v6.12</span></div>
+   <div class="abt-hd"><b>Özay Hakkında</b><span class="abt-ver">v6.17</span></div>
    <ul class="abt-list">
     <li><i>•</i><span><b>Akıllı algılama:</b> Ürün veya ders programı fotoğrafı ya da WhatsApp ödev mesajı at; Özay özetleyip ilgili sekmeye otomatik eklesin.</span></li>
     <li><i>•</i><span><b>Sesli dinleme:</b> Her cevabın altındaki hoparlöre dokun; okunurken mesajın üstüne basınca duraklar, tekrar basınca devam eder.</span></li>
@@ -514,15 +547,17 @@ select.oz-native{display:none!important}
     <li><i>•</i><span><b>Uygulama bağlantıları:</b> WhatsApp, SMS, arama, Google & Yandex Haritalar, MYT Müzik, YouTube Music, Spotify (kitaplık/playlist kısayolları) ve e-posta komutla açılır.</span></li>
     <li><i>•</i><span><b>Çevrimdışı araçlar:</b> Ders programı, ödev hatırlatıcı, Pomodoro, notlar ve alışveriş listesi internetsiz çalışır.</span></li>
    </ul>
-   <button class="b g" id="abt-chg" type="button" style="width:100%;margin-top:8px;padding:8px 12px;font-size:13px">Sürüm Geçmişi (v1.0 – v6.12)</button>
+   <button class="b g" id="abt-chg" type="button" style="width:100%;margin-top:8px;padding:8px 12px;font-size:13px">Sürüm Geçmişi (v1.0 – v6.17)</button>
    <div class="abt-ft"><span>Emir tarafından geliştirildi</span><span>Özay Kişisel Asistan</span></div>
   </div>
  </div>
+
  <div class="spane" id="sp1">
   <p style="margin:0 4px 12px"><small>İstediğin yazı tipine dokun; tüm uygulamada anında uygulanır.</small></p>
   <div id="fontlist"></div>
  </div>
 </section>
+
 <section class="v" id="v-sched">
  <div class="sc-foot" style="margin-top:2px">
   <div><b style="font-size:16px">Ders Programı</b><br><small id="sc-sub" style="color:var(--m)">A10C-İ · Düzenlemek için derse dokun</small></div>
@@ -543,6 +578,7 @@ select.oz-native{display:none!important}
   <button class="b" id="sa-btn" type="button">Güne Ekle</button>
  </div>
 </section>
+
 <section class="v" id="v-conn">
  <div class="c set" style="margin-bottom:12px">
   <div><b>Müzik Platformları</b><br><small>Varsayılan platformunu seç; şarkı ararken link gerekmez, playlist linkini sadece bir kez eklersin.</small></div>
@@ -553,18 +589,21 @@ select.oz-native{display:none!important}
   </div>
   <div class="mp-links" id="mp-links"></div>
   <div style="margin:8px 0 6px"><b id="pl-hd" style="font-size:13px">Playlist Ekle</b></div>
-  <div class="row" style="margin:0 0 6px"><input id="pl-n" type="text" placeholder="Playlist adı (Spor, Gece…)" autocomplete="off" data-lpignore="true"></div>
+  <div class="row" style="margin:0 0 6px"><input id="pl-n" type="text" placeholder="Playlist adı (boş bırak → otomatik alınır)" autocomplete="off" data-lpignore="true"></div>
   <div class="row" style="margin:0"><input id="pl-u" type="url" placeholder="https://... playlist linki" autocomplete="off" data-lpignore="true"><button class="b" id="pl-a" type="button" style="flex:none;padding:9px 14px">Ekle</button></div>
   <div class="pl-list" id="pl-list"></div>
   <small style="display:block;margin-top:10px;color:var(--m);line-height:1.4">Sunucusuz çalıştığı için doğrudan Google/Spotify hesap girişi (OAuth) kapalıdır; yukarıdaki kısayollar kendi kitaplığına tek dokunuşla açılır.</small>
  </div>
+
  <div class="c set">
   <div style="margin-bottom:8px"><b>Hızlı Kişiler (WP · SMS · Arama)</b><br><small>Kaydettiğin kişilere numara yazmadan "Annem otobüse biniyorum yaz" veya "Ali'yi ara" diyebilirsin.</small></div>
   <div class="row" style="margin:0"><input id="ct-n" type="text" placeholder="İsim (Annem, Ali…)" autocomplete="off" data-lpignore="true"><input id="ct-p" type="tel" inputmode="tel" placeholder="05xx..." autocomplete="off"><button class="b" id="ct-a" type="button" style="flex:none;padding:9px 14px">Ekle</button></div>
   <div class="ct-list" id="ct-list"></div>
  </div>
 </section>
+
 </main>
+
 <div id="comp">
  <div id="vpop"><span id="vpop-txt"></span></div>
  <div id="attbar">
@@ -637,12 +676,13 @@ select.oz-native{display:none!important}
 <div id="ozay-info" role="dialog" aria-modal="true" aria-label="Sürüm Geçmişi">
  <div class="inf-card">
   <div class="inf-hd">
-   <h3>Özay Sürüm Geçmişi <span class="abt-ver">v6.12</span></h3>
+   <h3>Özay Sürüm Geçmişi <span class="abt-ver">v6.17</span></h3>
    <button class="ib" id="inf-x" type="button" aria-label="Kapat" style="width:36px;height:36px"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="inf-body" id="inf-list"></div>
  </div>
 </div>
+
 <div id="ozay-auth" role="dialog" aria-modal="true" aria-label="Özay Giriş">
  <div class="oa-card">
   <img id="oa-logo" class="oa-logo" alt="Özay">
@@ -652,6 +692,12 @@ select.oz-native{display:none!important}
   <input id="oa-in" type="text" placeholder="OZAY-... davet kodu veya API anahtarı" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true">
   <div id="oa-err" class="oa-err"></div>
   <button class="b" id="oa-go" type="button">Giriş Yap</button>
+  <div class="pc-only" style="margin-top:2px">
+   <div class="pc-sep">veya PC Hızlı Giriş</div>
+   <div class="pc-drop" id="pc-drop" role="button" tabindex="0"><b>.ozay</b> anahtar dosyasını buraya sürükle veya tıkla</div>
+   <input id="pc-key-file" type="file" accept=".ozay,.json,.txt" hidden>
+   <button class="b g" id="pc-paste" type="button" style="font-size:13px">Panodan Tek Tıkla Giriş Yap</button>
+  </div>
   <button class="oa-skip" id="oa-skip" type="button">Şimdilik atla (Sadece ders programı, ödev ve notlar)</button>
  </div>
 </div>
@@ -663,7 +709,7 @@ select.oz-native{display:none!important}
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <aside id="drawer">
- <div class="dh">Özay <small style="font-size:11px;font-weight:400;color:var(--m);margin-left:4px">v6.12</small></div>
+ <div class="dh">Özay <small style="font-size:11px;font-weight:400;color:var(--m);margin-left:4px">v6.17</small></div>
  <button class="nc" id="newc2"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Yeni sohbet</button>
  <button class="dl" data-a="tab" data-v="0"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>Sohbet</button>
  <button class="dl" data-a="tab" data-v="1"><svg viewBox="0 0 24 24"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5v-15z"/><path d="M5 20.5A2.5 2.5 0 0 0 7.5 21H19"/></svg>Ders notları</button>
@@ -676,6 +722,7 @@ select.oz-native{display:none!important}
  <div id="clist"></div>
 </aside>
 </div>
+
 <script>
 const $=s=>document.querySelector(s),
 esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
@@ -685,6 +732,7 @@ low=s=>s.toLocaleLowerCase('tr'),
 money=n=>n.toLocaleString('tr-TR')+' ₺',
 fmtSize=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(1)+' MB',
 fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600);return(h?h+':':'')+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+
 const DERS=['Biyoloji','Felsefe','Edebiyat','Matematik','Fizik','Kimya','Tarih','İngilizce','Diğer'];
 const DEF_GROUPS=['Hepsiburada','Market','Genel'];
 const FONTS=[
@@ -696,7 +744,8 @@ const FONTS=[
   {id:'Lexend',desc:'Göz yormayan rahat okuma tasarımı',url:'https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap'}
 ];
 const loadedFonts=new Set(['Google Sans']);
-const S={chats:rd('chats',[]),notes:rd('notes',[]),items:rd('items',[]),todos:rd('todos',[]),homeworks:rd('homeworks',[]),contacts:rd('contacts',[]),playlists:rd('playlists',[]),cfg:Object.assign({prov:'gemini',key:'',model:'',tts:true,notif:false,hwNotif:false,font:'Google Sans',ttsVoice:'ai:Kore',ttsRate:'1.05'},rd('cfg',{}))};
+const S={chats:rd('chats',[]),notes:rd('notes',[]),items:rd('items',[]),todos:rd('todos',[]),homeworks:rd('homeworks',[]),contacts:rd('contacts',[]),playlists:rd('playlists',[]),cfg:Object.assign({prov:'gemini',key:'',model:'',tts:false,notif:false,hwNotif:false,font:'Google Sans',ttsVoice:'ai:Kore',ttsRate:'1.05'},rd('cfg',{}))};
+if(!rd('ttsAutoOffV1',0)){S.cfg.tts=false;wr('cfg',S.cfg);wr('ttsAutoOffV1',1)}
 const DAYS=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma'];
 const DSHORT=['Pzt','Sal','Çar','Per','Cum'];
 const DEF_SCHED={
@@ -790,6 +839,25 @@ const UNI_SCHED={
 let schedProfile=rd('schedProfile','default');
 let musicPlat=rd('musicPlat','ytmusic');
 const MP_NAME={ytmusic:'YouTube Music',spotify:'Spotify',myt:'MYT Müzik'};
+async function fetchPlaylistTitle(url){
+  if(!url||!/^https?:\/\//i.test(url))return '';
+  const ctrl=typeof AbortController!=='undefined'?new AbortController():null;
+  const tm=ctrl?setTimeout(()=>ctrl.abort(),4500):null;
+  try{
+    let api='';
+    if(/open\.spotify\.com\//i.test(url)){
+      api='https://open.spotify.com/oembed?url='+encodeURIComponent(url);
+    }else if(/(?:music\.)?youtube\.com\/|youtu\.be\//i.test(url)){
+      const norm=url.replace(/music\.youtube\.com/i,'www.youtube.com');
+      api='https://www.youtube.com/oembed?format=json&url='+encodeURIComponent(norm);
+    }
+    if(!api)return '';
+    const r=await fetch(api,ctrl?{signal:ctrl.signal}:undefined);
+    if(!r.ok)return '';
+    const j=await r.json();
+    return String(j.title||'').trim();
+  }catch(e){return ''}finally{if(tm)clearTimeout(tm)}
+}
 const cloneSched=()=>JSON.parse(JSON.stringify(schedProfile==='uni'?UNI_SCHED:DEF_SCHED));
 const todayDay=()=>{const d=new Date().getDay();return(d>=1&&d<=5)?DAYS[d-1]:'Pazartesi'};
 const isWeekend=()=>{const d=new Date().getDay();return d===0||d===6};
@@ -801,11 +869,13 @@ function parseRange(str){
 let sched=rd('sched',null)||cloneSched();
 let sday=todayDay(),sEditIdx=-1,scRstArm=0;
 let st='',T=rd('timer',null),sel='Hepsi',isel='Hepsi',rec=null,toastT=null,wipeArm=0,pendingAtt=null,fontBusy=0;
+
 function toast(msg){
   const el=$('#toast');if(!el)return;
   el.textContent=msg;el.classList.add('show');
   clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2600);
 }
+
 /* ---------- Zengin metin (kalınlaştırma & liste) biçimlendirici ---------- */
 function inlineMd(s){
   let h=esc(s);
@@ -861,6 +931,7 @@ function fmtMd(text){
 function plainForSpeech(t){
   return String(t||'').replace(/^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?$/gm,'').replace(/\|/g,' ').replace(/\*\*([^*]+)\*\*/g,'$1').replace(/\*([^*]+)\*/g,'$1').replace(/^#{1,3}\s+/gm,'').replace(/`([^`]+)`/g,'$1').replace(/^[-*•]\s+/gm,'');
 }
+
 /* ---------- Yazı Tipleri (Fontlar & Yükleniyor animasyonu) ---------- */
 function ensureFontLink(f){
   if(!f||loadedFonts.has(f.id))return Promise.resolve();
@@ -924,6 +995,7 @@ function initFont(){
   document.documentElement.style.setProperty('--font',`'${f.id}'`);
   renderFonts();
 }
+
 /* ---------- Fotoğraf & Dosya Ekleme ---------- */
 function clearAtt(){
   pendingAtt=null;
@@ -990,6 +1062,7 @@ async function pickFile(file){
     toast('Desteklenen türler: Fotoğraf, PDF ve metin/kod dosyaları');
   }
 }
+
 /* ---------- Arka plan bildirimleri ---------- */
 function notifSupported(){return typeof Notification!=='undefined'}
 function updNotifUI(){
@@ -1030,6 +1103,7 @@ async function sendNotif(title,body,force){
     n.onclick=()=>{window.focus();n.close()};
   }catch(e){}
 }
+
 /* ---------- Durum hapı ve zamanlayıcı ---------- */
 function pill(){
   const off=!navigator.onLine;
@@ -1058,6 +1132,7 @@ function finish(){
   }
 }
 setInterval(()=>{if(T&&Date.now()>=T.end)finish();pill();clock()},500);
+
 /* ---------- Dönen dairesel Özay logosu düşünme göstergesi ---------- */
 function showThinking(){
   hideThinking();
@@ -1070,6 +1145,7 @@ function showThinking(){
   const pg=$('#chat').parentElement;pg.scrollTop=pg.scrollHeight;
 }
 function hideThinking(){$('#gem-thinking')?.remove()}
+
 /* ---------- Sohbet, ses ---------- */
 let streamSeq=0;
 function put(t,w,link,att,anim,stream,mi){
@@ -1198,6 +1274,7 @@ const PLY_IC='<svg viewBox="0 0 24 24"><path d="M7.5 5.5l11 6.5-11 6.5z" fill="c
 let curAudio=null,curSrc=null,ttsCtx=null,speakSeq=0,activeSpkBtn=null,activeSpkMsg=null,ozUtt=null;
 let ttsPaused=false,ttsMode=null,localFull='',localPos=0,localSeq=0,pauseWaitResolve=null;
 const ttsCache=new Map();
+
 let ttsPrimed=false;
 function unlockAudioCtx(){
   if(!ttsPrimed&&window.speechSynthesis){
@@ -1507,6 +1584,7 @@ async function speak(t,opts){
   if(mySeq===speakSeq)speakLocal(clean,mySeq,force,wasBusy);
 }
 function reply(t,link){say(t,'s',link,null,'a',true);speak(t)}
+
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function showVpop(txt){
   const vp=$('#vpop'),vt=$('#vpop-txt');
@@ -1580,6 +1658,7 @@ function listen(retried){
     else toast('Mikrofon başlatılamadı, tekrar dokun.');
   }
 }
+
 function vmListen(keepSub,retried){
   if(!vmodeOpen)return;
   if(!SR){toast('Bu tarayıcı ses tanımayı desteklemiyor.');closeVmode();return}
@@ -1756,11 +1835,13 @@ function vmToggleAction(){
     vmListen();
   }
 }
+
 /* ---------- Uygulama içi eylemler (yerel + AI ortak) ---------- */
 const dersOf=s=>{const l=low(s||'');return DERS.find(d=>d!=='Diğer'&&l.includes(low(d).slice(0,4)))||'Diğer'};
 const cap=s=>s?s.charAt(0).toLocaleUpperCase('tr')+s.slice(1):'';
 const SITES=[['ytmusic','https://music.youtube.com/search?q=','YouTube Music'],['youtube','https://www.youtube.com/results?search_query=','YouTube'],['spotify','https://open.spotify.com/search/','Spotify'],['maps','https://www.google.com/maps/search/?api=1&query=','Google Haritalar'],['yandex','https://yandex.com.tr/maps/?text=','Yandex Haritalar'],['google','https://www.google.com/search?q=','Google'],['hepsiburada','https://www.hepsiburada.com/ara?q=','Hepsiburada']];
 const UNIT={dakika:6e4,dk:6e4,saniye:1e3,sn:1e3,saat:36e5};
+
 let uidSeq=0;
 const nextId=()=>Date.now()*100+(++uidSeq%100);
 function findContact(txt){
@@ -1790,6 +1871,7 @@ function stripContactName(msg,name){
   });
   return out.join(' ').trim();
 }
+
 function runAction(act){
   if(!act||!act.type)return null;
   if(act.type==='pomodoro'){
@@ -1962,9 +2044,11 @@ function runAction(act){
   }
   return null;
 }
+
 /* ---------- Yerel komutlar (basit tekli komutlar; çoklu/gruplu cümleler AI'a gider) ---------- */
 function local(raw){
   const r=raw.trim(),q=low(r),tail=s=>r.slice(r.length-s.length).trim();let m;
+
   if(/rehber|kişi.*ekle|numara.*kaydet|kaydet/i.test(q)){
     const pm=r.match(/(?:\+?90\s*)?0?[2-5]\d{2}[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}/);
     if(pm){
@@ -2012,12 +2096,21 @@ function local(raw){
     const chip=runAction({type:'sms',phone:ph,name:ct?.name||'',text:msg});
     reply(`**SMS**${ct?' ('+ct.name+')':''} hazırlandı${msg?`: "${msg}"`:''}.`,chip);return 1;
   }
-  if(/playlist|çalma listesi/i.test(q)&&/https?:\/\//i.test(r)&&/kaydet|ekle/i.test(q)){
+  if(/https?:\/\/(?:open\.spotify\.com\/playlist\/|(?:music\.)?youtube\.com\/playlist\?list=)\S+/i.test(r)||(/playlist|çalma listesi/i.test(q)&&/https?:\/\//i.test(r)&&/kaydet|ekle/i.test(q))){
     const um=r.match(/https?:\/\/\S+/i);
-    const nm=r.replace(um[0],'').replace(/\b(?:playlist(?:i|ini|im)?|çalma listesi(?:ni)?|kaydet|ekle|olarak)\b/ig,'').trim();
-    if(um&&nm){
-      const chip=runAction({type:'playlist',name:cap(nm),url:um[0]});
-      reply(`**${cap(nm)}** playlisti kaydedildi.`,chip);return 1;
+    if(um){
+      const url=um[0].replace(/[),.;]+$/,'');
+      const plat=/spotify/i.test(url)?'spotify':(/youtube|youtu\.be/i.test(url)?'ytmusic':(musicPlat||'ytmusic'));
+      const nmRaw=r.replace(um[0],'').replace(/(?:^|\s)(?:playlist(?:i|ini|im)?|çalma\s+listesi(?:ni)?|kaydet|ekle|olarak|link(?:i|ini)?|bu|bunu|şunu|müzik|youtube\s*music|yt\s*music|spotify)(?=\s|$)/ig,' ').replace(/\s+/g,' ').trim();
+      const saveWithTitle=title=>{
+        const finalName=(title||nmRaw||(MP_NAME[plat]+' Playlist')).trim();
+        const chip=runAction({type:'playlist',name:finalName,url,plat});
+        reply(`**${finalName}** playlisti **${MP_NAME[plat]}** altına kaydedildi.`,chip);
+      };
+      if(nmRaw){saveWithTitle(cap(nmRaw));return 1}
+      toast('Playlist adı alınıyor…');
+      fetchPlaylistTitle(url).then(t=>saveWithTitle(t));
+      return 1;
     }
   }
   if((S.playlists||[]).length&&/playlist|çalma listesi|aç|çal|dinle/i.test(q)){
@@ -2083,10 +2176,12 @@ function local(raw){
     const url=runAction({type:'email',to:m[1],body:(m[2]||'').trim()});
     reply(`**${m[1]}** için e-posta taslağı açılıyor.`,url);return 1;
   }
+
   if(m=q.match(/^(?:görev|yapılacak)[a-zçğıöşü]*\s*(?:ekle)?\s*[:,]\s*(.+)$/)||q.match(/^(?:görev|yapılacak)[a-zçğıöşü]*\s+ekle\s+(.+)$/)){
     const txt=tail(m[1]);
     runAction({type:'todo',text:txt});
     reply(`**"${txt}"** görevlere eklendi.`);return 1}
+
   if(m=q.match(/^(.*?)\s*(not|ödev|özet)[a-zçğıöşü]*\s+(?:ekle|yaz|kaydet)\s*[:,]?\s*(.+)$/)){
     const tip={not:'Not',ödev:'Ödev',özet:'Özet'}[m[2]],ders=dersOf(m[1]),txt=tail(m[3]);
     const hasAi=navigator.onLine&&(S.cfg.key||'').trim();
@@ -2094,6 +2189,7 @@ function local(raw){
     if(tip==='Ödev'){S.homeworks.unshift({id:nextId(),sub:ders,text:txt,due:'',done:false});save();reply(`**${ders}** ödevi olarak **"${txt}"** Ödevler sekmesine eklendi.`);return 1}
     runAction({type:'note',ders,tip,text:txt});
     reply(`**${ders} ${tip.toLocaleLowerCase('tr')}** olarak "${txt}" eklendi.`);return 1}
+
   if(/listeye ekle|ürün ekle|alışveriş.*ekle/.test(q)&&(!/,|\bve\b/.test(q)&&!/market|hepsiburada|eczane|kırtasiye|trendyol/.test(q))){
     const pm=r.match(/(\d+)\s*(?:tl|lira|₺)/i)||r.match(/\b(\d+)\s*$/);
     const price=pm?+pm[1]:0;
@@ -2101,25 +2197,31 @@ function local(raw){
     if(!name){reply('Ürün adını anlamadım.');return 1}
     runAction({type:'item',name,price,group:'Genel'});
     reply(`**"${name}"** listeye eklendi${price?', hedef **'+money(price)+'**':''}.`);return 1}
+
   if(/iptal|durdur|bitir|kapat/.test(q)&&/zamanlayıcı|sayaç|pomodoro/.test(q)){
     runAction({type:'stop_timer'});reply('Zamanlayıcıyı durdurdum.');return 1}
+
   if(/pomodoro/.test(q)){
     const nums=q.match(/\d+/g);
     const work=nums&&nums[0]?+nums[0]:25;
     const brk=nums&&nums[1]?+nums[1]:5;
     runAction({type:'pomodoro',work,break:brk});
     reply(`Pomodoro başladı: **${work} dakika ders**, ardından **${brk} dakika mola**.`);return 1}
+
   if((m=q.match(/(\d+)\s*(dakika|dk|saniye|sn|saat)/))&&/zamanlayıcı|sayaç|geri sayım|süre|kur|başlat/.test(q)){
     const sec=(+m[1]*UNIT[m[2]])/1e3;
     runAction({type:'timer',seconds:sec,label:`${m[1]} ${m[2]}`});
     reply(`**${m[1]} ${m[2]}** için zamanlayıcı kuruldu.`);return 1}
+
   if(/(^|\s)(ara|arat|aç|bul|izle)(?=\s|$)/.test(q))for(const[k,u,n]of SITES)if(q.includes(k)){
     const s=r.replace(/(?:yt\s*music|youtube\s*music|youtube|spotify|google|hepsiburada)(?:['’]?(?:ten|tan|den|dan|te|ta|de|da))?/gi,' ').replace(/\s+(?:ara|arat|aç|bul|göster|izle|çal|dinle)\s*$/gi,'').replace(/^(?:ara|arat|aç|bul|göster|izle)\s+/gi,'').replace(/\s+/g,' ').trim();
     if(!s){reply('Ne arayayım?');return 1}
     const url=runAction({type:'search',site:k,query:s});
     reply(`**${n}** üzerinde **"${s}"** açılıyor.`,url);return 1}
+
   if(/saat kaç/.test(q)){reply('Saat **'+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+'**.');return 1}
   if(/günlerden ne|bugün ayın kaçı|tarih ne|bugün günlerden/.test(q)){reply('Bugün **'+new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})+'**.');return 1}
+
   if(/^(?:ödevlerim|ödevleri oku|bekleyen ödevler|hangi ödevler)/.test(q)||(/ödev/.test(q)&&/oku|listele|neler var|var mı|kaç tane/.test(q))){
     const open=(S.homeworks||[]).filter(x=>!x.done);
     if(!open.length){reply('Bekleyen ödevin yok!');return 1}
@@ -2199,21 +2301,41 @@ function local(raw){
       }catch(e){}
     }
   }
+
   if(/yardım|neler yapabil/.test(q)){
     say('**Özay ile yapabileceklerin:**\n- **pomodoro 25 10** (istediğin ders ve mola süresi)\n- **15 dakika zamanlayıcı kur**\n- **görev ekle …** veya doğal cümleyle görev yaz\n- **Biyoloji notu ekle …** (Not / Ödev / Özet)\n- **Gruplu alışveriş:** *"Hepsiburada\'dan mouse, marketten ekmek ve çöp poşeti ekle"*\n- **Ürün listeleme ve karşılaştırma:** *"1000 TL altı Rampage mouseları özellikleriyle listele"*\n- **+ butonu** ile fotoğraf, PDF veya dosya gönder','s');
     speak('Pomodoro, zamanlayıcı, görevler, ders notları, gruplu alışveriş listesi, detaylı ürün listeleme ve dosya gönderme özelliklerini kullanabilirsin.');return 1}
   return 0;
 }
+
 /* ---------- İsteğe bağlı yapay zekâ (çoklu listeleme + kalınlaştırma + akıllı eylemler) ---------- */
 const SYS=`Sen samimi, zeki ve düzenli konuşan Türkçe bir kişisel asistansın.
 Cevap stili:
 - Kısa, basit sorularda doğrudan ve net (2-3 cümle) cevap ver.
 - Kullanıcı iki veya daha fazla ürünü, aracı, telefonu veya seçeneği karşılaştırdığında ("X mı yoksa Y mı", "karşılaştır", "hangisi daha iyi") MUTLAKA önce yan yana Markdown karşılaştırma tablosu kur:
-
-| Özellik | A Modeli | B Modeli |
-| :--- | :--- | :--- |
-| ... | ... | ... | <br> Tablonun hemen altına da hangisinin kime daha uygun olduğunu **kalın** vurgularla kısaca özetle. <br> - Kullanıcı "listele", "özellikleri dahil", "hepsini say", "öner" gibi çoklu bir şey istediğinde ASLA 1 örnekle geçiştirme; ilgili tüm seçenekleri madde işaretleri (- ) ile eksiksiz listele. <br> - Okunabilirliği artırmak için ürün adlarını, önemli kavramları, sayıları ve kritik noktaları mutlaka **kalın** (**metin**) yaz. Gerektiğinde kısa başlıklar (### Başlık) ve maddeler (- ) kullan. <br> - Kullanıcı uygulama içinde bir işlem yapmak isterse (pomodoro, zamanlayıcı, görev, ders notu/ödevi/özeti, alışveriş listesi veya site araması), cevabının en sonuna her bir öğe için ayrı satırda tam şu formatta gizli komut ekle ve kullanıcının yazdığı metinleri/grupları birebir koru: <br> - Pomodoro: [[ACTION:{"type":"pomodoro","work":25,"break":10}]] <br> - Zamanlayıcı: [[ACTION:{"type":"timer","minutes":15,"label":"Zamanlayıcı"}]] <br> - Zamanlayıcı durdur: [[ACTION:{"type":"stop_timer"}]] <br> - Görev ekle: [[ACTION:{"type":"todo","text":"kullanıcının tam metni"}]] <br> - Ödev ekle (Ödevler sekmesine gider; due teslim tarihi YYYY-MM-DD, bilinmiyorsa ""): [[ACTION:{"type":"hw","sub":"Fizik","text":"Kısa net ödev özeti","due":"2026-12-28"}]] <br> - Ders programı ekle (Ders Programı sekmesine gider; tam haftalık yeni programda "replace":true, eklemede false): [[ACTION:{"type":"sched","replace":false,"items":[{"day":"Pazartesi","time":"08:30-09:10","code":"Matematik","tch":"Öğretmen Adı","room":"Sınıf"}]}]] <br> - Ders notu/özeti (Notlar sekmesine gider): [[ACTION:{"type":"note","ders":"Matematik","tip":"Not","text":"kısa özet"}]] <br> - Alışveriş ürünü (her ürün için ayrı [[ACTION:...]] satırı yaz; price sadece TL sayı olsun): [[ACTION:{"type":"item","name":"Marka Model (opsiyonel 1 kısa özellik)","price":450,"group":"Teknoloji"}]] <br> - Site/uygulama araması (ytmusic, youtube, spotify, maps, yandex, google, hepsiburada): [[ACTION:{"type":"search","site":"ytmusic","query":"aranacak ifade"}]] <br> - Hızlı kişi kaydet (WP/SMS/arama için): [[ACTION:{"type":"contact","name":"Annem","phone":"05321234567"}]] <br> - WhatsApp mesajı hazırla (ASLA "WhatsApp'a erişemiyorum" deme; kişi kayıtlı değilse phone:"" bırakıp sadece temiz mesajı yaz): [[ACTION:{"type":"whatsapp","phone":"","name":"","text":"mesaj metni"}]] <br> - Telefon araması: [[ACTION:{"type":"call","phone":"05551234567","name":""}]] <br> - SMS hazırla: [[ACTION:{"type":"sms","phone":"","name":"","text":"mesaj metni"}]] <br> - Google Haritalar yol tarifi (ASLA "haritalara erişemiyorum" deme): [[ACTION:{"type":"maps","destination":"gidilecek yer"}]] <br> - Yandex Haritalar konum/yol tarifi: [[ACTION:{"type":"yandex_maps","destination":"gidilecek yer"}]] <br> - Müzik kitaplık/playlist/MYT aç (app: ytmusic|spotify|myt, section: playlists|liked|library|downloads): [[ACTION:{"type":"music_lib","app":"ytmusic","section":"playlists"}]]
-
+  | Özellik | A Modeli | B Modeli |
+  | --- | --- | --- |
+  | ... | ... | ... |
+  Tablonun hemen altına da hangisinin kime daha uygun olduğunu **kalın** vurgularla kısaca özetle.
+- Kullanıcı "listele", "özellikleri dahil", "hepsini say", "öner" gibi çoklu bir şey istediğinde ASLA 1 örnekle geçiştirme; ilgili tüm seçenekleri madde işaretleri (- ) ile eksiksiz listele.
+- Okunabilirliği artırmak için ürün adlarını, önemli kavramları, sayıları ve kritik noktaları mutlaka **kalın** (**metin**) yaz. Gerektiğinde kısa başlıklar (### Başlık) ve maddeler (- ) kullan.
+- Kullanıcı uygulama içinde bir işlem yapmak isterse (pomodoro, zamanlayıcı, görev, ders notu/ödevi/özeti, alışveriş listesi veya site araması), cevabının en sonuna her bir öğe için ayrı satırda tam şu formatta gizli komut ekle ve kullanıcının yazdığı metinleri/grupları birebir koru:
+  - Pomodoro: [[ACTION:{"type":"pomodoro","work":25,"break":10}]]
+  - Zamanlayıcı: [[ACTION:{"type":"timer","minutes":15,"label":"Zamanlayıcı"}]]
+  - Zamanlayıcı durdur: [[ACTION:{"type":"stop_timer"}]]
+  - Görev ekle: [[ACTION:{"type":"todo","text":"kullanıcının tam metni"}]]
+  - Ödev ekle (Ödevler sekmesine gider; due teslim tarihi YYYY-MM-DD, bilinmiyorsa ""): [[ACTION:{"type":"hw","sub":"Fizik","text":"Kısa net ödev özeti","due":"2026-12-28"}]]
+  - Ders programı ekle (Ders Programı sekmesine gider; tam haftalık yeni programda "replace":true, eklemede false): [[ACTION:{"type":"sched","replace":false,"items":[{"day":"Pazartesi","time":"08:30-09:10","code":"Matematik","tch":"Öğretmen Adı","room":"Sınıf"}]}]]
+  - Ders notu/özeti (Notlar sekmesine gider): [[ACTION:{"type":"note","ders":"Matematik","tip":"Not","text":"kısa özet"}]]
+  - Alışveriş ürünü (her ürün için ayrı [[ACTION:...]] satırı yaz; price sadece TL sayı olsun): [[ACTION:{"type":"item","name":"Marka Model (opsiyonel 1 kısa özellik)","price":450,"group":"Teknoloji"}]]
+  - Site/uygulama araması (ytmusic, youtube, spotify, maps, yandex, google, hepsiburada): [[ACTION:{"type":"search","site":"ytmusic","query":"aranacak ifade"}]]
+  - Hızlı kişi kaydet (WP/SMS/arama için): [[ACTION:{"type":"contact","name":"Annem","phone":"05321234567"}]]
+  - WhatsApp mesajı hazırla (ASLA "WhatsApp'a erişemiyorum" deme; kişi kayıtlı değilse phone:"" bırakıp sadece temiz mesajı yaz): [[ACTION:{"type":"whatsapp","phone":"","name":"","text":"mesaj metni"}]]
+  - Telefon araması: [[ACTION:{"type":"call","phone":"05551234567","name":""}]]
+  - SMS hazırla: [[ACTION:{"type":"sms","phone":"","name":"","text":"mesaj metni"}]]
+  - Google Haritalar yol tarifi (ASLA "haritalara erişemiyorum" deme): [[ACTION:{"type":"maps","destination":"gidilecek yer"}]]
+  - Yandex Haritalar konum/yol tarifi: [[ACTION:{"type":"yandex_maps","destination":"gidilecek yer"}]]
+  - Müzik kitaplık/playlist/MYT aç (app: ytmusic|spotify|myt, section: playlists|liked|library|downloads): [[ACTION:{"type":"music_lib","app":"ytmusic","section":"playlists"}]]
   - Playlist linki kaydet: [[ACTION:{"type":"playlist","name":"Antrenman","url":"https://..."}]]
   - E-posta hazırla: [[ACTION:{"type":"email","to":"kisi@ornek.com","subject":"Konu","body":"Mesaj"}]]
 - AKILLI OTOMATİK ALGILAMA (fotoğraf, ekran görüntüsü veya yapıştırılan mesaj):
@@ -2222,6 +2344,7 @@ Cevap stili:
   3. WhatsApp / sınıf grubu ödev mesajı (metin veya ekran görüntüsü): Grupta yazılanları BİREBİR KOPYALAMA! Mesajda birden fazla ödev varsa her biri için ayrı [[ACTION:{"type":"hw",...}]] yaz. Gereksiz sohbeti ayıkla; sadece ders adı ("sub"), kısa net görev ("text") ve bugünün tarihine göre hesapladığın teslim tarihini ("due":"YYYY-MM-DD") çıkarıp Ödevler'e ekle.
   4. Tahta/defter notu fotoğrafı ise temiz özetleyip "note" ile Notlar'a, yapılacak iş ise "todo" ile Görevler'e ekle.
   5. Normal sohbet, soru çözümü, karşılaştırma veya genel ürün önerisi sorularında gereksiz yere [[ACTION:...]] ekleme.`;
+
 async function fetchRetry(url,opts){
   let lastErr;
   for(let attempt=0;attempt<3;attempt++){
@@ -2263,6 +2386,13 @@ function parseInviteOrKey(raw,fallbackProv){
       if(obj&&obj.k)return{prov:obj.p||'gemini',key:String(obj.k).trim(),model:String(obj.m||'').trim()};
     }catch(e){return null}
   }
+  if(v.startsWith('{')){
+    try{
+      const obj=JSON.parse(v);
+      const k=obj.k||obj.key||'';
+      if(k)return{prov:obj.p||obj.prov||'gemini',key:String(k).trim(),model:String(obj.m||obj.model||'').trim()};
+    }catch(e){return null}
+  }
   const p=v.startsWith('gsk_')?'groq':(v.startsWith('AIza')?'gemini':(fallbackProv||'gemini'));
   return{prov:p,key:v,model:''};
 }
@@ -2295,7 +2425,12 @@ const CHANGELOG=[
   {v:'v6.9',t:'WhatsApp & SMS Alıcı Temizleme Düzeltmesi',d:'"Annem otobüse biniyorum" gibi yalın veya Türkçe harfli kişi adlarının mesaj metnine karışması düzeltildi.'},
   {v:'v6.10',t:'Müzik & Arama Komut Temizleme Düzeltmesi',d:'"yt musicten hileli aç", "spotifydan ceza çal", "youtubedan ... aç" gibi ekli komutlarda artık harf ("n") veya "aç/çal" kelimesi arama metnine karışmıyor.'},
   {v:'v6.11',t:'Haritalar Komut Temizleme Düzeltmesi',d:'Google Haritalar ve Yandex Haritalar komutlarında "aç, götür, için, göster, yol tarifi" gibi Türkçe kelimelerin hedef adına karışması tamamen giderildi.'},
-  {v:'v6.12',t:'Ayrı Bağlantılar Sekmesi',d:'Müzik platformları (YouTube Music, Spotify, MYT Müzik seçici + playlist kayıt alanı) ve Hızlı Kişiler (Ara/WP/SMS kısa yolları) Ayarlardan ayrılıp özel Bağlantılar sekmesine taşındı.',cur:1}
+  {v:'v6.12',t:'Ayrı Bağlantılar Sekmesi',d:'Müzik platformları (YouTube Music, Spotify, MYT Müzik seçici + playlist kayıt alanı) ve Hızlı Kişiler (Ara/WP/SMS kısa yolları) Ayarlardan ayrılıp özel Bağlantılar sekmesine taşındı.'},
+  {v:'v6.13',t:'Otomatik Sesli Okuma Kontrolü',d:'Mesajların otomatik sesli okunması varsayılan olarak kapatıldı; Ayarlar altına istediğin zaman açıp kapatabileceğin "Otomatik sesli okuma" anahtarı eklendi.'},
+  {v:'v6.14',t:'Otomatik Playlist Adı Çekme',d:'Spotify veya YouTube / YouTube Music playlist linki yapıştırıldığında gerçek playlist adı otomatik alınır; isim kutusunu boş bırakman yeterli.'},
+  {v:'v6.15',t:'PC Hızlı Giriş (Sadece Bilgisayar)',d:'Bilgisayarda sürekli API anahtarı kopyalama derdi bitti: sürükle-bırak .ozay anahtar dosyası, yer imlerine eklenebilir PC Sihirli Giriş Linki ve panodan tek tıkla giriş eklendi (telefon arayüzü değişmedi).'},
+  {v:'v6.16',t:'PC Enter ile Gönder, Telefonda Alt Satır',d:'Bilgisayarda Enter tuşu mesajı direkt gönderir (alt satır için Shift+Enter); telefonda klavyedeki Enter tuşu alt satıra geçmeye devam eder.'},
+  {v:'v6.17',t:'PC Ders Programı Dinamik Genişlik',d:'Bilgisayarda ana ekrandaki Ders Programı widgetı artık tüm ekranı kaplamak yerine o günkü ders sayısına göre otomatik genişleyip daralır.',cur:1}
 ];
 function openInfoModal(){
   const box=$('#inf-list');
@@ -2382,13 +2517,42 @@ function closeCustomPicker(){
   activePickSel=null;
   $('#oz-pick').classList.remove('open');
 }
-function submitAuth(){
-  const parsed=parseInviteOrKey($('#oa-in').value,$('#oa-prov').value);
-  if(!parsed||!parsed.key){$('#oa-err').textContent='Geçerli bir Özay Davet Kodu veya API anahtarı gir.';return}
+function applyAuthParsed(parsed,msg){
+  if(!parsed||!parsed.key)return false;
   S.cfg.prov=parsed.prov;S.cfg.key=parsed.key;if(parsed.model!==undefined)S.cfg.model=parsed.model;
   $('#prov').value=S.cfg.prov;$('#key').value=S.cfg.key;$('#model').value=S.cfg.model||'';
   wr('authSkip',0);
-  save();closeAuthModal();toast('Özay girişi tamamlandı!');
+  save();closeAuthModal();toast(msg||'Özay girişi tamamlandı!');
+  return true;
+}
+function submitAuth(){
+  const parsed=parseInviteOrKey($('#oa-in').value,$('#oa-prov').value);
+  if(!applyAuthParsed(parsed,'Özay girişi tamamlandı!')){$('#oa-err').textContent='Geçerli bir Özay Davet Kodu veya API anahtarı gir.'}
+}
+function readPcKeyFile(file){
+  if(!file)return;
+  const fr=new FileReader();
+  fr.onload=()=>{
+    const txt=String(fr.result||'').trim();
+    const m=txt.match(/OZAY-[A-Za-z0-9+/=]+/);
+    const parsed=parseInviteOrKey(m?m[0]:txt,$('#oa-prov').value);
+    if(!applyAuthParsed(parsed,'PC anahtar dosyasıyla giriş yapıldı!')){
+      $('#oa-err').textContent='Dosyada geçerli bir Özay anahtarı bulunamadı.';
+    }
+  };
+  fr.onerror=()=>{$('#oa-err').textContent='Anahtar dosyası okunamadı.'};
+  fr.readAsText(file);
+}
+function checkHashAutoLogin(){
+  const h=(location.hash||'').trim();
+  const m=h.match(/^#ozay=(.+)$/i);
+  if(!m)return false;
+  let raw=m[1];
+  try{raw=decodeURIComponent(raw)}catch(e){}
+  const parsed=parseInviteOrKey(raw,'gemini');
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  if(applyAuthParsed(parsed,'PC sihirli link ile giriş yapıldı!'))return true;
+  return false;
 }
 async function ask(q,att){
   const prov=S.cfg.prov||'gemini';
@@ -2471,6 +2635,7 @@ async function ask(q,att){
     sendNotif('Özay · Hata',err);
   }
 }
+
 async function handle(t,att,fromVoice){
   t=(t||'').trim();if(!t&&!att)return;
   tab(0);say(t,'u',null,att,fromVoice?'v':'a');if(st==='Dinliyorum…')st='';
@@ -2487,6 +2652,7 @@ async function handle(t,att,fromVoice){
     reply('Yapay zekâ sohbeti için açılan **Özay Giriş** ekranından davet kodunu veya API anahtarını girmen yeterli.');
   }
 }
+
 /* ---------- Arayüz (Gruplu Alışveriş Listesi dahil) ---------- */
 function allGroups(){
   const set=new Set(DEF_GROUPS);
@@ -2499,9 +2665,11 @@ function renderItems(){
   if(isel!=='Hepsi'&&!groups.includes(isel))isel='Hepsi';
   $('#ichips').innerHTML=chipList.map(g=>`<button class="ch${g===isel?' on':''}" data-a="isel" data-v="${esc(g)}">${esc(g)}</button>`).join('');
   $('#glist').innerHTML=allGroups().map(g=>`<option value="${esc(g)}"></option>`).join('');
+
   const filtered=S.items.filter(i=>isel==='Hepsi'||(i.group||'Genel')===isel);
   const tot=filtered.reduce((a,i)=>a+i.price,0),left=filtered.filter(i=>!i.done).reduce((a,i)=>a+i.price,0);
   $('#tot').innerHTML=`${isel==='Hepsi'?'Hedef bütçe toplamı':esc(isel)+' toplamı'}: <b>${money(tot)}</b><br><small>Alınacaklar: ${money(left)} · ${filtered.length} ürün</small>`;
+
   if(!filtered.length){
     $('#items').innerHTML='<p class="e">Liste boş. Örn: "Hepsiburada\'dan mouse, marketten ekmek ve çöp poşeti ekle"</p>';
     return;
@@ -2514,6 +2682,7 @@ function renderItems(){
     return `<div class="gh"><span>${esc(g)}</span><small>${list.length} ürün${gSum?' · '+money(gSum):''}</small></div>${cards}`;
   }).join('');
 }
+
 function saveSched(){wr('sched',sched);renderSched();const w=$('#swid');if(w)w.outerHTML=buildSchedWidget()}
 function schedStatus(dayName){
   const list=sched[dayName]||[];
@@ -2766,6 +2935,7 @@ addEventListener('touchend',e=>{
   if(dx>0&&tx>10){dw(1);pushBackGuard(1)}
   else if(dx<0&&$('#drawer').classList.contains('open'))dw(0);
 },{passive:true});
+
 /* ---------- Mesaj basılı tutma menüsü (Kopyala · Düzenle · Metin Seç) ---------- */
 let mmIdx=-1,mmEl=null,mmMode='sel',lpTimer=null,lpX=0,lpY=0;
 function copyText(txt){
@@ -2891,6 +3061,7 @@ $('#mm-sel').addEventListener('click',()=>{
   closeMsgMenu();
   if(m)openSelModal('sel',m.t||'');
 });
+
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,v=b.dataset.v,id=+v,f=(L)=>S[L].find(x=>x.id===id);
@@ -2931,6 +3102,7 @@ document.addEventListener('click',e=>{
   else if(a==='oc')openChat(id);
   else if(a==='xc'){S.chats=S.chats.filter(x=>x.id!==id);if(id===cid){mk();showChat()}save()}
 });
+
 const on=(id,fn)=>$('#'+id).addEventListener('click',fn);
 on('mic',()=>($('#qi').value.trim()||pendingAtt)?sendQ():listen());
 on('att',()=>$('#fi').click());
@@ -2957,7 +3129,7 @@ $('#ci').addEventListener('change',e=>{pickFile(e.target.files[0]);e.target.valu
 on('menu',()=>dw(1));on('scrim',()=>dw(0));on('info-btn',openInfoModal);on('abt-chg',openInfoModal);on('inf-x',closeInfoModal);$('#ozay-info').addEventListener('click',e=>{if(e.target.id==='ozay-info')closeInfoModal()});on('newc',newChat);on('newc2',newChat);
 $('#qi').addEventListener('input',updGo);
 const sendQ=()=>{const v=$('#qi').value,a=pendingAtt;$('#qi').value='';updGo();clearAtt();tab(0);handle(v,a)};
-$('#qi').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();sendQ()}});
+$('#qi').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;if(document.body.classList.contains('is-pc')){if(!e.shiftKey){e.preventDefault();if($('#qi').value.trim()||pendingAtt)sendQ()}}else if(e.ctrlKey||e.metaKey){e.preventDefault();if($('#qi').value.trim()||pendingAtt)sendQ()}});
 on('pomo',()=>{runAction({type:'pomodoro',work:25,break:5})});
 on('pstop',stop);
 on('na',()=>{const t=$('#ni').value.trim();if(!t)return;S.notes.unshift({id:nextId(),ders:sel==='Hepsi'?'Diğer':sel,tip:$('#nt').value,text:t});$('#ni').value='';save()});
@@ -2985,6 +3157,8 @@ $('#ozp-list').addEventListener('click',e=>{
   closeCustomPicker();
 });
 $('#adm-pin').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();unlockAdmin()}});
+$('#auto-tts').checked=!!S.cfg.tts;
+$('#auto-tts').addEventListener('change',e=>{S.cfg.tts=e.target.checked;wr('cfg',S.cfg);if(!e.target.checked)stopSpeak();toast(e.target.checked?'Otomatik sesli okuma açıldı':'Otomatik sesli okuma kapatıldı')});
 $('#tts-v').value=S.cfg.ttsVoice||'ai:Kore';
 $('#tts-r').value=String(S.cfg.ttsRate||'1.05');
 $('#tts-v').addEventListener('change',e=>{S.cfg.ttsVoice=e.target.value;aiTtsCooldownUntil=0;wr('cfg',S.cfg);syncCustomSelect(e.target);toast('Asistan sesi güncellendi');speak('Merhaba, ben Özay.',{force:true})});
@@ -2997,9 +3171,80 @@ on('copy-inv',()=>{
     navigator.clipboard.writeText(code).then(()=>toast('Özay Davet Kodu kopyalandı! Arkadaşına atabilirsin.')).catch(()=>{fallbackCopy(code);toast('Özay Davet Kodu kopyalandı!')});
   }else{fallbackCopy(code);toast('Özay Davet Kodu kopyalandı!')}
 });
+on('pc-magic-link',()=>{
+  const code=makeInviteCode();
+  if(!code){toast('Önce yukarıya kendi API anahtarını gir');return}
+  const base=(location.origin&&location.origin!=='null')?(location.origin+location.pathname):'https://emr9402.github.io/ozay-asistan/';
+  const link=base+'#ozay='+encodeURIComponent(code);
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(link).then(()=>toast('PC Sihirli Link kopyalandı! Yer imlerine ekleyebilirsin.')).catch(()=>{fallbackCopy(link);toast('PC Sihirli Link kopyalandı!')});
+  }else{fallbackCopy(link);toast('PC Sihirli Link kopyalandı!')}
+});
+on('pc-dl-key',()=>{
+  const code=makeInviteCode();
+  if(!code){toast('Önce yukarıya kendi API anahtarını gir');return}
+  const blob=new Blob([code+'\n'],{type:'text/plain;charset=utf-8'});
+  const u=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=u;a.download='ozay-anahtar.ozay';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),1000);
+  toast('ozay-anahtar.ozay indirildi! PC girişinde sürükleyip bırakabilirsin.');
+});
+const pcDrop=$('#pc-drop'),pcFile=$('#pc-key-file');
+if(pcDrop&&pcFile){
+  pcDrop.addEventListener('click',()=>pcFile.click());
+  pcDrop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pcFile.click()}});
+  pcFile.addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)readPcKeyFile(f);e.target.value=''});
+  ['dragenter','dragover'].forEach(ev=>pcDrop.addEventListener(ev,e=>{e.preventDefault();pcDrop.classList.add('over')}));
+  ['dragleave','drop'].forEach(ev=>pcDrop.addEventListener(ev,e=>{e.preventDefault();pcDrop.classList.remove('over')}));
+  pcDrop.addEventListener('drop',e=>{const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)readPcKeyFile(f)});
+}
+on('pc-paste',async()=>{
+  $('#oa-err').textContent='';
+  try{
+    if(!navigator.clipboard||!navigator.clipboard.readText)throw 0;
+    const txt=(await navigator.clipboard.readText()||'').trim();
+    if(!txt){$('#oa-err').textContent='Pano boş görünüyor.';return}
+    const parsed=parseInviteOrKey(txt,$('#oa-prov').value);
+    if(!applyAuthParsed(parsed,'Panodan tek tıkla giriş yapıldı!')){
+      $('#oa-err').textContent='Panoda geçerli bir Özay kodu veya API anahtarı bulunamadı.';
+    }
+  }catch(e){
+    $('#oa-in').focus();
+    $('#oa-err').textContent='Tarayıcı pano izni vermedi; kutuya Ctrl+V ile yapıştırıp Enter basabilirsin.';
+  }
+});
 on('hw-clr',()=>{S.homeworks=S.homeworks.filter(x=>!x.done);save();toast('Tamamlanan ödevler temizlendi')});
 on('ct-a',()=>{const n=$('#ct-n').value.trim(),p=$('#ct-p').value.trim();if(!n||!p)return toast('İsim ve numara gir.');runAction({type:'contact',name:n,phone:p});$('#ct-n').value='';$('#ct-p').value=''});
-on('pl-a',()=>{const n=$('#pl-n').value.trim(),u=$('#pl-u').value.trim();if(!n||!/^https?:\/\//i.test(u))return toast('Playlist adı ve https:// linki gir.');runAction({type:'playlist',name:n,url:u,plat:musicPlat});$('#pl-n').value='';$('#pl-u').value=''});
+async function autoFillPlName(){
+  const u=$('#pl-u').value.trim();
+  if(!/^https?:\/\//i.test(u)||$('#pl-n').value.trim())return;
+  const oldPh=$('#pl-n').placeholder;
+  $('#pl-n').placeholder='Playlist adı alınıyor…';
+  const t=await fetchPlaylistTitle(u);
+  $('#pl-n').placeholder=oldPh;
+  if(t&&!$('#pl-n').value.trim()){
+    $('#pl-n').value=t;
+    toast('Bulundu: '+t);
+  }
+}
+$('#pl-u').addEventListener('change',autoFillPlName);
+$('#pl-u').addEventListener('paste',()=>setTimeout(autoFillPlName,80));
+on('pl-a',async()=>{
+  const u=$('#pl-u').value.trim();
+  if(!/^https?:\/\//i.test(u))return toast('Geçerli bir https:// linki gir.');
+  let n=$('#pl-n').value.trim();
+  const btn=$('#pl-a');
+  if(!n){
+    btn.disabled=true;btn.textContent='…';
+    n=await fetchPlaylistTitle(u);
+    btn.disabled=false;btn.textContent='Ekle';
+  }
+  if(!n)n=(MP_NAME[musicPlat]||'Müzik')+' Playlist';
+  runAction({type:'playlist',name:n,url:u,plat:musicPlat});
+  $('#pl-n').value='';$('#pl-u').value='';
+});
 $('#hw-txt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addHw()}});
 on('sa-btn',()=>{
   const time=$('#sa-time').value.trim(),code=$('#sa-code').value.trim();
@@ -3030,6 +3275,7 @@ on('wipe',()=>{
 });
 $('#ntf').addEventListener('change',e=>toggleNotif(e.target.checked));
 ['prov','key','model'].forEach(k=>{$('#'+k).value=S.cfg[k];$('#'+k).addEventListener('input',e=>{S.cfg[k]=e.target.value.trim();wr('cfg',S.cfg)})});
+
 /* ---------- Karşılama ekranı ---------- */
 const IC={on:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>',off:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>'};
 function clock(){
@@ -3042,6 +3288,7 @@ function hero(){
   $('#chat').innerHTML=`<div id="hero"><div id="clk"></div><div id="dt"></div><p id="gr">${g}. Ne yapalım?</p>${buildSchedWidget()}<div id="sg">${['Bugün hangi dersler var','Pomodoro 25 10','20 dakika zamanlayıcı kur'].map(t=>`<button class="ch" data-a="sg">${t}</button>`).join('')}</div></div>`;
   clock();
 }
+
 /* ---------- “Hey Özay” uyandırma (uygulama ve ekran açıkken) ---------- */
 let wake=rd('wake',false),wrec=null,armed=0,lock=null;
 const WK=/(?:h[ea]y\s*)?[oö]z[aeı]y/;
@@ -3077,11 +3324,20 @@ $('#wk').addEventListener('change',e=>setWake(e.target.checked));
 document.addEventListener('visibilitychange',async()=>{
   if(document.visibilityState==='visible'&&wake){try{lock=await navigator.wakeLock.request('screen')}catch(e){}wakeLoop()}
 });
+
 /* ---------- PWA ve açılış ---------- */
 addEventListener('offline',()=>{pill();if(vmodeOpen)$('#vmode').classList.add('offline');toast('Çevrimdışı mod — yerel özellikler aktif')});
 addEventListener('online',()=>{pill();if(vmodeOpen)$('#vmode').classList.remove('offline');toast('İnternet bağlantısı geri geldi')});
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').then(r=>r.update&&r.update()).catch(()=>{});
 initFont();['#ld-img','#vm-img','#oa-logo'].forEach(sel=>{const im=$(sel);if(im){im.onload=()=>{im.style.display='block'};im.src='icon-512.png'}});
+function syncPcMode(){
+  const isMob=/Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(navigator.userAgent||'');
+  document.body.classList.toggle('is-pc',!isMob&&window.innerWidth>=768);
+}
+syncPcMode();
+addEventListener('resize',syncPcMode);
+checkHashAutoLogin();
+addEventListener('hashchange',checkHashAutoLogin);
 if(!(S.cfg.key||'').trim()&&!rd('authSkip',0))openAuthModal();
 pushBackGuard(1);
 addEventListener('popstate',()=>{
