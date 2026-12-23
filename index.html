@@ -188,6 +188,7 @@ small{color:var(--m)}
 .v.on{display:block}
 #comp{display:none;padding:8px 12px 12px}
 #comp.show{display:block}
+body.is-pc #comp{max-width:680px;width:min(680px,calc(100% - 48px));margin:0 auto;padding:8px 0 16px}
 #cbox{display:flex;align-items:center;flex-wrap:nowrap;gap:4px;background:#1a1b1d;border:1px solid var(--b);border-radius:28px;padding:6px 6px 6px 8px}
 #cbox.exp{flex-wrap:wrap;align-items:center;border-radius:24px;padding:10px 10px 8px;row-gap:6px}
 #cbox textarea#qi{flex:1;min-width:0;border:0;background:none;border-radius:0;padding:7px 4px;color:var(--t);font-size:15px;line-height:1.45;resize:none;overflow-y:auto;min-height:36px;max-height:150px;outline:none;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
@@ -268,8 +269,15 @@ html,body{overscroll-behavior:none}
 /* Ders Programi & Gunluk Widget */
 #swid{margin:18px 0 6px;padding:13px 14px;border-radius:18px;background:linear-gradient(150deg,rgba(26,31,38,.92),rgba(17,19,24,.95));border:1px solid rgba(138,216,255,.18);cursor:pointer;transition:border-color .2s,transform .15s}
 #swid:active{transform:scale(.99)}
-body.is-pc #swid{width:fit-content;min-width:290px;max-width:100%}
-body.is-pc #swid .sw-top{gap:24px}
+#wwid{margin:18px 0 6px;padding:13px 14px;border-radius:18px;background:linear-gradient(150deg,rgba(24,30,40,.94),rgba(15,18,24,.96));border:1px solid rgba(144,220,255,.22)}
+body.is-pc .v{padding:12px max(24px,calc(50% - 340px)) 28px}
+body.is-pc #hero{text-align:center;padding:5vh 4px 0;display:flex;flex-direction:column;align-items:center}
+body.is-pc #sg{justify-content:center}
+body.is-pc #swid,body.is-pc #wwid{width:fit-content;min-width:290px;max-width:100%;margin:18px auto 6px;text-align:left}
+body.is-pc #swid .sw-top,body.is-pc #wwid .sw-top{gap:24px}
+.pc-seg{display:flex;gap:6px;margin:8px 0 10px}
+.pc-seg button{flex:1;padding:8px 10px;border-radius:12px;border:1px solid var(--b);background:rgba(255,255,255,.04);color:var(--m);font-size:13px;font-weight:500;cursor:pointer;transition:.15s}
+.pc-seg button.on{background:rgba(144,220,255,.16);border-color:rgba(144,220,255,.5);color:var(--a)}
 .sw-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .sw-ttl{font-size:13px;font-weight:600;color:var(--a);display:flex;align-items:center;gap:6px}
 .sw-meta{font-size:11.5px;color:var(--m)}
@@ -537,9 +545,21 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
     </div>
    </div>
   </div>
+  <div class="c set pc-only">
+   <b>Bilgisayar Uygulaması & İş Modu</b>
+   <p><small>Giriş yaptıktan sonra indirdiğin <b>Ozay-PC.bat</b> sana özeldir: çift tıklayınca şifre veya dosya uğraşı olmadan <b>direkt giriş yapmış</b> pencere olarak açılır. (GitHub'a yükleme, sadece kendi normal/iş PC'nde kullan.)</small></p>
+   <div class="pc-seg" role="group" aria-label="PC Görünüm Modu">
+    <button type="button" id="pm-school">Normal (Okul)</button>
+    <button type="button" id="pm-work">İş Modu</button>
+   </div>
+   <div class="pc-only-row">
+    <button class="b" id="pc-install" type="button" style="flex:1;font-size:13px">Uygulama Olarak Kur</button>
+    <button class="b g" id="pc-dl-bat" type="button" style="flex:1;font-size:13px">Ozay-PC.bat İndir</button>
+   </div>
+  </div>
   <button class="b g" id="wipe">Tüm verileri sil</button>
   <div class="c set" style="margin-top:12px">
-   <div class="abt-hd"><b>Özay Hakkında</b><span class="abt-ver">v6.17</span></div>
+   <div class="abt-hd"><b>Özay Hakkında</b><span class="abt-ver">v6.22</span></div>
    <ul class="abt-list">
     <li><i>•</i><span><b>Akıllı algılama:</b> Ürün veya ders programı fotoğrafı ya da WhatsApp ödev mesajı at; Özay özetleyip ilgili sekmeye otomatik eklesin.</span></li>
     <li><i>•</i><span><b>Sesli dinleme:</b> Her cevabın altındaki hoparlöre dokun; okunurken mesajın üstüne basınca duraklar, tekrar basınca devam eder.</span></li>
@@ -547,7 +567,7 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
     <li><i>•</i><span><b>Uygulama bağlantıları:</b> WhatsApp, SMS, arama, Google & Yandex Haritalar, MYT Müzik, YouTube Music, Spotify (kitaplık/playlist kısayolları) ve e-posta komutla açılır.</span></li>
     <li><i>•</i><span><b>Çevrimdışı araçlar:</b> Ders programı, ödev hatırlatıcı, Pomodoro, notlar ve alışveriş listesi internetsiz çalışır.</span></li>
    </ul>
-   <button class="b g" id="abt-chg" type="button" style="width:100%;margin-top:8px;padding:8px 12px;font-size:13px">Sürüm Geçmişi (v1.0 – v6.17)</button>
+   <button class="b g" id="abt-chg" type="button" style="width:100%;margin-top:8px;padding:8px 12px;font-size:13px">Sürüm Geçmişi (v1.0 – v6.22)</button>
    <div class="abt-ft"><span>Emir tarafından geliştirildi</span><span>Özay Kişisel Asistan</span></div>
   </div>
  </div>
@@ -676,7 +696,7 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
 <div id="ozay-info" role="dialog" aria-modal="true" aria-label="Sürüm Geçmişi">
  <div class="inf-card">
   <div class="inf-hd">
-   <h3>Özay Sürüm Geçmişi <span class="abt-ver">v6.17</span></h3>
+   <h3>Özay Sürüm Geçmişi <span class="abt-ver">v6.22</span></h3>
    <button class="ib" id="inf-x" type="button" aria-label="Kapat" style="width:36px;height:36px"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="inf-body" id="inf-list"></div>
@@ -709,7 +729,7 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <aside id="drawer">
- <div class="dh">Özay <small style="font-size:11px;font-weight:400;color:var(--m);margin-left:4px">v6.17</small></div>
+ <div class="dh">Özay <small style="font-size:11px;font-weight:400;color:var(--m);margin-left:4px">v6.22</small></div>
  <button class="nc" id="newc2"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Yeni sohbet</button>
  <button class="dl" data-a="tab" data-v="0"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>Sohbet</button>
  <button class="dl" data-a="tab" data-v="1"><svg viewBox="0 0 24 24"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5v-15z"/><path d="M5 20.5A2.5 2.5 0 0 0 7.5 21H19"/></svg>Ders notları</button>
@@ -952,6 +972,7 @@ function renderFonts(){
 }
 let curTab=0,curStab=0,backArmed=0,guardArmed=0;
 function pushBackGuard(force){
+  if(document.body.classList.contains('is-pc'))return;
   if(!force&&guardArmed)return;
   try{history.pushState({ozay:1},'');guardArmed=1}catch(e){}
 }
@@ -2430,7 +2451,12 @@ const CHANGELOG=[
   {v:'v6.14',t:'Otomatik Playlist Adı Çekme',d:'Spotify veya YouTube / YouTube Music playlist linki yapıştırıldığında gerçek playlist adı otomatik alınır; isim kutusunu boş bırakman yeterli.'},
   {v:'v6.15',t:'PC Hızlı Giriş (Sadece Bilgisayar)',d:'Bilgisayarda sürekli API anahtarı kopyalama derdi bitti: sürükle-bırak .ozay anahtar dosyası, yer imlerine eklenebilir PC Sihirli Giriş Linki ve panodan tek tıkla giriş eklendi (telefon arayüzü değişmedi).'},
   {v:'v6.16',t:'PC Enter ile Gönder, Telefonda Alt Satır',d:'Bilgisayarda Enter tuşu mesajı direkt gönderir (alt satır için Shift+Enter); telefonda klavyedeki Enter tuşu alt satıra geçmeye devam eder.'},
-  {v:'v6.17',t:'PC Ders Programı Dinamik Genişlik',d:'Bilgisayarda ana ekrandaki Ders Programı widgetı artık tüm ekranı kaplamak yerine o günkü ders sayısına göre otomatik genişleyip daralır.',cur:1}
+  {v:'v6.17',t:'PC Ders Programı Dinamik Genişlik',d:'Bilgisayarda ana ekrandaki Ders Programı widgetı artık tüm ekranı kaplamak yerine o günkü ders sayısına göre otomatik genişleyip daralır.'},
+  {v:'v6.18',t:'PC İş Modu, Uygulama Kur & .bat Başlatıcı',d:'Sadece bilgisayarda görünen Normal/İş Modu seçici, admin izni istemeyen Uygulama Olarak Kur butonu ve Edge/Chrome uygulama penceresi açan Ozay-PC.bat başlatıcısı eklendi.'},
+  {v:'v6.19',t:'Otomatik Girişli Ozay-PC.bat (Çift Tıkla Aç)',d:'Ozay-PC.bat artık kişisel otomatik giriş linkini içeriyor; dosya yükleme veya API anahtarı kopyalama olmadan çift tıkladığın an giriş yapmış pencere olarak açılıyor.'},
+  {v:'v6.20',t:'PC Mesaj Kutusu Genişlik Ayarı',d:'Bilgisayar ekranında alttaki mesaj yazma kutusu yanlardan daraltılıp ortalandı (maksimum 760px); telefonda tam genişlik aynen korundu.'},
+  {v:'v6.21',t:'PC Tek Geriyle Çıkış & Ortalanmış Ana Ekran',d:'Bilgisayarda tarayıcı geri tuşundaki çift basma koruması kaldırıldı (tek tıkla çıkılır); saat, karşılama, Ders Programı/İş Özeti widgetı, öneri chipleri ve tüm sekmeler mesaj kutusuyla hizalanarak ortalandı.'},
+  {v:'v6.22',t:'PC & .bat Pencere Düzeni Eşitlemesi',d:'Ozay-PC.bat penceresi dar açılsa bile PC modu artık hep aktif kalır; mesaj kutusu (680px), saat, Ders Programı ve İş Özeti widgetı tüm PC pencerelerinde birebir ortalanır ve .bat daha geniş pencere boyutuyla açılır.',cur:1}
 ];
 function openInfoModal(){
   const box=$('#inf-list');
@@ -3283,11 +3309,77 @@ function clock(){
   e.textContent=d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
   $('#dt').textContent=d.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'});
 }
+let pcMode=rd('pcMode','school')==='work'?'work':'school';
+let deferredPwaPrompt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPwaPrompt=e});
+addEventListener('appinstalled',()=>{deferredPwaPrompt=null;toast('Özay masaüstü uygulaması kuruldu!')});
+function syncPcModeUI(){
+  const sc=$('#pm-school'),wk=$('#pm-work');
+  if(sc)sc.classList.toggle('on',pcMode==='school');
+  if(wk)wk.classList.toggle('on',pcMode==='work');
+}
+function setPcMode(m){
+  pcMode=m==='work'?'work':'school';
+  wr('pcMode',pcMode);
+  syncPcModeUI();
+  if(!cur()?.h?.length)hero();
+  toast(pcMode==='work'?'İş Modu açıldı':'Normal (Okul) Modu açıldı');
+}
+function buildWorkWidget(){
+  const openTodos=(S.todos||[]).filter(x=>!x.done);
+  const noteCount=(S.notes||[]).length;
+  const top=openTodos.slice(0,3);
+  const pills=top.length
+    ? top.map((it,i)=>`<div class="sw-pill"><b>${i+1}. ${esc(String(it.t||'').slice(0,28))}</b><small>${esc(it.due||'Bekliyor')}</small></div>`).join('')
+    : `<div class="sw-pill"><b>Açık görev yok</b><small>Her şey temiz</small></div>`;
+  const statusLine=openTodos.length
+    ? `<div class="sw-now"><span class="sw-live">İŞ</span><b>${openTodos.length} açık görev</b><span style="color:var(--m)">· ${noteCount} not kayıtlı</span></div>`
+    : `<div class="sw-now"><span class="sw-live">İŞ</span><span style="color:var(--m)">Tüm görevler tamamlandı · ${noteCount} not</span></div>`;
+  return `<div id="wwid"><div class="sw-top" data-a="tab" data-v="3" role="button" tabindex="0" style="cursor:pointer"><span class="sw-ttl">💼 İş Özeti</span><span class="sw-meta">Görevler ›</span></div>${statusLine}<div class="sw-strip">${pills}</div></div>`;
+}
 function hero(){
   const h=new Date().getHours(),g=h<5?'İyi geceler':h<12?'Günaydın':h<18?'İyi günler':'İyi akşamlar';
-  $('#chat').innerHTML=`<div id="hero"><div id="clk"></div><div id="dt"></div><p id="gr">${g}. Ne yapalım?</p>${buildSchedWidget()}<div id="sg">${['Bugün hangi dersler var','Pomodoro 25 10','20 dakika zamanlayıcı kur'].map(t=>`<button class="ch" data-a="sg">${t}</button>`).join('')}</div></div>`;
+  const useWork=document.body.classList.contains('is-pc')&&pcMode==='work';
+  const wid=useWork?buildWorkWidget():buildSchedWidget();
+  const chips=useWork
+    ?['Notlarımı özetle','Yeni görev ekle','Pomodoro 25 5']
+    :['Bugün hangi dersler var','Pomodoro 25 10','20 dakika zamanlayıcı kur'];
+  $('#chat').innerHTML=`<div id="hero"><div id="clk"></div><div id="dt"></div><p id="gr">${g}. Ne yapalım?</p>${wid}<div id="sg">${chips.map(t=>`<button class="ch" data-a="sg">${t}</button>`).join('')}</div></div>`;
   clock();
 }
+syncPcModeUI();
+on('pm-school',()=>setPcMode('school'));
+on('pm-work',()=>setPcMode('work'));
+on('pc-install',async()=>{
+  if(deferredPwaPrompt){
+    deferredPwaPrompt.prompt();
+    try{await deferredPwaPrompt.userChoice}catch(e){}
+    deferredPwaPrompt=null;
+    return;
+  }
+  toast('Tarayıcı adres çubuğundaki "Uygulamayı yükle" simgesine basarak kurabilirsin.');
+});
+on('pc-dl-bat',()=>{
+  const base=(location.origin&&location.origin!=='null'&&location.protocol.startsWith('http'))?(location.origin+location.pathname):'https://emr9402.github.io/ozay-asistan/';
+  const code=makeInviteCode();
+  const safeCode=code?encodeURIComponent(code).replace(/%/g,'%%'):'';
+  const fullUrl=safeCode?(base+'#ozay='+safeCode):base;
+  const bat=[
+    '@echo off',
+    'title Ozay PC',
+    `set "URL=${fullUrl}"`,
+    'where msedge >nul 2>nul && (start "" msedge --app="%URL%" --window-size=1180,820 & exit /b)',
+    'where chrome >nul 2>nul && (start "" chrome --app="%URL%" --window-size=1180,820 & exit /b)',
+    'start "" "%URL%"'
+  ].join('\r\n')+'\r\n';
+  const blob=new Blob([bat],{type:'text/plain;charset=utf-8'});
+  const u=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=u;a.download='Ozay-PC.bat';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),1000);
+  toast(code?'Otomatik girişli Ozay-PC.bat indirildi! Çift tıkla, direkt açılsın.':'Ozay-PC.bat indirildi! (Otomatik giriş için önce giriş yapıp tekrar indir.)');
+});
 
 /* ---------- “Hey Özay” uyandırma (uygulama ve ekran açıkken) ---------- */
 let wake=rd('wake',false),wrec=null,armed=0,lock=null;
@@ -3332,7 +3424,7 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
 initFont();['#ld-img','#vm-img','#oa-logo'].forEach(sel=>{const im=$(sel);if(im){im.onload=()=>{im.style.display='block'};im.src='icon-512.png'}});
 function syncPcMode(){
   const isMob=/Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(navigator.userAgent||'');
-  document.body.classList.toggle('is-pc',!isMob&&window.innerWidth>=768);
+  document.body.classList.toggle('is-pc',!isMob);
 }
 syncPcMode();
 addEventListener('resize',syncPcMode);
