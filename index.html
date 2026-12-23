@@ -559,7 +559,7 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
   </div>
   <button class="b g" id="wipe">Tüm verileri sil</button>
   <div class="c set" style="margin-top:12px">
-   <div class="abt-hd"><b>Özay Hakkında</b><span class="abt-ver">v6.22</span></div>
+   <div class="abt-hd"><b>Özay Hakkında</b><span class="abt-ver">v6.23</span></div>
    <ul class="abt-list">
     <li><i>•</i><span><b>Akıllı algılama:</b> Ürün veya ders programı fotoğrafı ya da WhatsApp ödev mesajı at; Özay özetleyip ilgili sekmeye otomatik eklesin.</span></li>
     <li><i>•</i><span><b>Sesli dinleme:</b> Her cevabın altındaki hoparlöre dokun; okunurken mesajın üstüne basınca duraklar, tekrar basınca devam eder.</span></li>
@@ -567,7 +567,7 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
     <li><i>•</i><span><b>Uygulama bağlantıları:</b> WhatsApp, SMS, arama, Google & Yandex Haritalar, MYT Müzik, YouTube Music, Spotify (kitaplık/playlist kısayolları) ve e-posta komutla açılır.</span></li>
     <li><i>•</i><span><b>Çevrimdışı araçlar:</b> Ders programı, ödev hatırlatıcı, Pomodoro, notlar ve alışveriş listesi internetsiz çalışır.</span></li>
    </ul>
-   <button class="b g" id="abt-chg" type="button" style="width:100%;margin-top:8px;padding:8px 12px;font-size:13px">Sürüm Geçmişi (v1.0 – v6.22)</button>
+   <button class="b g" id="abt-chg" type="button" style="width:100%;margin-top:8px;padding:8px 12px;font-size:13px">Sürüm Geçmişi (v1.0 – v6.23)</button>
    <div class="abt-ft"><span>Emir tarafından geliştirildi</span><span>Özay Kişisel Asistan</span></div>
   </div>
  </div>
@@ -696,7 +696,7 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
 <div id="ozay-info" role="dialog" aria-modal="true" aria-label="Sürüm Geçmişi">
  <div class="inf-card">
   <div class="inf-hd">
-   <h3>Özay Sürüm Geçmişi <span class="abt-ver">v6.22</span></h3>
+   <h3>Özay Sürüm Geçmişi <span class="abt-ver">v6.23</span></h3>
    <button class="ib" id="inf-x" type="button" aria-label="Kapat" style="width:36px;height:36px"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="inf-body" id="inf-list"></div>
@@ -729,7 +729,7 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <aside id="drawer">
- <div class="dh">Özay <small style="font-size:11px;font-weight:400;color:var(--m);margin-left:4px">v6.22</small></div>
+ <div class="dh">Özay <small style="font-size:11px;font-weight:400;color:var(--m);margin-left:4px">v6.23</small></div>
  <button class="nc" id="newc2"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Yeni sohbet</button>
  <button class="dl" data-a="tab" data-v="0"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>Sohbet</button>
  <button class="dl" data-a="tab" data-v="1"><svg viewBox="0 0 24 24"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5v-15z"/><path d="M5 20.5A2.5 2.5 0 0 0 7.5 21H19"/></svg>Ders notları</button>
@@ -1628,31 +1628,58 @@ function stopWakeNow(){
   try{old.onend=null;old.onerror=null;old.abort()}catch(e){}
   return true;
 }
+function fixVoiceTypos(raw){
+  let t=(raw||'').trim();
+  if(!t)return '';
+  const rules=[
+    [/(?:^|\s)(?:maus|mause|mous|mavs|mows)(?=\s|$|[.,!?])/gi,' mouse'],
+    [/(?:^|\s)galaksi(?=\s|$)/gi,' Galaxy'],
+    [/(?:^|\s)ayfon(?=\s|$)/gi,' iPhone'],
+    [/(?:^|\s)(?:şavmi|şaomi|şiyomi|şayomi)(?=\s|$)/gi,' Xiaomi'],
+    [/(?:^|\s)redmi(?=\s|$)/gi,' Redmi'],
+    [/(?:^|\s)samsung(?=\s|$)/gi,' Samsung'],
+    [/(?:^|\s)(?:yutup|yutub)(?=\s|$)/gi,' YouTube'],
+    [/(?:^|\s)spotifay(?=\s|$)/gi,' Spotify'],
+    [/(?:^|\s)(?:vatsap|watsap|vatsapp)(?=\s|$)/gi,' WhatsApp'],
+    [/(?:^|\s)gugıl(?=\s|$)/gi,' Google'],
+    [/(?:^|\s)gigabayt(?=\s|$)/gi,' GB'],
+    [/(?:^|\s)terabayt(?=\s|$)/gi,' TB']
+  ];
+  for(const [rx,rep] of rules)t=t.replace(rx,rep);
+  return t.replace(/\s+/g,' ').trim();
+}
 function listen(retried){
   if(!SR)return toast('Bu tarayıcı ses tanımayı desteklemiyor.');
   if(rec){try{rec.stop()}catch(e){}return}
   const hadWake=stopWakeNow();
   stopSpeak();
   if(hadWake&&!retried){setTimeout(()=>listen(true),180);return}
-  let sent=false,lastTxt='',retrying=false;
-  rec=new SR();rec.lang='tr-TR';rec.interimResults=true;
+  let sent=false,lastTxt='',silT=null,retrying=false;
+  const commit=q=>{
+    q=fixVoiceTypos(q);
+    if(sent||!q)return;
+    sent=true;clearTimeout(silT);silT=null;
+    showVpop('');
+    try{rec&&rec.stop()}catch(err){}
+    handle(q,null,true);
+  };
+  rec=new SR();rec.lang='tr-TR';rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=3;
   rec.onstart=()=>{st='Dinliyorum…';$('#mic').classList.add('l');$('#cbox').classList.add('voice');pill()};
   rec.onresult=e=>{
     let fin='',intm='';
     for(let i=0;i<e.results.length;i++){
       const tr=e.results[i][0].transcript;
-      if(e.results[i].isFinal)fin+=tr;else intm+=tr;
+      if(e.results[i].isFinal)fin+=tr+' ';else intm+=tr;
     }
-    const live=(fin+intm).trim();
-    if(live){lastTxt=live;showVpop(live)}
-    if(fin.trim()&&!sent){
-      sent=true;const q=fin.trim();
-      showVpop('');
-      try{rec.stop()}catch(err){}
-      handle(q,null,true);
+    const live=(fin+intm).replace(/\s+/g,' ').trim();
+    if(live){
+      lastTxt=live;showVpop(fixVoiceTypos(live));
+      clearTimeout(silT);
+      silT=setTimeout(()=>{if(!sent&&lastTxt)commit(lastTxt)},1350);
     }
   };
   rec.onerror=e=>{
+    clearTimeout(silT);
     const err=e.error||'';
     if(['not-allowed','service-not-allowed','audio-capture'].includes(err)){
       if(!retried){
@@ -1666,11 +1693,11 @@ function listen(retried){
     if(!['no-speech','aborted'].includes(err))toast('Mikrofon hatası: '+err);
   };
   rec.onend=()=>{
-    rec=null;
+    clearTimeout(silT);rec=null;
     if(st==='Dinliyorum…')st='';
     $('#mic').classList.remove('l');$('#cbox').classList.remove('voice');showVpop('');pill();
     if(retrying)return;
-    if(!sent&&lastTxt){const q=lastTxt;lastTxt='';handle(q,null,true)}
+    if(!sent&&lastTxt){const q=lastTxt;lastTxt='';commit(q)}
     wakeLoop();
   };
   try{rec.start()}catch(e){
@@ -1690,7 +1717,7 @@ function vmListen(keepSub,retried){
   vmPaused=false;
   let sent=false,lastTxt='',silT=null,retrying=false;
   const fire=q=>{
-    q=(q||'').trim();
+    q=fixVoiceTypos(q);
     if(sent||q.length<2)return;
     sent=true;clearTimeout(silT);silT=null;
     try{rec&&rec.stop()}catch(err){}
@@ -1698,21 +1725,20 @@ function vmListen(keepSub,retried){
     vmSet('thinking',frame?'📷 Bakıyor…':q);
     handle(q,frame,true);
   };
-  rec=new SR();rec.lang='tr-TR';rec.interimResults=true;
+  rec=new SR();rec.lang='tr-TR';rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=3;
   rec.onstart=()=>{vmSet('listening',keepSub?undefined:(vmCamOn?'Kamerayı gösterip konuş…':'Seni dinliyorum…'))};
   rec.onresult=e=>{
     let fin='',intm='';
     for(let i=0;i<e.results.length;i++){
       const tr=e.results[i][0].transcript;
-      if(e.results[i].isFinal)fin+=tr;else intm+=tr;
+      if(e.results[i].isFinal)fin+=tr+' ';else intm+=tr;
     }
-    const live=(fin+intm).trim();
+    const live=(fin+intm).replace(/\s+/g,' ').trim();
     if(live){
-      lastTxt=live;$('#vm-sub').textContent=live;
+      lastTxt=live;$('#vm-sub').textContent=fixVoiceTypos(live);
       clearTimeout(silT);
-      silT=setTimeout(()=>{if(!sent&&lastTxt&&vmodeOpen)fire(lastTxt)},1000);
+      silT=setTimeout(()=>{if(!sent&&lastTxt&&vmodeOpen)fire(lastTxt)},1350);
     }
-    if(fin.trim()&&!sent)fire(fin.trim());
   };
   rec.onerror=e=>{
     clearTimeout(silT);
@@ -2330,15 +2356,16 @@ function local(raw){
 }
 
 /* ---------- İsteğe bağlı yapay zekâ (çoklu listeleme + kalınlaştırma + akıllı eylemler) ---------- */
-const SYS=`Sen samimi, zeki ve düzenli konuşan Türkçe bir kişisel asistansın.
-Cevap stili:
-- Kısa, basit sorularda doğrudan ve net (2-3 cümle) cevap ver.
+const SYS=`Sen samimi, çok zeki, güncel bilgiye sahip ve düzenli konuşan Türkçe bir kişisel asistansın.
+Cevap stili ve zeka kuralları:
+- Kullanıcının istediği konuya ve ürün kategorisine %100 sadık kal: Kullanıcı **mouse (fare)** istediyse ASLA kulaklık/klavye önerme; **telefon** istediyse sadece telefon konuş. Sesli yazımda eksik harf veya telaffuz bozulması olabilir (ör. "maus/mous/mas" = mouse, "galaksi a17" = Samsung Galaxy A17) — bağlamdan doğru terimi anla.
+- Kullanıcı az ayrıntı verse bile ("mouse öner", "telefon öner", "X nasıl çalışır") cevabı 1-2 cümleyle geçiştirme! Öneri sorularında bütçe/ihtiyaç belirtilmemişse kendi kendine **3-4 farklı bütçe/kullanım segmentinde** (ör. Bütçe Dostu, Fiyat-Performans, Üst Segment) somut marka-model, öne çıkan teknik özellik ve kime uygun olduğunu detaylıca listele; en sonda isterse daraltmak için 1 kısa soru sor.
+- Güncel ürünler, yeni çıkan telefonlar (ör. Samsung Galaxy A17, yeni ekran kartları, güncel fiyatlar/haberler) hakkında sorularda canlı Google Arama sonucunu kullan; emin olmadan ASLA "öyle bir model/ürün yok" deme! Teknik özellik sorulduğunda tüm varyantları (ör. depolama, RAM, microSD, ekran/batarya gibi ilgili temel detayları) net ver.
 - Kullanıcı iki veya daha fazla ürünü, aracı, telefonu veya seçeneği karşılaştırdığında ("X mı yoksa Y mı", "karşılaştır", "hangisi daha iyi") MUTLAKA önce yan yana Markdown karşılaştırma tablosu kur:
   | Özellik | A Modeli | B Modeli |
   | --- | --- | --- |
   | ... | ... | ... |
-  Tablonun hemen altına da hangisinin kime daha uygun olduğunu **kalın** vurgularla kısaca özetle.
-- Kullanıcı "listele", "özellikleri dahil", "hepsini say", "öner" gibi çoklu bir şey istediğinde ASLA 1 örnekle geçiştirme; ilgili tüm seçenekleri madde işaretleri (- ) ile eksiksiz listele.
+  Tablonun hemen altına da hangisinin kime daha uygun olduğunu **kalın** vurgularla net özetle.
 - Okunabilirliği artırmak için ürün adlarını, önemli kavramları, sayıları ve kritik noktaları mutlaka **kalın** (**metin**) yaz. Gerektiğinde kısa başlıklar (### Başlık) ve maddeler (- ) kullan.
 - Kullanıcı uygulama içinde bir işlem yapmak isterse (pomodoro, zamanlayıcı, görev, ders notu/ödevi/özeti, alışveriş listesi veya site araması), cevabının en sonuna her bir öğe için ayrı satırda tam şu formatta gizli komut ekle ve kullanıcının yazdığı metinleri/grupları birebir koru:
   - Pomodoro: [[ACTION:{"type":"pomodoro","work":25,"break":10}]]
@@ -2456,7 +2483,8 @@ const CHANGELOG=[
   {v:'v6.19',t:'Otomatik Girişli Ozay-PC.bat (Çift Tıkla Aç)',d:'Ozay-PC.bat artık kişisel otomatik giriş linkini içeriyor; dosya yükleme veya API anahtarı kopyalama olmadan çift tıkladığın an giriş yapmış pencere olarak açılıyor.'},
   {v:'v6.20',t:'PC Mesaj Kutusu Genişlik Ayarı',d:'Bilgisayar ekranında alttaki mesaj yazma kutusu yanlardan daraltılıp ortalandı (maksimum 760px); telefonda tam genişlik aynen korundu.'},
   {v:'v6.21',t:'PC Tek Geriyle Çıkış & Ortalanmış Ana Ekran',d:'Bilgisayarda tarayıcı geri tuşundaki çift basma koruması kaldırıldı (tek tıkla çıkılır); saat, karşılama, Ders Programı/İş Özeti widgetı, öneri chipleri ve tüm sekmeler mesaj kutusuyla hizalanarak ortalandı.'},
-  {v:'v6.22',t:'PC & .bat Pencere Düzeni Eşitlemesi',d:'Ozay-PC.bat penceresi dar açılsa bile PC modu artık hep aktif kalır; mesaj kutusu (680px), saat, Ders Programı ve İş Özeti widgetı tüm PC pencerelerinde birebir ortalanır ve .bat daha geniş pencere boyutuyla açılır.',cur:1}
+  {v:'v6.22',t:'PC & .bat Pencere Düzeni Eşitlemesi',d:'Ozay-PC.bat penceresi dar açılsa bile PC modu artık hep aktif kalır; mesaj kutusu (680px), saat, Ders Programı ve İş Özeti widgetı tüm PC pencerelerinde birebir ortalanır ve .bat daha geniş pencere boyutuyla açılır.'},
+  {v:'v6.23',t:'Zeka Yükseltmesi, Canlı Google Arama & Gelişmiş Ses Algılama',d:'Varsayılan model Gemini 2.5 Flash’a yükseltildi ve canlı Google Arama eklendi (Galaxy A17 gibi güncel modelleri ve özellikleri doğrudan internette doğrular); kısa sorularda detaylı ve kategorisine sadık öneriler verir; sesli komutlarda cümle ortasında kesilme ve Türkçe/teknoloji kelime hataları düzeltildi.',cur:1}
 ];
 function openInfoModal(){
   const box=$('#inf-list');
@@ -2587,8 +2615,8 @@ async function ask(q,att){
   const c=cur();
   const promptText=q||(att?.isImg?'Bu fotoğrafı incele; ürün, ders programı, WhatsApp ödev mesajı, görev veya ders notu ise otomatik özetleyip ilgili sekmeye ekle, değilse kısaca açıkla.':'Bu dosyayı incele ve özetle.');
   const histEntry=att?.text?`${promptText}\n\n[Dosya: ${att.name}]\n${att.text}`:(att?`${promptText} [Ek: ${att.name}]`:promptText);
-  const histLim=vmodeOpen?2:6;
-  const prev=(c.h||[]).filter(h=>h&&h.text&&String(h.text).trim()).slice(-histLim).map(h=>({role:h.role,text:String(h.text).slice(0,vmodeOpen?500:1800)}));
+  const histLim=vmodeOpen?4:10;
+  const prev=(c.h||[]).filter(h=>h&&h.text&&String(h.text).trim()).slice(-histLim).map(h=>({role:h.role,text:String(h.text).slice(0,vmodeOpen?700:2400)}));
   const rawHist=prev.concat({role:'user',text:histEntry});
   const merged=[];
   for(const h of rawHist){
@@ -2607,13 +2635,18 @@ async function ask(q,att){
         }
         return{role:h.role==='user'?'user':'model',parts};
       });
-      const gModel=model||'gemini-3.5-flash-lite';
+      const gModel=model||'gemini-2.5-flash';
       const needsCtx=/ders|program|ödev|not|liste|görev|alışveriş|sınav|yarın|bugün|saat|tarih/i.test(promptText);
-      const fastSys='Sen Özay, hızlı ve samimi bir Türkçe sesli/kamera asistanısın. Gördüğünü veya soruyu en fazla 1-2 kısa, net konuşma cümlesiyle doğrudan cevapla; madde işareti, yıldız veya uzun giriş kullanma.';
-      const sysTxt=vmodeOpen?(needsCtx?(liveSys()+'\nCANLI MOD: En fazla 2 kısa cümleyle doğrudan cevap ver.'):fastSys):liveSys();
-      const gCfg=vmodeOpen?{maxOutputTokens:180,temperature:0.5}:{maxOutputTokens:65536};
-      const gPayload={systemInstruction:{parts:[{text:sysTxt}]},contents,generationConfig:gCfg};
-      r=await fetchRetry(`https://generativelanguage.googleapis.com/v1beta/models/${gModel}:generateContent?key=${encodeURIComponent(key)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(gPayload)});
+      const fastSys='Sen Özay, zeki, güncel bilgiye sahip ve samimi bir Türkçe sesli/kamera asistanısın. Kullanıcının sorduğu ürün veya konudan asla sapma, canlı arama bilgilerini kullan, net ve doyurucu 2-4 konuşma cümlesiyle cevapla; yıldız veya madde işareti kullanma.';
+      const sysTxt=vmodeOpen?(needsCtx?(liveSys()+'\nCANLI MOD: Net ve akıcı 2-4 konuşma cümlesiyle cevap ver, markdown işareti kullanma.'):fastSys):liveSys();
+      const gCfg=vmodeOpen?{maxOutputTokens:420,temperature:0.45}:{maxOutputTokens:65536,temperature:0.4};
+      const gPayload={systemInstruction:{parts:[{text:sysTxt}]},contents,generationConfig:gCfg,tools:[{google_search:{}}]};
+      const gUrl=`https://generativelanguage.googleapis.com/v1beta/models/${gModel}:generateContent?key=${encodeURIComponent(key)}`;
+      r=await fetchRetry(gUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(gPayload)});
+      if(r.status===400){
+        const fallbackPayload={systemInstruction:{parts:[{text:sysTxt}]},contents,generationConfig:gCfg};
+        r=await fetchRetry(gUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(fallbackPayload)});
+      }
       rawBody=await r.text();
       try{j=JSON.parse(rawBody)}catch(pe){throw 'Sunucudan geçersiz yanıt geldi (HTTP '+r.status+')'}
       if(!r.ok){
