@@ -376,7 +376,7 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
 .pl-it{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--b);font-size:13px}
 .pl-it b{color:var(--t);font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pl-it small{color:var(--m);font-size:11.5px}
-.oa-card{width:100%;max-width:370px;background:var(--c);border:1px solid var(--b);border-radius:24px;padding:24px 20px;display:grid;gap:12px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.oa-card{width:100%;max-width:370px;max-height:90vh;max-height:90dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--c);border:1px solid var(--b);border-radius:24px;padding:24px 20px;display:grid;gap:12px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.7)}
 .oa-logo{width:64px;height:64px;border-radius:18px;margin:0 auto;object-fit:cover;display:none}
 .oa-title{font-size:22px;font-weight:700;background:linear-gradient(135deg,#9ee4ff,#6cb0ff,#c89eff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .oa-sub{font-size:13.5px;color:var(--m);line-height:1.45}
@@ -426,6 +426,44 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
 .ci.on{background:rgba(255,255,255,.07)}
 #toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(14px);background:#1f2328;border:1px solid var(--b);color:var(--t);padding:10px 16px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:30;max-width:90%;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* Bulut Hesabı & Senkronizasyon */
+.cl-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cl-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:600;border:1px solid var(--b);background:rgba(255,255,255,.05);color:var(--m);white-space:nowrap}
+.cl-dot{width:7px;height:7px;border-radius:50%;flex:none;background:var(--m);display:inline-block}
+.cl-badge.synced{border-color:rgba(144,220,255,.45);background:rgba(144,220,255,.12);color:var(--a)}
+.cl-badge.synced .cl-dot,.cl-dot.synced{background:var(--a);box-shadow:0 0 8px var(--a)}
+.cl-badge.saving{border-color:rgba(155,114,203,.5);background:rgba(155,114,203,.14);color:#d7c2ff}
+.cl-badge.saving .cl-dot,.cl-dot.saving{background:linear-gradient(135deg,#8ad8ff,#9b72cb);box-shadow:0 0 8px #8ad8ff;animation:p 1s infinite}
+.cl-badge.offline{border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.12);color:#fbbf24}
+.cl-badge.offline .cl-dot,.cl-dot.offline{background:#fbbf24;box-shadow:0 0 8px rgba(251,191,36,.65)}
+.cl-badge.err{border-color:rgba(217,101,112,.45);background:rgba(217,101,112,.14);color:#ffb3ba}
+.cl-badge.err .cl-dot,.cl-dot.err{background:#ff8a8a;box-shadow:0 0 8px rgba(255,138,138,.6)}
+.cl-box{background:rgba(255,255,255,.04);border:1px solid var(--b);border-radius:18px;padding:13px 12px;display:grid;gap:8px;text-align:left}
+.cl-sep{display:flex;align-items:center;gap:8px;color:var(--m);font-size:11.5px;margin:2px 0}
+.cl-sep::before,.cl-sep::after{content:'';flex:1;height:1px;background:var(--b)}
+.cl-gbtn{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-top:8px}
+.cl-gbtn svg{width:18px;height:18px;flex:none}
+.cl-link{background:none;border:0;color:var(--a);font-size:12.5px;padding:4px 2px;cursor:pointer;text-align:left}
+.cl-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;flex-wrap:wrap}
+.cl-msg{font-size:12.5px;line-height:1.4;min-height:0;color:#ff8a8a;margin-top:6px;text-align:left}
+.cl-msg:empty{display:none}
+.cl-msg.ok{color:#86efac}
+.cl-msg.warn{color:#fcd34d}
+.cl-box .cl-msg{margin-top:0}
+.cl-user{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--b)}
+.cl-av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:14px;color:#001622;background:linear-gradient(135deg,#9ee4ff,#6cb0ff,#c89eff)}
+.cl-uinfo{flex:1;min-width:0;text-align:left}
+.cl-uemail{font-size:13.5px;font-weight:600;color:var(--t);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cl-umeta{font-size:12px;color:var(--m);margin-top:2px}
+.cl-topbtn{display:none;align-items:center;gap:6px;height:34px;max-width:160px;padding:0 10px;border-radius:99px;background:var(--g);border:1px solid var(--b);color:var(--t);font-size:12px;font-weight:500;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);margin-right:2px}
+.cl-topbtn.show{display:inline-flex}
+.cl-topbtn .cl-top-lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:118px}
+@media(max-width:520px){.cl-topbtn{width:34px;padding:0;justify-content:center}.cl-top-lbl{display:none}}
+.cl-pop{position:fixed;top:calc(env(safe-area-inset-top) + 56px);right:12px;width:min(300px,calc(100vw - 24px));z-index:86;background:rgba(20,23,31,.94);border:1px solid var(--b);border-radius:20px;padding:14px;box-shadow:0 16px 46px rgba(0,0,0,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);display:none;gap:10px}
+.cl-pop.open{display:grid}
+.cl-drw{display:none;background:rgba(255,255,255,.045);border:1px solid var(--b);border-radius:16px;padding:10px 11px;margin-bottom:10px;gap:8px}
+.cl-drw.show{display:grid}
+.b:disabled,.cl-link:disabled{opacity:.6;pointer-events:none}
 </style>
 </head>
 <body>
@@ -434,10 +472,31 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
  <button class="ib" id="menu" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
  <div id="pill"><i></i><span id="pt">Hazır</span></div>
  <div style="display:flex;align-items:center;gap:2px">
+  <button class="cl-topbtn" id="top-cloud-btn" type="button" aria-label="Bulut Hesabı ve Senkronizasyon">
+   <i class="cl-dot" id="top-cl-dot"></i>
+   <span class="cl-top-lbl" id="top-cl-lbl">Bulut</span>
+  </button>
   <button class="ib" id="info-btn" aria-label="Sürüm bilgisi ve yenilikler"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".7" fill="currentColor"/></svg></button>
   <button class="ib" id="newc" aria-label="Yeni sohbet"><svg viewBox="0 0 24 24"><path d="M12 20h8"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
  </div>
 </header>
+<div id="cloud-pop" class="cl-pop" role="dialog" aria-label="Bulut Hesabı">
+ <div class="cl-hd">
+  <b style="font-size:14px">Bulut Hesabı</b>
+  <span class="cl-badge" id="pop-cl-badge"><i class="cl-dot"></i><span id="pop-cl-st">Bulut Senkronize</span></span>
+ </div>
+ <div class="cl-user" style="margin-top:0">
+  <div class="cl-av" id="pop-cl-av">Ö</div>
+  <div class="cl-uinfo">
+   <div class="cl-uemail" id="pop-cl-email"></div>
+   <div class="cl-umeta" id="pop-cl-meta"></div>
+  </div>
+ </div>
+ <div class="row" style="margin:0">
+  <button class="b" id="pop-cl-sync" type="button" style="flex:1;padding:9px 12px;font-size:13px">Şimdi Senkronize Et</button>
+  <button class="b g warn" id="pop-cl-logout" type="button" style="flex:none;padding:9px 12px;font-size:13px">Çıkış Yap</button>
+ </div>
+</div>
 <main id="pages">
 <section class="v on"><div id="chat"></div></section>
 <section class="v">
@@ -487,6 +546,41 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
   <button class="stab" type="button" data-a="stab" data-v="1">Yazı Tipleri</button>
  </div>
  <div class="spane on" id="sp0">
+  <div class="c set" id="set-cloud">
+   <div class="cl-hd">
+    <b>Bulut Hesabı (Opsiyonel)</b>
+    <span class="cl-badge" id="set-cl-badge"><i class="cl-dot"></i><span id="set-cl-st">Yerel Mod</span></span>
+   </div>
+   <div id="set-cl-out" style="margin-top:8px">
+    <p style="margin:0"><small>Notlarını, sohbetlerini, ödevlerini, ders programını ve ayarlarını cihazlar arasında eşitle. Giriş yapmadan yerel kullanmaya devam edebilirsin.</small></p>
+    <input id="set-cl-email" type="email" placeholder="E-posta adresi" autocomplete="email" inputmode="email">
+    <input id="set-cl-pass" type="password" placeholder="Şifre (en az 6 karakter)" autocomplete="current-password">
+    <div id="set-cl-msg" class="cl-msg"></div>
+    <div class="row" style="margin:10px 0 0">
+     <button class="b" id="set-cl-in" type="button" style="flex:1">Giriş Yap</button>
+     <button class="b g" id="set-cl-up" type="button" style="flex:1">Kayıt Ol</button>
+    </div>
+    <button class="b g cl-gbtn" id="set-cl-google" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg><span>Google ile Giriş Yap</span></button>
+    <div class="cl-foot">
+     <button class="cl-link" id="set-cl-rst" type="button">Şifremi Unuttum</button>
+     <small>Hesapsız / Yerel mod aktif</small>
+    </div>
+   </div>
+   <div id="set-cl-in-box" style="display:none">
+    <div class="cl-user">
+     <div class="cl-av" id="set-cl-av">Ö</div>
+     <div class="cl-uinfo">
+      <div class="cl-uemail" id="set-cl-email-txt"></div>
+      <div class="cl-umeta" id="set-cl-meta"></div>
+     </div>
+    </div>
+    <div id="set-cl-in-msg" class="cl-msg"></div>
+    <div class="row" style="margin:10px 0 0">
+     <button class="b" id="set-cl-sync" type="button" style="flex:1">Şimdi Senkronize Et</button>
+     <button class="b g warn" id="set-cl-logout" type="button" style="flex:none">Çıkış Yap</button>
+    </div>
+   </div>
+  </div>
   <label class="c it sw"><div><b>Hey Özay</b><br><small>Uygulama açık ve ekran açıkken uyandırma kelimesini dinler</small></div><input type="checkbox" id="wk"></label>
   <label class="c it sw"><div><b>Arka plan bildirimleri</b><br><small id="ntf-st">Soru sorup çıktığında yanıt gelince üstten bildirim gönderir</small></div><input type="checkbox" id="ntf"></label>
   <label class="c it sw"><div><b>Otomatik sesli okuma</b><br><small>Kapalıyken cevaplar sessiz gelir; istediğin mesajın altındaki hoparlöre basıp dinleyebilirsin</small></div><input type="checkbox" id="auto-tts"></label>
@@ -546,7 +640,7 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
   </div>
   <button class="b g" id="wipe">Tüm verileri sil</button>
   <div class="c set" style="margin-top:12px">
-   <div class="abt-hd"><b>Özay Hakkında</b><span class="abt-ver">v6.26</span></div>
+   <div class="abt-hd"><b>Özay Hakkında</b><span class="abt-ver">v6.27</span></div>
    <ul class="abt-list">
     <li><i>•</i><span><b>Akıllı algılama:</b> Ürün veya ders programı fotoğrafı ya da WhatsApp ödev mesajı at; Özay özetleyip ilgili sekmeye otomatik eklesin.</span></li>
     <li><i>•</i><span><b>Sesli dinleme:</b> Her cevabın altındaki hoparlöre dokun; okunurken mesajın üstüne basınca duraklar, tekrar basınca devam eder.</span></li>
@@ -554,7 +648,7 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
     <li><i>•</i><span><b>Uygulama bağlantıları:</b> WhatsApp, SMS, arama, Google & Yandex Haritalar, MYT Müzik, YouTube Music, Spotify (kitaplık/playlist kısayolları) ve e-posta komutla açılır.</span></li>
     <li><i>•</i><span><b>Çevrimdışı araçlar:</b> Ders programı, ödev hatırlatıcı, Pomodoro, notlar ve alışveriş listesi internetsiz çalışır.</span></li>
    </ul>
-   <button class="b g" id="abt-chg" type="button" style="width:100%;margin-top:8px;padding:8px 12px;font-size:13px">Sürüm Geçmişi (v1.0 – v6.26)</button>
+   <button class="b g" id="abt-chg" type="button" style="width:100%;margin-top:8px;padding:8px 12px;font-size:13px">Sürüm Geçmişi (v1.0 – v6.27)</button>
    <div class="abt-ft"><span>Emir tarafından geliştirildi</span><span>Özay Kişisel Asistan</span></div>
   </div>
  </div>
@@ -677,7 +771,7 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
 <div id="ozay-info" role="dialog" aria-modal="true" aria-label="Sürüm Geçmişi">
  <div class="inf-card">
   <div class="inf-hd">
-   <h3>Özay Sürüm Geçmişi <span class="abt-ver">v6.26</span></h3>
+   <h3>Özay Sürüm Geçmişi <span class="abt-ver">v6.27</span></h3>
    <button class="ib" id="inf-x" type="button" aria-label="Kapat" style="width:36px;height:36px"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="inf-body" id="inf-list"></div>
@@ -698,7 +792,32 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
    <input id="pc-key-file" type="file" accept=".ozay,.json,.txt" hidden>
    <button class="b g" id="pc-paste" type="button" style="font-size:13px">Panodan Tek Tıkla Giriş Yap</button>
   </div>
-  <button class="oa-skip" id="oa-skip" type="button">Şimdilik atla (Sadece ders programı, ödev ve notlar)</button>
+  <div class="cl-sep">Bulut Hesabı (Opsiyonel)</div>
+  <div class="cl-box">
+   <div id="oa-cl-out" style="display:grid;gap:8px">
+    <small style="color:var(--m);line-height:1.4">Cihazlar arası otomatik yedekleme ve senkronizasyon için isteğe bağlı giriş yap.</small>
+    <input id="oa-cl-email" type="email" placeholder="E-posta adresi" autocomplete="email" inputmode="email">
+    <input id="oa-cl-pass" type="password" placeholder="Şifre (en az 6 karakter)" autocomplete="current-password">
+    <div id="oa-cl-msg" class="cl-msg"></div>
+    <div class="row" style="margin:0">
+     <button class="b" id="oa-cl-in" type="button" style="flex:1;padding:10px 12px;font-size:13.5px">Giriş Yap</button>
+     <button class="b g" id="oa-cl-up" type="button" style="flex:1;padding:10px 12px;font-size:13.5px">Kayıt Ol</button>
+    </div>
+    <button class="b g cl-gbtn" id="oa-cl-google" type="button" style="margin-top:0;padding:10px 12px;font-size:13.5px"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg><span>Google ile Giriş Yap</span></button>
+    <button class="cl-link" id="oa-cl-rst" type="button" style="justify-self:start">Şifremi Unuttum</button>
+   </div>
+   <div id="oa-cl-in-box" style="display:none;gap:8px">
+    <div class="cl-hd">
+     <div class="cl-uemail" id="oa-cl-email-txt" style="flex:1;min-width:0"></div>
+     <span class="cl-badge" id="oa-cl-badge"><i class="cl-dot"></i><span id="oa-cl-st">Bulut Senkronize</span></span>
+    </div>
+    <div class="row" style="margin:0">
+     <button class="b" id="oa-cl-sync" type="button" style="flex:1;padding:8px 10px;font-size:12.5px">Şimdi Senkronize Et</button>
+     <button class="b g warn" id="oa-cl-logout" type="button" style="flex:none;padding:8px 10px;font-size:12.5px">Çıkış Yap</button>
+    </div>
+   </div>
+  </div>
+  <button class="oa-skip" id="oa-skip" type="button">Hesapsız / Yerel Devam Et (Sadece bu cihaz)</button>
  </div>
 </div>
 <div id="scrim"></div>
@@ -709,7 +828,17 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <aside id="drawer">
- <div class="dh">Özay <small style="font-size:11px;font-weight:400;color:var(--m);margin-left:4px">v6.26</small></div>
+ <div class="dh">Özay <small style="font-size:11px;font-weight:400;color:var(--m);margin-left:4px">v6.27</small></div>
+ <div id="drawer-cloud" class="cl-drw">
+  <div class="cl-hd">
+   <div class="cl-uemail" id="drw-cl-email" style="flex:1;min-width:0;font-size:12.5px"></div>
+   <span class="cl-badge" id="drw-cl-badge" style="font-size:10.5px;padding:2px 8px"><i class="cl-dot"></i><span id="drw-cl-st">Bulut Senkronize</span></span>
+  </div>
+  <div class="row" style="margin:0">
+   <button class="b" id="drw-cl-sync" type="button" style="flex:1;padding:7px 8px;font-size:11.5px;border-radius:12px">Şimdi Senkronize Et</button>
+   <button class="b g warn" id="drw-cl-logout" type="button" style="flex:none;padding:7px 9px;font-size:11.5px;border-radius:12px">Çıkış Yap</button>
+  </div>
+ </div>
  <button class="nc" id="newc2"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Yeni sohbet</button>
  <button class="dl" data-a="tab" data-v="0"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>Sohbet</button>
  <button class="dl" data-a="tab" data-v="1"><svg viewBox="0 0 24 24"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5v-15z"/><path d="M5 20.5A2.5 2.5 0 0 0 7.5 21H19"/></svg>Ders notları</button>
@@ -723,14 +852,48 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
 </aside>
 </div>
 <script>
+let appBooted=false,cloudHydrating=false;
+const CLOUD_MAIN_KEYS=new Set(['notes','items','todos','homeworks','contacts','playlists','cfg','sched','schedProfile','musicPlat','pcMode','wake']);
+const CLOUD_CHAT_KEYS=new Set(['chats','cid']);
+const CLOUD_META_KEY='ozayCloudMeta';
 const $=s=>document.querySelector(s),
 esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
 rd=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},
-wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+wr=(k,v)=>{
+  try{
+    const s=JSON.stringify(v);
+    const prev=localStorage.getItem(k);
+    localStorage.setItem(k,s);
+    if(appBooted&&!cloudHydrating&&s!==prev)onLocalKeyChanged(k);
+  }catch(e){}
+},
 low=s=>s.toLocaleLowerCase('tr'),
 money=n=>n.toLocaleString('tr-TR')+' ₺',
 fmtSize=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(1)+' MB',
 fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600);return(h?h+':':'')+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function getCloudMeta(){
+  const m=rd(CLOUD_META_KEY,null);
+  return{
+    mainUpdatedAt:Number(m&&m.mainUpdatedAt)||0,
+    chatsUpdatedAt:Number(m&&m.chatsUpdatedAt)||0,
+    lastUid:String((m&&m.lastUid)||'')
+  };
+}
+function setCloudMeta(patch){
+  const next=Object.assign(getCloudMeta(),patch||{});
+  try{localStorage.setItem(CLOUD_META_KEY,JSON.stringify(next))}catch(e){}
+  return next;
+}
+function onLocalKeyChanged(k){
+  if(CLOUD_MAIN_KEYS.has(k)){
+    setCloudMeta({mainUpdatedAt:Date.now()});
+    window.OzayCloud?.scheduleSave?.('main');
+  }else if(CLOUD_CHAT_KEYS.has(k)){
+    if(k==='cid'&&!(typeof S!=='undefined'&&Array.isArray(S.chats)&&S.chats.some(c=>c&&c.msgs&&c.msgs.length)))return;
+    setCloudMeta({chatsUpdatedAt:Date.now()});
+    window.OzayCloud?.scheduleSave?.('chats');
+  }
+}
 const DERS=['Biyoloji','Felsefe','Edebiyat','Matematik','Fizik','Kimya','Tarih','İngilizce','Diğer'];
 const DEF_GROUPS=['Hepsiburada','Market','Genel'];
 const FONTS=[
@@ -2423,7 +2586,8 @@ const CHANGELOG=[
   {v:'v6.23',t:'Zeka Yükseltmesi, Canlı Google Arama & Gelişmiş Ses Algılama',d:'Canlı Google Arama eklendi (Galaxy A17 gibi güncel modelleri ve özellikleri doğrudan internette doğrular); kısa sorularda detaylı ve kategorisine sadık öneriler verir; sesli komutlarda cümle ortasında kesilme ve Türkçe/teknoloji kelime hataları düzeltildi.'},
   {v:'v6.24',t:'Gemini 3.5 Flash Lite Uyumluluk Düzeltmesi',d:'Varsayılan model tekrar sorunsuz çalışan Gemini 3.5 Flash Lite olarak ayarlandı; canlı Google Arama, detaylı cevaplar ve geliştirilmiş ses tanıma aynen korundu.'},
   {v:'v6.25',t:'Eski Davet Kodu Otomatik Model Geçişi',d:'Eski OZAY davet kodlarındaki veya kayıtlı ayarlardaki eski Gemini 2.5 model adları otomatik olarak güncel Gemini 3.5 Flash Lite modeline yükseltilir; yeni kod dağıtmaya gerek kalmaz.'},
-  {v:'v6.26',t:'Akıllı Kota Koruması & Arama Yedeklemesi',d:'Canlı Google Arama yalnızca güncel bilgi/ürün sorularında açılır; ücretsiz kota (429) sınırına takılırsa otomatik olarak standart sohbet moduna geçerek hatasız yanıt verir.',cur:1}
+  {v:'v6.26',t:'Akıllı Kota Koruması & Arama Yedeklemesi',d:'Canlı Google Arama yalnızca güncel bilgi/ürün sorularında açılır; ücretsiz kota (429) sınırına takılırsa otomatik olarak standart sohbet moduna geçerek hatasız yanıt verir.'},
+  {v:'v6.27',t:'Bulut Hesabı & Firestore Senkronizasyonu',d:'Opsiyonel Firebase Bulut Hesabı (E-posta/Şifre ve Google ile giriş) ve Cloud Firestore senkronizasyonu eklendi. Notlar, ödevler, ders programı, sohbetler ve ayarlar çevrimdışı öncelikli yapıyla cihazlar arasında otomatik eşitlenir; hesapsız yerel kullanım aynen devam eder.',cur:1}
 ];
 function openInfoModal(){
   const box=$('#inf-list');
@@ -3258,12 +3422,15 @@ on('sc-rst',()=>{
   scRstArm=0;btn.classList.remove('warn');btn.textContent='Varsayılana dön';
   sched=cloneSched();sEditIdx=-1;saveSched();toast((schedProfile==='uni'?'Üni 2':'A10C-İ')+' programı geri yüklendi');
 });
-on('wipe',()=>{
+on('wipe',async()=>{
   const btn=$('#wipe');
   if(!wipeArm){
     wipeArm=1;btn.classList.add('warn');btn.textContent='Silmek için tekrar dokun';
     setTimeout(()=>{wipeArm=0;btn.classList.remove('warn');btn.textContent='Tüm verileri sil'},4000);
     return;
+  }
+  if(window.OzayCloud?.getUser?.()){
+    try{await window.OzayCloud.signOut({silent:true})}catch(e){}
   }
   try{localStorage.clear()}catch(e){}
   location.reload();
@@ -3401,6 +3568,7 @@ pushBackGuard(1);
 addEventListener('popstate',()=>{
   guardArmed=0;
   if($('#oz-pick').classList.contains('open')){closeCustomPicker();pushBackGuard(1);return}
+  if($('#cloud-pop')?.classList.contains('open')){closeCloudPop();pushBackGuard(1);return}
   if($('#ozay-info').classList.contains('open')){closeInfoModal();pushBackGuard(1);return}
   if($('#ozay-auth').classList.contains('open')){closeAuthModal();pushBackGuard(1);return}
   if($('#selmod').classList.contains('open')){closeSelModal();pushBackGuard(1);return}
@@ -3420,6 +3588,815 @@ addEventListener('popstate',()=>{
 if(!cur())mk();tab(0);showChat();updGo();updNotifUI();updHwNotifUI();checkHwNotifs();setInterval(checkHwNotifs,18e5);pill();
 $('#wk').checked=wake;
 if(wake){navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{});wakeLoop()}
+/* ---------- Bulut Hesabı Köprüsü (window.OzayAppBridge) ---------- */
+const CLOUD_MAX_BYTES=850*1024;
+function cleanJson(obj){
+  return JSON.parse(JSON.stringify(obj));
+}
+function utf8Bytes(obj){
+  const str=JSON.stringify(obj);
+  if(typeof TextEncoder!=='undefined')return new TextEncoder().encode(str).length;
+  return unescape(encodeURIComponent(str)).length;
+}
+function stripCloudAtt(att){
+  if(!att||typeof att!=='object')return null;
+  const thumb=(typeof att.thumb==='string'&&!att.thumb.startsWith('data:')&&att.thumb.length<=512)?att.thumb:'';
+  return{name:String(att.name||(att.isImg?'Fotoğraf':'Ek dosya')),isImg:!!att.isImg,thumb};
+}
+function sanitizeChatsForCloud(rawChats,curCid,updatedAt){
+  const list=(Array.isArray(rawChats)?rawChats:[]).slice(0,30).map(c=>({
+    id:c&&c.id!=null?c.id:0,
+    title:typeof(c&&c.title)==='string'?c.title.slice(0,120):'Yeni sohbet',
+    msgs:(Array.isArray(c&&c.msgs)?c.msgs:[]).slice(-100).map(m=>({
+      w:m&&m.w==='u'?'u':'s',
+      t:typeof(m&&m.t)==='string'?m.t:'',
+      link:m&&m.link!=null?m.link:null,
+      att:stripCloudAtt(m&&m.att)
+    })),
+    h:(Array.isArray(c&&c.h)?c.h:[]).slice(-10).map(h=>({
+      role:h&&h.role==='user'?'user':'assistant',
+      text:typeof(h&&h.text)==='string'?h.text.slice(0,2400):''
+    }))
+  }));
+  let payload=cleanJson({chats:list,cid:curCid||0,updatedAt:Number(updatedAt)||Date.now()});
+  if(utf8Bytes(payload)>CLOUD_MAX_BYTES){
+    payload.chats.forEach(c=>{
+      c.h=(c.h||[]).slice(-6).map(h=>({role:h.role,text:String(h.text||'').slice(0,1200)}));
+    });
+  }
+  if(utf8Bytes(payload)>CLOUD_MAX_BYTES){
+    payload.chats.forEach(c=>{
+      c.msgs=(c.msgs||[]).map(m=>Object.assign({},m,{t:String(m.t||'').length>12000?String(m.t||'').slice(0,12000)+'…':String(m.t||'')}));
+      if(c.id!==curCid&&c.msgs.length>40)c.msgs=c.msgs.slice(-40);
+    });
+  }
+  if(utf8Bytes(payload)>CLOUD_MAX_BYTES){
+    payload.chats.forEach(c=>{
+      if(c.id!==curCid&&c.msgs.length>15)c.msgs=c.msgs.slice(-15);
+    });
+  }
+  while(utf8Bytes(payload)>CLOUD_MAX_BYTES&&payload.chats.length>1){
+    let rmIdx=-1;
+    for(let i=payload.chats.length-1;i>=0;i--){
+      if(payload.chats[i].id!==curCid){rmIdx=i;break}
+    }
+    if(rmIdx===-1)break;
+    payload.chats.splice(rmIdx,1);
+  }
+  while(utf8Bytes(payload)>CLOUD_MAX_BYTES&&payload.chats.length===1&&payload.chats[0].msgs.length>1){
+    payload.chats[0].msgs.shift();
+  }
+  if(utf8Bytes(payload)>CLOUD_MAX_BYTES&&payload.chats.length===1){
+    payload.chats[0].h=[];
+    if(payload.chats[0].msgs[0]&&payload.chats[0].msgs[0].t.length>4000){
+      payload.chats[0].msgs[0].t=payload.chats[0].msgs[0].t.slice(0,4000)+'…';
+    }
+  }
+  return cleanJson(payload);
+}
+function buildMainCloudPayload(updatedAt){
+  return cleanJson({
+    notes:Array.isArray(S.notes)?S.notes:[],
+    items:Array.isArray(S.items)?S.items:[],
+    todos:Array.isArray(S.todos)?S.todos:[],
+    homeworks:Array.isArray(S.homeworks)?S.homeworks:[],
+    contacts:Array.isArray(S.contacts)?S.contacts:[],
+    playlists:Array.isArray(S.playlists)?S.playlists:[],
+    cfg:S.cfg&&typeof S.cfg==='object'?S.cfg:{},
+    sched:sched&&typeof sched==='object'?sched:cloneSched(),
+    schedProfile:schedProfile==='uni'?'uni':'default',
+    musicPlat:musicPlat||'ytmusic',
+    pcMode:pcMode==='work'?'work':'school',
+    wake:!!wake,
+    updatedAt:Number(updatedAt)||Date.now()
+  });
+}
+function hasMeaningfulMainData(){
+  if((S.notes&&S.notes.length)||(S.items&&S.items.length)||(S.todos&&S.todos.length)||(S.homeworks&&S.homeworks.length)||(S.contacts&&S.contacts.length)||(S.playlists&&S.playlists.length))return true;
+  if((S.cfg&&S.cfg.key||'').trim())return true;
+  if(schedProfile&&schedProfile!=='default')return true;
+  try{if(JSON.stringify(sched)!==JSON.stringify(DEF_SCHED))return true}catch(e){}
+  return false;
+}
+function hasMeaningfulChatsData(){
+  return Array.isArray(S.chats)&&S.chats.some(c=>c&&Array.isArray(c.msgs)&&c.msgs.length>0);
+}
+function applyCloudState(mainDoc,chatsDoc,metaPatch){
+  cloudHydrating=true;
+  try{
+    if(mainDoc&&typeof mainDoc==='object'){
+      S.notes=Array.isArray(mainDoc.notes)?mainDoc.notes:[];
+      S.items=Array.isArray(mainDoc.items)?mainDoc.items:[];
+      S.todos=Array.isArray(mainDoc.todos)?mainDoc.todos:[];
+      S.homeworks=Array.isArray(mainDoc.homeworks)?mainDoc.homeworks:[];
+      S.contacts=Array.isArray(mainDoc.contacts)?mainDoc.contacts:[];
+      S.playlists=Array.isArray(mainDoc.playlists)?mainDoc.playlists:[];
+      S.cfg=Object.assign({prov:'gemini',key:'',model:'',tts:false,notif:false,hwNotif:false,font:'Google Sans',ttsVoice:'ai:Kore',ttsRate:'1.05'},(mainDoc.cfg&&typeof mainDoc.cfg==='object')?mainDoc.cfg:{});
+      S.cfg.model=sanitizeModel(S.cfg.prov,S.cfg.model);
+      schedProfile=mainDoc.schedProfile==='uni'?'uni':'default';
+      if(mainDoc.sched&&typeof mainDoc.sched==='object'&&!Array.isArray(mainDoc.sched))sched=mainDoc.sched;
+      musicPlat=['ytmusic','spotify','myt'].includes(mainDoc.musicPlat)?mainDoc.musicPlat:'ytmusic';
+      pcMode=mainDoc.pcMode==='work'?'work':'school';
+      wake=!!mainDoc.wake;
+      wr('notes',S.notes);wr('items',S.items);wr('todos',S.todos);
+      wr('homeworks',S.homeworks);wr('contacts',S.contacts);wr('playlists',S.playlists);
+      wr('cfg',S.cfg);wr('schedProfile',schedProfile);wr('sched',sched);
+      wr('musicPlat',musicPlat);wr('pcMode',pcMode);wr('wake',wake);
+      if($('#prov'))$('#prov').value=S.cfg.prov||'gemini';
+      if($('#key'))$('#key').value=S.cfg.key||'';
+      if($('#model'))$('#model').value=S.cfg.model||'';
+      if($('#auto-tts'))$('#auto-tts').checked=!!S.cfg.tts;
+      if($('#tts-v'))$('#tts-v').value=S.cfg.ttsVoice||'ai:Kore';
+      if($('#tts-r'))$('#tts-r').value=String(S.cfg.ttsRate||'1.05');
+      if($('#wk'))$('#wk').checked=wake;
+      if(!wake){try{stopWakeNow()}catch(e){}try{lock&&lock.release().catch(()=>{});lock=null}catch(e){}}
+      initFont();syncPcModeUI();updNotifUI();updHwNotifUI();updAdminUI();
+    }
+    if(chatsDoc&&typeof chatsDoc==='object'){
+      const thumbMap=new Map();
+      (Array.isArray(S.chats)?S.chats:[]).forEach(c=>{
+        if(!c||!Array.isArray(c.msgs))return;
+        c.msgs.forEach((m,mi)=>{
+          if(m&&m.att&&typeof m.att.thumb==='string'&&m.att.thumb.startsWith('data:')){
+            thumbMap.set(String(c.id)+'|'+mi+'|'+(m.att.name||''),m.att.thumb);
+          }
+        });
+      });
+      const incoming=Array.isArray(chatsDoc.chats)?chatsDoc.chats:[];
+      S.chats=incoming.map(c=>{
+        const copy=Object.assign({},c,{msgs:Array.isArray(c&&c.msgs)?c.msgs.map((m,mi)=>{
+          const mc=Object.assign({},m);
+          if(mc.att&&typeof mc.att==='object'&&!mc.att.thumb){
+            const prevThumb=thumbMap.get(String(c.id)+'|'+mi+'|'+(mc.att.name||''));
+            if(prevThumb)mc.att=Object.assign({},mc.att,{thumb:prevThumb});
+          }
+          return mc;
+        }):[],h:Array.isArray(c&&c.h)?c.h:[]});
+        return copy;
+      });
+      if(chatsDoc.cid&&S.chats.some(c=>c&&c.id===chatsDoc.cid))cid=chatsDoc.cid;
+      else if(S.chats.length)cid=S.chats[0].id;
+      else cid=0;
+      wr('chats',S.chats);wr('cid',cid);
+    }
+    if(metaPatch)setCloudMeta(metaPatch);
+    if(!cur())mk();
+  }finally{
+    cloudHydrating=false;
+  }
+  showChat();pill();
+  if((S.cfg.key||'').trim()&&$('#ozay-auth')?.classList.contains('open')){
+    wr('authSkip',0);closeAuthModal();
+  }
+}
+function closeCloudPop(){
+  $('#cloud-pop')?.classList.remove('open');
+}
+function toggleCloudPop(){
+  const pop=$('#cloud-pop');if(!pop)return;
+  const open=!pop.classList.contains('open');
+  pop.classList.toggle('open',open);
+  if(open)pushBackGuard(1);
+}
+function setCloudMsg(scope,txt,kind){
+  const el=scope==='oa'?$('#oa-cl-msg'):(scope==='set-in'?$('#set-cl-in-msg'):$('#set-cl-msg'));
+  if(!el)return;
+  el.textContent=txt||'';
+  el.classList.remove('ok','warn');
+  if(kind)el.classList.add(kind);
+}
+function fmtSyncTime(ts){
+  if(!ts)return 'Henüz eşitlenmedi';
+  try{
+    return 'Son eşitleme: '+new Date(ts).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+  }catch(e){return 'Senkronize'}
+}
+function updateCloudUI(info){
+  const st=info||{};
+  const user=st.user||null;
+  const status=user?(st.status||(navigator.onLine?'synced':'offline')):'local';
+  const lblMap={synced:'Bulut Senkronize',saving:'Kaydediliyor...',offline:'Çevrimdışı',error:'Senkron Hatası',local:'Yerel Mod'};
+  const clsMap={synced:'synced',saving:'saving',offline:'offline',error:'err',local:''};
+  const lbl=lblMap[status]||'Yerel Mod';
+  const cls=clsMap[status]||'';
+  const setBadge=(badgeId,txtId)=>{
+    const b=$('#'+badgeId),t=$('#'+txtId);
+    if(b){b.classList.remove('synced','saving','offline','err');if(cls)b.classList.add(cls)}
+    if(t)t.textContent=lbl;
+  };
+  setBadge('set-cl-badge','set-cl-st');
+  setBadge('oa-cl-badge','oa-cl-st');
+  setBadge('pop-cl-badge','pop-cl-st');
+  setBadge('drw-cl-badge','drw-cl-st');
+  const dot=$('#top-cl-dot');
+  if(dot){dot.classList.remove('synced','saving','offline','err');if(cls)dot.classList.add(cls)}
+  const topBtn=$('#top-cloud-btn'),drwBox=$('#drawer-cloud');
+  if(user){
+    const email=user.email||user.displayName||'Bulut Hesabı';
+    const av=(email.trim().charAt(0)||'Ö').toLocaleUpperCase('tr');
+    const metaTxt=st.lastError?String(st.lastError):fmtSyncTime(st.lastSyncAt||0);
+    if(topBtn)topBtn.classList.add('show');
+    if($('#top-cl-lbl'))$('#top-cl-lbl').textContent=status==='saving'?'Kaydediliyor...':(status==='offline'?'Çevrimdışı':email.split('@')[0]);
+    if(drwBox)drwBox.classList.add('show');
+    if($('#set-cl-out'))$('#set-cl-out').style.display='none';
+    if($('#set-cl-in-box'))$('#set-cl-in-box').style.display='block';
+    if($('#oa-cl-out'))$('#oa-cl-out').style.display='none';
+    if($('#oa-cl-in-box'))$('#oa-cl-in-box').style.display='grid';
+    ['set-cl-av','pop-cl-av'].forEach(id=>{const el=$('#'+id);if(el)el.textContent=av});
+    ['set-cl-email-txt','oa-cl-email-txt','pop-cl-email','drw-cl-email'].forEach(id=>{const el=$('#'+id);if(el)el.textContent=email});
+    ['set-cl-meta','pop-cl-meta'].forEach(id=>{const el=$('#'+id);if(el)el.textContent=metaTxt});
+    if(st.lastError)setCloudMsg('set-in',st.lastError,'warn');
+    else setCloudMsg('set-in','','');
+  }else{
+    if(topBtn)topBtn.classList.remove('show');
+    if(drwBox)drwBox.classList.remove('show');
+    closeCloudPop();
+    if($('#set-cl-out'))$('#set-cl-out').style.display='block';
+    if($('#set-cl-in-box'))$('#set-cl-in-box').style.display='none';
+    if($('#oa-cl-out'))$('#oa-cl-out').style.display='grid';
+    if($('#oa-cl-in-box'))$('#oa-cl-in-box').style.display='none';
+    setCloudMsg('set-in','','');
+    if(st.notice)setCloudMsg('set',st.notice,'warn');
+  }
+}
+function bindCloudScope(scope){
+  const prefix=scope==='oa'?'oa-cl':'set-cl';
+  const emailEl=$('#'+prefix+'-email'),passEl=$('#'+prefix+'-pass');
+  const btnIn=$('#'+prefix+'-in'),btnUp=$('#'+prefix+'-up'),btnG=$('#'+prefix+'-google'),btnRst=$('#'+prefix+'-rst');
+  const btns=[btnIn,btnUp,btnG,btnRst].filter(Boolean);
+  const run=async fn=>{
+    if(!window.OzayCloud){setCloudMsg(scope,'Bulut modülü henüz hazır değil. İnternet bağlantını kontrol et.','warn');return}
+    setCloudMsg(scope,'','');
+    btns.forEach(b=>{b.disabled=true});
+    try{await fn()}
+    catch(err){
+      const msg=(err&&err.message)||String(err||'İşlem başarısız.');
+      setCloudMsg(scope,msg,msg.includes('tarayıcıda (Chrome)')?'warn':'');
+      toast(msg);
+    }finally{btns.forEach(b=>{b.disabled=false})}
+  };
+  const doIn=()=>run(async()=>{
+    const em=(emailEl?.value||'').trim(),pw=passEl?.value||'';
+    await window.OzayCloud.signInEmail(em,pw);
+    if(passEl)passEl.value='';
+    toast('Bulut hesabına giriş yapıldı');
+  });
+  const doUp=()=>run(async()=>{
+    const em=(emailEl?.value||'').trim(),pw=passEl?.value||'';
+    await window.OzayCloud.signUpEmail(em,pw);
+    if(passEl)passEl.value='';
+    toast('Hesap oluşturuldu ve bağlandı');
+  });
+  if(btnIn)btnIn.addEventListener('click',doIn);
+  if(btnUp)btnUp.addEventListener('click',doUp);
+  if(passEl)passEl.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doIn()}});
+  if(btnRst)btnRst.addEventListener('click',()=>run(async()=>{
+    const em=(emailEl?.value||'').trim();
+    await window.OzayCloud.resetPassword(em);
+    setCloudMsg(scope,'Şifre sıfırlama bağlantısı e-posta adresine gönderildi.','ok');
+    toast('Şifre sıfırlama e-postası gönderildi');
+  }));
+  if(btnG)btnG.addEventListener('click',()=>run(async()=>{
+    const r=await window.OzayCloud.signInGoogle();
+    if(r&&r.redirect)toast('Google giriş sayfasına yönlendiriliyor…');
+    else toast('Google ile giriş yapıldı');
+  }));
+}
+bindCloudScope('set');
+bindCloudScope('oa');
+['set-cl-sync','oa-cl-sync','pop-cl-sync','drw-cl-sync'].forEach(id=>{
+  const el=$('#'+id);if(!el)return;
+  el.addEventListener('click',async()=>{
+    if(!window.OzayCloud)return;
+    el.disabled=true;
+    try{
+      await window.OzayCloud.syncNow();
+      toast(navigator.onLine?'Bulut senkronizasyonu tamamlandı':'Çevrimdışı — bağlantı gelince eşitlenecek');
+    }catch(e){
+      toast((e&&e.message)||'Senkronizasyon hatası');
+    }finally{el.disabled=false}
+  });
+});
+['set-cl-logout','oa-cl-logout','pop-cl-logout','drw-cl-logout'].forEach(id=>{
+  const el=$('#'+id);if(!el)return;
+  el.addEventListener('click',async()=>{
+    if(!window.OzayCloud)return;
+    try{await window.OzayCloud.signOut()}catch(e){}
+  });
+});
+$('#top-cloud-btn')?.addEventListener('click',e=>{e.stopPropagation();toggleCloudPop()});
+document.addEventListener('click',e=>{
+  const pop=$('#cloud-pop');
+  if(!pop||!pop.classList.contains('open'))return;
+  if(e.target.closest('#cloud-pop')||e.target.closest('#top-cloud-btn'))return;
+  closeCloudPop();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCloudPop()});
+window.OzayAppBridge={
+  getMainPayload:ts=>buildMainCloudPayload(ts),
+  getChatsPayload:ts=>sanitizeChatsForCloud(S.chats,cid,ts),
+  getMeta:getCloudMeta,
+  setMeta:setCloudMeta,
+  hasMeaningfulMainData,
+  hasMeaningfulChatsData,
+  applyCloudState,
+  onCloudStatus:updateCloudUI,
+  notify:toast
+};
+appBooted=true;
+updateCloudUI({user:null,status:'local'});
+window.OzayCloud?.onBridgeReady?.();
+</script>
+<script type="module">
+const firebaseConfig = {
+  apiKey: "AIzaSyD9mfC-KbD_y7JMXm__lzuXAb-kRyQgeg8",
+  authDomain: "ozay-skydive-android.firebaseapp.com",
+  projectId: "ozay-skydive-android",
+  storageBucket: "ozay-skydive-android.firebasestorage.app",
+  messagingSenderId: "136457973981",
+  appId: "1:136457973981:web:ad712477602a39a8786b34",
+  measurementId: "G-3GRX1XYKTG"
+};
+const FB_VER = '11.10.0';
+const FB_BASE = `https://www.gstatic.com/firebasejs/${FB_VER}/`;
+const DEBOUNCE_MS = 2500;
+const NET_TIMEOUT_MS = 12000;
+const WEBVIEW_GOOGLE_MSG = 'Google ile giriş tarayıcıda (Chrome) çalışır; uygulama içinden E-posta & Şifre ile giriş yapabilirsin.';
+
+let sdk = null;
+let sdkPromise = null;
+let app = null;
+let auth = null;
+let db = null;
+let googleProvider = null;
+let currentUser = null;
+let currentStatus = navigator.onLine ? 'local' : 'offline';
+let lastSyncAt = 0;
+let lastError = '';
+let pendingNotice = '';
+let saveTimer = null;
+let dirty = { main: false, chats: false };
+let syncInFlight = false;
+let initialSyncedUid = '';
+let authUnsub = null;
+
+function isAndroidWebView() {
+  const ua = navigator.userAgent || '';
+  return /; wv\)|WebView|\bVersion\/[\d.]+.*Chrome\/[\d.]+ Mobile/i.test(ua);
+}
+
+function isWebViewAuthErr(err) {
+  const raw = `${err?.code || ''} ${err?.message || ''}`.toLowerCase();
+  return raw.includes('disallowed_useragent')
+    || raw.includes('operation-not-supported-in-this-environment')
+    || raw.includes('web-storage-unsupported');
+}
+
+function trAuthError(err) {
+  if (isWebViewAuthErr(err)) return WEBVIEW_GOOGLE_MSG;
+  const code = err?.code || '';
+  switch (code) {
+    case 'auth/invalid-credential':
+    case 'auth/wrong-password':
+    case 'auth/user-not-found':
+      return 'E-posta veya şifre hatalı.';
+    case 'auth/invalid-email':
+      return 'Geçerli bir e-posta adresi gir.';
+    case 'auth/email-already-in-use':
+      return 'Bu e-posta adresi zaten kayıtlı. Giriş yapabilirsin.';
+    case 'auth/weak-password':
+      return 'Şifre en az 6 karakter olmalı.';
+    case 'auth/too-many-requests':
+      return 'Çok fazla deneme yapıldı. Biraz bekleyip tekrar dene.';
+    case 'auth/network-request-failed':
+      return 'İnternet bağlantısı kurulamadı. Çevrimdışı devam edebilirsin.';
+    case 'auth/popup-closed-by-user':
+      return 'Google giriş penceresi kapatıldı.';
+    case 'auth/operation-not-allowed':
+      return 'Bu giriş yöntemi Firebase Console üzerinde henüz etkinleştirilmemiş.';
+    case 'auth/unauthorized-domain':
+      return 'Bu alan adı Firebase Authentication yetkili alan adlarında ekli değil.';
+    default:
+      return err?.message ? `Bulut hatası: ${err.message}` : 'Bulut işlemi tamamlanamadı.';
+  }
+}
+
+function withTimeout(promise, ms = NET_TIMEOUT_MS) {
+  let tm = null;
+  const timeout = new Promise((_, rej) => {
+    tm = setTimeout(() => rej(new Error('Bulut bağlantısı zaman aşımına uğradı.')), ms);
+  });
+  return Promise.race([promise, timeout]).finally(() => { if (tm) clearTimeout(tm); });
+}
+
+function decideSyncAction(localTs, cloudTs, cloudExists, hasLocalData, isDifferentUid, isDirty) {
+  if (!cloudExists) return 'push';
+  if (isDifferentUid) return 'pull';
+  if (cloudTs > localTs) return 'pull';
+  if (localTs === 0 && !hasLocalData) return 'pull';
+  if (localTs > cloudTs) return 'push';
+  if (isDirty) return 'push';
+  return 'none';
+}
+
+function emitStatus() {
+  window.OzayAppBridge?.onCloudStatus?.({
+    user: currentUser ? { uid: currentUser.uid, email: currentUser.email || '', displayName: currentUser.displayName || '' } : null,
+    status: currentUser ? currentStatus : 'local',
+    lastSyncAt,
+    lastError,
+    notice: pendingNotice
+  });
+}
+
+function setStatus(status, errMsg = '') {
+  currentStatus = status;
+  lastError = errMsg;
+  emitStatus();
+}
+
+function docRefs(uid) {
+  return {
+    mainRef: sdk.fs.doc(db, 'users', uid, 'state', 'main'),
+    chatsRef: sdk.fs.doc(db, 'users', uid, 'state', 'chats')
+  };
+}
+
+async function ensureSdk() {
+  if (sdk && auth && db) return sdk;
+  if (sdkPromise) return sdkPromise;
+  if (!navigator.onLine) {
+    setStatus('offline');
+    throw new Error('İnternet bağlantısı yok. Çevrimdışı yerel mod aktif.');
+  }
+  sdkPromise = (async () => {
+    const [appMod, authMod, fsMod] = await Promise.all([
+      import(FB_BASE + 'firebase-app.js'),
+      import(FB_BASE + 'firebase-auth.js'),
+      import(FB_BASE + 'firebase-firestore.js')
+    ]);
+    sdk = { app: appMod, auth: authMod, fs: fsMod };
+    app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(firebaseConfig);
+    auth = authMod.getAuth(app);
+    db = fsMod.getFirestore(app);
+    googleProvider = new authMod.GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+    if (!authUnsub) {
+      authUnsub = authMod.onAuthStateChanged(auth, async user => {
+        const prevUid = currentUser?.uid || '';
+        currentUser = user || null;
+        if (!currentUser) {
+          clearTimeout(saveTimer);
+          saveTimer = null;
+          dirty = { main: false, chats: false };
+          initialSyncedUid = '';
+          lastSyncAt = 0;
+          setStatus('local');
+          return;
+        }
+        pendingNotice = '';
+        if (prevUid !== currentUser.uid) {
+          dirty = { main: false, chats: false };
+          initialSyncedUid = '';
+        }
+        if (!navigator.onLine) {
+          setStatus('offline');
+          return;
+        }
+        emitStatus();
+        try {
+          await syncUserState(currentUser);
+        } catch (e) {
+          if (currentUser) setStatus(navigator.onLine ? 'error' : 'offline', e?.message || 'Eşitleme başarısız.');
+        }
+      });
+    }
+
+    authMod.getRedirectResult(auth).catch(err => {
+      const msg = trAuthError(err);
+      pendingNotice = msg;
+      emitStatus();
+      window.OzayAppBridge?.notify?.(msg);
+    });
+
+    return sdk;
+  })().catch(err => {
+    sdkPromise = null;
+    if (!navigator.onLine) setStatus('offline');
+    throw err;
+  });
+  return sdkPromise;
+}
+
+async function syncUserState(user = currentUser) {
+  const bridge = window.OzayAppBridge;
+  if (!user || !bridge || !db || !sdk) return;
+  if (!navigator.onLine) {
+    setStatus('offline');
+    return;
+  }
+  if (syncInFlight) return;
+  const uid = user.uid;
+  syncInFlight = true;
+  setStatus('saving');
+  try {
+    clearTimeout(saveTimer);
+    saveTimer = null;
+    const { mainRef, chatsRef } = docRefs(uid);
+    const [mainSnap, chatsSnap] = await withTimeout(Promise.all([
+      sdk.fs.getDoc(mainRef),
+      sdk.fs.getDoc(chatsRef)
+    ]));
+    if (!currentUser || currentUser.uid !== uid) return;
+
+    const meta = bridge.getMeta();
+    const isDifferentUid = !!(meta.lastUid && meta.lastUid !== uid);
+    const mainExists = mainSnap.exists();
+    const chatsExists = chatsSnap.exists();
+    const mainCloud = mainExists ? (mainSnap.data() || {}) : null;
+    const chatsCloud = chatsExists ? (chatsSnap.data() || {}) : null;
+    const mainCloudTs = Number(mainCloud?.updatedAt) || 0;
+    const chatsCloudTs = Number(chatsCloud?.updatedAt) || 0;
+    const mainLocalTs = Number(meta.mainUpdatedAt) || 0;
+    const chatsLocalTs = Number(meta.chatsUpdatedAt) || 0;
+
+    const mainAct = decideSyncAction(mainLocalTs, mainCloudTs, mainExists, bridge.hasMeaningfulMainData(), isDifferentUid, dirty.main);
+    const chatsAct = decideSyncAction(chatsLocalTs, chatsCloudTs, chatsExists, bridge.hasMeaningfulChatsData(), isDifferentUid, dirty.chats);
+
+    const hydrateMain = mainAct === 'pull' ? mainCloud : null;
+    const hydrateChats = chatsAct === 'pull' ? chatsCloud : null;
+    const metaPatch = { lastUid: uid };
+    if (hydrateMain) metaPatch.mainUpdatedAt = mainCloudTs;
+    if (hydrateChats) metaPatch.chatsUpdatedAt = chatsCloudTs;
+
+    if (hydrateMain || hydrateChats) {
+      bridge.applyCloudState(hydrateMain, hydrateChats, metaPatch);
+    } else {
+      bridge.setMeta({ lastUid: uid });
+    }
+
+    const writeTasks = [];
+    let pushedMainTs = 0;
+    let pushedChatsTs = 0;
+
+    if (mainAct === 'push') {
+      pushedMainTs = !mainExists ? (mainLocalTs || Date.now()) : (mainLocalTs > mainCloudTs ? mainLocalTs : Date.now());
+      const payload = bridge.getMainPayload(pushedMainTs);
+      writeTasks.push(sdk.fs.setDoc(mainRef, payload));
+    }
+    if (chatsAct === 'push') {
+      pushedChatsTs = !chatsExists ? (chatsLocalTs || Date.now()) : (chatsLocalTs > chatsCloudTs ? chatsLocalTs : Date.now());
+      const payload = bridge.getChatsPayload(pushedChatsTs);
+      writeTasks.push(sdk.fs.setDoc(chatsRef, payload));
+    }
+
+    if (writeTasks.length) {
+      await withTimeout(Promise.all(writeTasks));
+      if (!currentUser || currentUser.uid !== uid) return;
+      const postMeta = bridge.getMeta();
+      const upd = { lastUid: uid };
+      if (pushedMainTs) {
+        if (postMeta.mainUpdatedAt <= mainLocalTs) upd.mainUpdatedAt = pushedMainTs;
+        dirty.main = postMeta.mainUpdatedAt > mainLocalTs;
+      } else {
+        dirty.main = dirty.main && postMeta.mainUpdatedAt > mainCloudTs;
+      }
+      if (pushedChatsTs) {
+        if (postMeta.chatsUpdatedAt <= chatsLocalTs) upd.chatsUpdatedAt = pushedChatsTs;
+        dirty.chats = postMeta.chatsUpdatedAt > chatsLocalTs;
+      } else {
+        dirty.chats = dirty.chats && postMeta.chatsUpdatedAt > chatsCloudTs;
+      }
+      bridge.setMeta(upd);
+    } else {
+      const postMeta = bridge.getMeta();
+      dirty.main = postMeta.mainUpdatedAt > mainCloudTs;
+      dirty.chats = postMeta.chatsUpdatedAt > chatsCloudTs;
+    }
+
+    initialSyncedUid = uid;
+    lastSyncAt = Date.now();
+    if (dirty.main || dirty.chats) {
+      setStatus('saving');
+      scheduleTimer();
+    } else {
+      setStatus('synced');
+    }
+  } catch (err) {
+    if (!currentUser || currentUser.uid !== uid) return;
+    if (!navigator.onLine) {
+      setStatus('offline');
+    } else {
+      setStatus('error', err?.code === 'permission-denied'
+        ? 'Firestore yazma izni reddedildi.'
+        : (err?.message || 'Bulut senkronizasyonu başarısız.'));
+    }
+  } finally {
+    syncInFlight = false;
+  }
+}
+
+function scheduleTimer() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    saveTimer = null;
+    flushWrites();
+  }, DEBOUNCE_MS);
+}
+
+function scheduleSave(scope) {
+  if (!currentUser) return;
+  if (scope === 'main') dirty.main = true;
+  else if (scope === 'chats') dirty.chats = true;
+  else { dirty.main = true; dirty.chats = true; }
+  if (!navigator.onLine) {
+    setStatus('offline');
+    return;
+  }
+  setStatus('saving');
+  scheduleTimer();
+}
+
+async function flushWrites() {
+  const bridge = window.OzayAppBridge;
+  if (!currentUser || !bridge || !db || !sdk) return;
+  if (!dirty.main && !dirty.chats) return;
+  if (!navigator.onLine) {
+    setStatus('offline');
+    return;
+  }
+  if (syncInFlight) {
+    scheduleTimer();
+    return;
+  }
+  const uid = currentUser.uid;
+  const doMain = dirty.main;
+  const doChats = dirty.chats;
+  const metaBefore = bridge.getMeta();
+  const sentMainTs = doMain ? (metaBefore.mainUpdatedAt || Date.now()) : 0;
+  const sentChatsTs = doChats ? (metaBefore.chatsUpdatedAt || Date.now()) : 0;
+  const { mainRef, chatsRef } = docRefs(uid);
+
+  syncInFlight = true;
+  setStatus('saving');
+  try {
+    const tasks = [];
+    if (doMain) tasks.push(sdk.fs.setDoc(mainRef, bridge.getMainPayload(sentMainTs)));
+    if (doChats) tasks.push(sdk.fs.setDoc(chatsRef, bridge.getChatsPayload(sentChatsTs)));
+    await withTimeout(Promise.all(tasks));
+    if (!currentUser || currentUser.uid !== uid) return;
+
+    const metaAfter = bridge.getMeta();
+    if (doMain) dirty.main = metaAfter.mainUpdatedAt > sentMainTs;
+    if (doChats) dirty.chats = metaAfter.chatsUpdatedAt > sentChatsTs;
+    const upd = { lastUid: uid };
+    if (doMain && metaAfter.mainUpdatedAt === 0) upd.mainUpdatedAt = sentMainTs;
+    if (doChats && metaAfter.chatsUpdatedAt === 0) upd.chatsUpdatedAt = sentChatsTs;
+    bridge.setMeta(upd);
+
+    lastSyncAt = Date.now();
+    if (dirty.main || dirty.chats) {
+      setStatus('saving');
+      scheduleTimer();
+    } else {
+      setStatus('synced');
+    }
+  } catch (err) {
+    if (!currentUser || currentUser.uid !== uid) return;
+    if (!navigator.onLine) {
+      setStatus('offline');
+    } else {
+      setStatus('error', err?.code === 'permission-denied'
+        ? 'Firestore yazma izni reddedildi.'
+        : (err?.message || 'Bulut kaydı başarısız.'));
+    }
+  } finally {
+    syncInFlight = false;
+  }
+}
+
+window.OzayCloud = {
+  getUser: () => currentUser,
+  getStatus: () => currentStatus,
+  scheduleSave,
+  onBridgeReady() {
+    emitStatus();
+    if (navigator.onLine) {
+      ensureSdk().catch(() => {});
+    }
+  },
+  async signInEmail(email, password) {
+    const em = String(email || '').trim();
+    const pw = String(password || '');
+    if (!em || !em.includes('@')) throw new Error('Geçerli bir e-posta adresi gir.');
+    if (!pw) throw new Error('Şifreni gir.');
+    await ensureSdk();
+    try {
+      const cred = await sdk.auth.signInWithEmailAndPassword(auth, em, pw);
+      return cred.user;
+    } catch (err) {
+      throw new Error(trAuthError(err));
+    }
+  },
+  async signUpEmail(email, password) {
+    const em = String(email || '').trim();
+    const pw = String(password || '');
+    if (!em || !em.includes('@')) throw new Error('Geçerli bir e-posta adresi gir.');
+    if (pw.length < 6) throw new Error('Şifre en az 6 karakter olmalı.');
+    await ensureSdk();
+    try {
+      const cred = await sdk.auth.createUserWithEmailAndPassword(auth, em, pw);
+      return cred.user;
+    } catch (err) {
+      throw new Error(trAuthError(err));
+    }
+  },
+  async resetPassword(email) {
+    const em = String(email || '').trim();
+    if (!em || !em.includes('@')) throw new Error('Önce e-posta adresini gir.');
+    await ensureSdk();
+    try {
+      await sdk.auth.sendPasswordResetEmail(auth, em);
+    } catch (err) {
+      throw new Error(trAuthError(err));
+    }
+  },
+  async signInGoogle() {
+    if (isAndroidWebView()) throw new Error(WEBVIEW_GOOGLE_MSG);
+    await ensureSdk();
+    try {
+      const cred = await sdk.auth.signInWithPopup(auth, googleProvider);
+      return { user: cred.user, redirect: false };
+    } catch (err) {
+      if (isWebViewAuthErr(err)) throw new Error(WEBVIEW_GOOGLE_MSG);
+      if (err?.code === 'auth/popup-blocked' || err?.code === 'auth/cancelled-popup-request') {
+        try {
+          await sdk.auth.signInWithRedirect(auth, googleProvider);
+          return { redirect: true };
+        } catch (rErr) {
+          throw new Error(trAuthError(rErr));
+        }
+      }
+      throw new Error(trAuthError(err));
+    }
+  },
+  async signOut(opts = {}) {
+    if (!opts.silent && currentUser && (dirty.main || dirty.chats) && navigator.onLine) {
+      try { await withTimeout(flushWrites(), 2000); } catch (e) {}
+    }
+    clearTimeout(saveTimer);
+    saveTimer = null;
+    dirty = { main: false, chats: false };
+    initialSyncedUid = '';
+    lastSyncAt = 0;
+    if (auth && sdk) {
+      try { await sdk.auth.signOut(auth); } catch (e) {}
+    }
+    currentUser = null;
+    setStatus('local');
+    if (!opts.silent) window.OzayAppBridge?.notify?.('Bulut hesabından çıkış yapıldı');
+  },
+  async syncNow() {
+    if (!currentUser) throw new Error('Önce bulut hesabına giriş yap.');
+    await ensureSdk();
+    if (!navigator.onLine) {
+      setStatus('offline');
+      return;
+    }
+    await syncUserState(currentUser);
+  }
+};
+
+window.addEventListener('online', () => {
+  ensureSdk().then(() => {
+    if (!currentUser) return;
+    if (initialSyncedUid !== currentUser.uid) syncUserState(currentUser);
+    else if (dirty.main || dirty.chats) flushWrites();
+    else setStatus('synced');
+  }).catch(() => {});
+});
+window.addEventListener('offline', () => {
+  if (currentUser) setStatus('offline');
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && saveTimer && currentUser && navigator.onLine) {
+    clearTimeout(saveTimer);
+    saveTimer = null;
+    flushWrites();
+  }
+});
+window.addEventListener('pagehide', () => {
+  if (saveTimer && currentUser && navigator.onLine) {
+    clearTimeout(saveTimer);
+    saveTimer = null;
+    flushWrites();
+  }
+});
+
+if (window.OzayAppBridge) {
+  window.OzayCloud.onBridgeReady();
+}
 </script>
 </body>
 </html>

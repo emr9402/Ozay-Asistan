@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ozay-offline-v3';
+const CACHE_NAME = 'ozay-offline-v4';
 const APP_SHELL = [
   './',
   './index.html',
@@ -32,11 +32,19 @@ self.addEventListener('fetch', event => {
 
   const url = new URL(req.url);
 
-  // Yapay zeka API isteklerini asla onbellege alma
-  if (
-    url.hostname.includes('googleapis.com') && !url.hostname.includes('fonts.googleapis.com') ||
-    url.hostname.includes('groq.com')
-  ) {
+  // Firebase, Google API/SDK ve yapay zeka isteklerini asla onbellege alma (network-only)
+  const h = url.hostname.toLowerCase();
+  const isGoogleFont = h === 'fonts.googleapis.com' || h === 'fonts.gstatic.com';
+  const networkOnlyHosts = [
+    'firestore.googleapis.com',
+    'identitytoolkit.googleapis.com',
+    'securetoken.googleapis.com',
+    'firebaseapp.com',
+    'googleapis.com',
+    'gstatic.com',
+    'groq.com'
+  ];
+  if (!isGoogleFont && networkOnlyHosts.some(d => h === d || h.endsWith('.' + d))) {
     return;
   }
 
