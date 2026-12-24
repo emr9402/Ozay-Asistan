@@ -55,6 +55,7 @@ input::-webkit-search-cancel-button,input::-webkit-search-decoration{-webkit-app
 @keyframes vSweep{to{transform:translateX(120%)}}
 #vpop{display:none;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(138,216,255,.14),rgba(155,114,203,.12));border:1px solid rgba(138,216,255,.35);border-radius:20px 20px 8px 20px;padding:10px 14px;margin-bottom:8px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 24px -8px rgba(138,216,255,.5);animation:vPopIn .24s cubic-bezier(.22,1,.36,1)}
 #vpop.show{display:flex}
+#vpop.ready{border-color:rgba(134,239,172,.5);background:linear-gradient(135deg,rgba(134,239,172,.14),rgba(138,216,255,.12));box-shadow:0 0 24px -8px rgba(134,239,172,.45)}
 @keyframes vPopIn{from{opacity:0;transform:translateY(10px) scale(.95)}to{opacity:1;transform:none}}
 #vpop-txt{flex:1;min-width:0;font-size:15px;color:#eef3f6;line-height:1.4;word-break:break-word}
 #vpop-txt .vw{display:inline-block;margin-right:4px;animation:wPop .22s ease-out both}
@@ -464,6 +465,18 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
 .cl-drw{display:none;background:rgba(255,255,255,.045);border:1px solid var(--b);border-radius:16px;padding:10px 11px;margin-bottom:10px;gap:8px}
 .cl-drw.show{display:grid}
 .b:disabled,.cl-link:disabled{opacity:.6;pointer-events:none}
+.oa-mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--b)}
+.oa-mtab{border:1px solid transparent;border-radius:10px;padding:8px 10px;background:transparent;color:var(--m);font-size:13.5px;font-weight:600;cursor:pointer;transition:.18s}
+.oa-mtab.on{background:rgba(144,220,255,.16);border-color:rgba(144,220,255,.45);color:var(--a)}
+.oa-forgot-row{display:flex;justify-content:flex-end;margin:-2px 2px 0}
+.oa-forgot{font-size:12.5px;font-weight:500;padding:2px 4px;color:var(--a)}
+.oa-acc{border:1px solid var(--b);border-radius:16px;background:rgba(255,255,255,.03);text-align:left;overflow:hidden}
+.oa-acc-sum{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;font-size:13px;font-weight:500;color:var(--m);cursor:pointer;-webkit-user-select:none;user-select:none}
+.oa-acc-sum::-webkit-details-marker{display:none}
+.oa-acc-sum svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.oa-acc[open] .oa-acc-sum{color:var(--t);border-bottom:1px solid var(--b)}
+.oa-acc[open] .oa-acc-sum svg{transform:rotate(180deg)}
+.oa-acc-body{padding:12px;display:grid;gap:10px}
 </style>
 </head>
 <body>
@@ -640,7 +653,7 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
   </div>
   <button class="b g" id="wipe">Tüm verileri sil</button>
   <div class="c set" style="margin-top:12px">
-   <div class="abt-hd"><b>Özay Hakkında</b><span class="abt-ver">v6.27</span></div>
+   <div class="abt-hd"><b>Özay Hakkında</b><span class="abt-ver">v6.28</span></div>
    <ul class="abt-list">
     <li><i>•</i><span><b>Akıllı algılama:</b> Ürün veya ders programı fotoğrafı ya da WhatsApp ödev mesajı at; Özay özetleyip ilgili sekmeye otomatik eklesin.</span></li>
     <li><i>•</i><span><b>Sesli dinleme:</b> Her cevabın altındaki hoparlöre dokun; okunurken mesajın üstüne basınca duraklar, tekrar basınca devam eder.</span></li>
@@ -648,7 +661,7 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
     <li><i>•</i><span><b>Uygulama bağlantıları:</b> WhatsApp, SMS, arama, Google & Yandex Haritalar, MYT Müzik, YouTube Music, Spotify (kitaplık/playlist kısayolları) ve e-posta komutla açılır.</span></li>
     <li><i>•</i><span><b>Çevrimdışı araçlar:</b> Ders programı, ödev hatırlatıcı, Pomodoro, notlar ve alışveriş listesi internetsiz çalışır.</span></li>
    </ul>
-   <button class="b g" id="abt-chg" type="button" style="width:100%;margin-top:8px;padding:8px 12px;font-size:13px">Sürüm Geçmişi (v1.0 – v6.27)</button>
+   <button class="b g" id="abt-chg" type="button" style="width:100%;margin-top:8px;padding:8px 12px;font-size:13px">Sürüm Geçmişi (v1.0 – v6.28)</button>
    <div class="abt-ft"><span>Emir tarafından geliştirildi</span><span>Özay Kişisel Asistan</span></div>
   </div>
  </div>
@@ -771,7 +784,7 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
 <div id="ozay-info" role="dialog" aria-modal="true" aria-label="Sürüm Geçmişi">
  <div class="inf-card">
   <div class="inf-hd">
-   <h3>Özay Sürüm Geçmişi <span class="abt-ver">v6.27</span></h3>
+   <h3>Özay Sürüm Geçmişi <span class="abt-ver">v6.28</span></h3>
    <button class="ib" id="inf-x" type="button" aria-label="Kapat" style="width:36px;height:36px"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="inf-body" id="inf-list"></div>
@@ -781,30 +794,22 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
  <div class="oa-card">
   <img id="oa-logo" class="oa-logo" alt="Özay">
   <div class="oa-title">Özay'a Hoş Geldin</div>
-  <div class="oa-sub">Sohbete başlamak için <b>Özay Davet Kodunu</b> veya API anahtarını gir. Bir kere girmen yeterli.</div>
-  <select id="oa-prov" aria-label="Sağlayıcı"><option value="gemini">Gemini (Önerilen)</option><option value="groq">Groq</option></select>
-  <input id="oa-in" type="text" placeholder="OZAY-... davet kodu veya API anahtarı" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true">
-  <div id="oa-err" class="oa-err"></div>
-  <button class="b" id="oa-go" type="button">Giriş Yap</button>
-  <div class="pc-only" style="margin-top:2px">
-   <div class="pc-sep">veya PC Hızlı Giriş</div>
-   <div class="pc-drop" id="pc-drop" role="button" tabindex="0"><b>.ozay</b> anahtar dosyasını buraya sürükle veya tıkla</div>
-   <input id="pc-key-file" type="file" accept=".ozay,.json,.txt" hidden>
-   <button class="b g" id="pc-paste" type="button" style="font-size:13px">Panodan Tek Tıkla Giriş Yap</button>
-  </div>
-  <div class="cl-sep">Bulut Hesabı (Opsiyonel)</div>
+  <div class="oa-sub">E-posta (Gmail) veya Google hesabınla giriş yap; verilerin tüm cihazlarında otomatik eşitlensin.</div>
   <div class="cl-box">
    <div id="oa-cl-out" style="display:grid;gap:8px">
-    <small style="color:var(--m);line-height:1.4">Cihazlar arası otomatik yedekleme ve senkronizasyon için isteğe bağlı giriş yap.</small>
-    <input id="oa-cl-email" type="email" placeholder="E-posta adresi" autocomplete="email" inputmode="email">
-    <input id="oa-cl-pass" type="password" placeholder="Şifre (en az 6 karakter)" autocomplete="current-password">
-    <div id="oa-cl-msg" class="cl-msg"></div>
-    <div class="row" style="margin:0">
-     <button class="b" id="oa-cl-in" type="button" style="flex:1;padding:10px 12px;font-size:13.5px">Giriş Yap</button>
-     <button class="b g" id="oa-cl-up" type="button" style="flex:1;padding:10px 12px;font-size:13.5px">Kayıt Ol</button>
+    <div class="oa-mode" role="tablist" aria-label="Hesap işlemi">
+     <button class="oa-mtab on" id="oa-mode-in" type="button" data-oa-mode="in" aria-selected="true">Giriş Yap</button>
+     <button class="oa-mtab" id="oa-mode-up" type="button" data-oa-mode="up" aria-selected="false">Kayıt Ol</button>
     </div>
+    <input id="oa-cl-email" type="email" placeholder="E-posta (Gmail) adresi" autocomplete="email" inputmode="email">
+    <input id="oa-cl-pass" type="password" placeholder="Şifre (en az 6 karakter)" autocomplete="current-password">
+    <div class="oa-forgot-row">
+     <button class="cl-link oa-forgot" id="oa-cl-rst" type="button">Şifremi unuttum</button>
+    </div>
+    <div id="oa-cl-msg" class="cl-msg" role="alert" aria-live="polite"></div>
+    <button class="b" id="oa-cl-submit" type="button" style="width:100%">Giriş Yap</button>
+    <div class="cl-sep">veya</div>
     <button class="b g cl-gbtn" id="oa-cl-google" type="button" style="margin-top:0;padding:10px 12px;font-size:13.5px"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg><span>Google ile Giriş Yap</span></button>
-    <button class="cl-link" id="oa-cl-rst" type="button" style="justify-self:start">Şifremi Unuttum</button>
    </div>
    <div id="oa-cl-in-box" style="display:none;gap:8px">
     <div class="cl-hd">
@@ -817,7 +822,22 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
     </div>
    </div>
   </div>
-  <button class="oa-skip" id="oa-skip" type="button">Hesapsız / Yerel Devam Et (Sadece bu cihaz)</button>
+  <details class="oa-acc" id="oa-key-acc">
+   <summary class="oa-acc-sum"><span>veya Davet Kodu / API Anahtarı ile Giriş</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+   <div class="oa-acc-body">
+    <select id="oa-prov" aria-label="Sağlayıcı"><option value="gemini">Gemini (Önerilen)</option><option value="groq">Groq</option></select>
+    <input id="oa-in" type="text" placeholder="OZAY-... davet kodu veya API anahtarı" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true">
+    <div id="oa-err" class="oa-err"></div>
+    <button class="b" id="oa-go" type="button" style="width:100%">Giriş Yap</button>
+    <div class="pc-only" style="margin-top:2px">
+     <div class="pc-sep">veya PC Hızlı Giriş</div>
+     <div class="pc-drop" id="pc-drop" role="button" tabindex="0"><b>.ozay</b> anahtar dosyasını buraya sürükle veya tıkla</div>
+     <input id="pc-key-file" type="file" accept=".ozay,.json,.txt" hidden>
+     <button class="b g" id="pc-paste" type="button" style="font-size:13px">Panodan Tek Tıkla Giriş Yap</button>
+    </div>
+   </div>
+  </details>
+  <button class="oa-skip" id="oa-skip" type="button">Şimdilik atla</button>
  </div>
 </div>
 <div id="scrim"></div>
@@ -828,7 +848,7 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <aside id="drawer">
- <div class="dh">Özay <small style="font-size:11px;font-weight:400;color:var(--m);margin-left:4px">v6.27</small></div>
+ <div class="dh">Özay <small style="font-size:11px;font-weight:400;color:var(--m);margin-left:4px">v6.28</small></div>
  <div id="drawer-cloud" class="cl-drw">
   <div class="cl-hd">
    <div class="cl-uemail" id="drw-cl-email" style="flex:1;min-width:0;font-size:12.5px"></div>
@@ -1741,11 +1761,17 @@ async function speak(t,opts){
 }
 function reply(t,link){say(t,'s',link,null,'a',true);speak(t)}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-function showVpop(txt){
+function showVpop(txt,ready){
   const vp=$('#vpop'),vt=$('#vpop-txt');
-  if(!txt){vp.classList.remove('show');vt.innerHTML='';return}
-  const words=txt.split(/\s+/);
+  if(!vp||!vt)return;
+  const s=String(txt||'');
+  if(!s){vp.classList.remove('show','ready');vp.dataset.last='';vt.innerHTML='';return}
+  const isReady=!!ready;
+  if(vp.dataset.last===s&&vp.classList.contains('ready')===isReady&&vp.classList.contains('show'))return;
+  vp.dataset.last=s;
+  const words=s.split(/\s+/);
   vt.innerHTML=words.map((w,i)=>`<span class="vw" style="animation-delay:${Math.min(i*25,180)}ms">${esc(w)}</span>`).join(' ');
+  vp.classList.toggle('ready',isReady);
   vp.classList.add('show');
 }
 async function ensureMicPerm(){
@@ -1782,63 +1808,238 @@ function fixVoiceTypos(raw){
   for(const [rx,rep] of rules)t=t.replace(rx,rep);
   return t.replace(/\s+/g,' ').trim();
 }
+function dedupeAppendVoice(acc,chunk){
+  const a=String(acc||'').replace(/\s+/g,' ').trim();
+  const c=String(chunk||'').replace(/\s+/g,' ').trim();
+  if(!c)return a;
+  if(!a)return c;
+  const aLow=low(a),cLow=low(c);
+  if(aLow===cLow||aLow.endsWith(' '+cLow))return a;
+  if(cLow.startsWith(aLow+' '))return c;
+  const aWords=a.split(' '),cWords=c.split(' ');
+  const norm=w=>low(w).replace(/[.,!?;:…"'’”\-–—]+$/g,'');
+  const maxK=Math.min(aWords.length,cWords.length);
+  for(let k=maxK;k>=1;k--){
+    let match=true;
+    for(let i=0;i<k;i++){
+      if(norm(aWords[aWords.length-k+i])!==norm(cWords[i])){match=false;break}
+    }
+    if(match)return aWords.concat(cWords.slice(k)).join(' ');
+  }
+  return a+' '+c;
+}
+function stripSendTrigger(raw){
+  const trimmed=String(raw||'').replace(/\s+/g,' ').trim();
+  if(!trimmed)return{triggered:false,text:''};
+  const cleanEnd=trimmed.replace(/[\s.,!?;:…"'’”\-–—]+$/g,'').trim();
+  const m=cleanEnd.match(/(?:^|[\s,;:.!?…\-–—]+)(?:[gG][oöOÖ][nN][dD][eE][rR]|[yY][oO][lL][lL][aA])$/);
+  if(!m)return{triggered:false,text:trimmed};
+  const text=cleanEnd.slice(0,cleanEnd.length-m[0].length).replace(/[\s,;:\-–—]+$/g,'').trim();
+  return{triggered:true,text};
+}
+function isConfirmSendCmd(raw){
+  const cleanEnd=String(raw||'').replace(/\s+/g,' ').trim().replace(/[\s.,!?;:…"'’”\-–—]+$/g,'').trim();
+  if(!cleanEnd)return false;
+  return /^(?:(?:evet|tamam|hadi|şimdi|onayla)\s+)?(?:gönder|yolla)$/.test(low(cleanEnd));
+}
+function isCancelCmd(raw){
+  const cleanEnd=String(raw||'').replace(/\s+/g,' ').trim().replace(/[\s.,!?;:…"'’”\-–—]+$/g,'').trim();
+  if(!cleanEnd)return false;
+  return /^(?:sil|temizle|iptal|iptal\s+et)$/.test(low(cleanEnd));
+}
+function appendToQi(rawText){
+  const q=$('#qi');if(!q)return '';
+  const clean=fixVoiceTypos(rawText);
+  if(!clean)return q.value;
+  q.value=q.value.trim()?(q.value.replace(/\s+$/,'')+' '+clean):clean;
+  q.dispatchEvent(new Event('input',{bubbles:true}));
+  return q.value;
+}
+function clearQi(){
+  const q=$('#qi');if(!q)return;
+  q.value='';
+  q.dispatchEvent(new Event('input',{bubbles:true}));
+}
+let chatVoice=null;
 function listen(retried){
   if(!SR)return toast('Bu tarayıcı ses tanımayı desteklemiyor.');
+  if(chatVoice&&chatVoice.active){chatVoice.stop(false);return}
   if(rec){try{rec.stop()}catch(e){}return}
   const hadWake=stopWakeNow();
   stopSpeak();
   if(hadWake&&!retried){setTimeout(()=>listen(true),180);return}
-  let sent=false,lastTxt='',silT=null,retrying=false;
-  const commit=q=>{
-    q=fixVoiceTypos(q);
-    if(sent||!q)return;
-    sent=true;clearTimeout(silT);silT=null;
-    showVpop('');
-    try{rec&&rec.stop()}catch(err){}
-    handle(q,null,true);
+  const IDLE_MS=15000;
+  const READY_MSG="Mesaj yazıldı — göndermek için tekrar 'gönder' de";
+  let utterBuf='',interimBuf='',readyToSend=false,closed=false,sent=false,retrying=false;
+  let idleT=null,restartT=null,settleT=null;
+  const resetIdle=()=>{
+    clearTimeout(idleT);
+    idleT=setTimeout(()=>finishSession(false,true),IDLE_MS);
   };
-  rec=new SR();rec.lang='tr-TR';rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=3;
-  rec.onstart=()=>{st='Dinliyorum…';$('#mic').classList.add('l');$('#cbox').classList.add('voice');pill()};
-  rec.onresult=e=>{
-    let fin='',intm='';
-    for(let i=0;i<e.results.length;i++){
-      const tr=e.results[i][0].transcript;
-      if(e.results[i].isFinal)fin+=tr+' ';else intm+=tr;
-    }
-    const live=(fin+intm).replace(/\s+/g,' ').trim();
-    if(live){
-      lastTxt=live;showVpop(fixVoiceTypos(live));
-      clearTimeout(silT);
-      silT=setTimeout(()=>{if(!sent&&lastTxt)commit(lastTxt)},1350);
-    }
+  const refreshVpop=()=>{
+    if(closed)return;
+    const preview=fixVoiceTypos(dedupeAppendVoice(utterBuf,interimBuf));
+    if(preview)showVpop(preview,false);
+    else if(readyToSend)showVpop(READY_MSG,true);
+    else showVpop("Dinliyorum… Bitince 'gönder' de",false);
   };
-  rec.onerror=e=>{
-    clearTimeout(silT);
-    const err=e.error||'';
-    if(['not-allowed','service-not-allowed','audio-capture'].includes(err)){
-      if(!retried){
-        retrying=true;
-        ensureMicPerm().then(()=>setTimeout(()=>{if(!rec&&!vmodeOpen)listen(true)},260));
+  const processSegment=rawSeg=>{
+    const seg=String(rawSeg||'').replace(/\s+/g,' ').trim();
+    if(!seg||closed)return;
+    if(isCancelCmd(seg)){
+      utterBuf='';interimBuf='';clearQi();readyToSend=false;
+      showVpop('Temizlendi — tekrar konuşabilirsin',false);
+      toast('Mesaj kutusu temizlendi');
+      resetIdle();return;
+    }
+    if(readyToSend){
+      if(!utterBuf&&isConfirmSendCmd(seg)&&$('#qi').value.trim()){
+        sent=true;
+        const msg=$('#qi').value.trim();
+        finishSession(true,false);
+        clearQi();
+        handle(msg,null,true);
         return;
       }
-      toast('Mikrofon açılamadı — Ayarlar > Uygulamalar > Özay > İzinler\'den Mikrofonu aç.');
-      return;
+      const p=stripSendTrigger(seg);
+      if(p.triggered&&p.text){
+        appendToQi(p.text);utterBuf='';readyToSend=true;
+        showVpop(READY_MSG,true);toast(READY_MSG);
+        resetIdle();return;
+      }
+      if(!p.triggered){
+        appendToQi(seg);utterBuf='';readyToSend=false;
+        showVpop("Metne eklendi — onaylamak için 'gönder' de",false);
+        resetIdle();return;
+      }
+      readyToSend=false;
     }
-    if(!['no-speech','aborted'].includes(err))toast('Mikrofon hatası: '+err);
+    utterBuf=dedupeAppendVoice(utterBuf,seg);
+    const p=stripSendTrigger(utterBuf);
+    if(p.triggered){
+      utterBuf='';
+      if(p.text)appendToQi(p.text);
+      if($('#qi').value.trim()){
+        readyToSend=true;
+        showVpop(READY_MSG,true);
+        toast(READY_MSG);
+      }else{
+        readyToSend=false;
+        showVpop("Önce mesajını söyle, sonra 'gönder' de",false);
+      }
+      resetIdle();return;
+    }
+    refreshVpop();
+    resetIdle();
   };
-  rec.onend=()=>{
-    clearTimeout(silT);rec=null;
+  const finishSession=(discardUncommitted,byTimeout)=>{
+    if(closed)return;
+    closed=true;
+    clearTimeout(idleT);clearTimeout(restartT);clearTimeout(settleT);
+    idleT=restartT=settleT=null;
+    const leftover=dedupeAppendVoice(utterBuf,interimBuf);
+    utterBuf='';interimBuf='';
+    if(!discardUncommitted&&leftover)appendToQi(leftover);
+    chatVoice=null;
+    const r=rec;rec=null;
+    if(r){r.onresult=null;r.onend=null;r.onerror=null;try{r.stop()}catch(e){}}
     if(st==='Dinliyorum…')st='';
-    $('#mic').classList.remove('l');$('#cbox').classList.remove('voice');showVpop('');pill();
-    if(retrying)return;
-    if(!sent&&lastTxt){const q=lastTxt;lastTxt='';commit(q)}
+    $('#mic').classList.remove('l');$('#cbox').classList.remove('voice');
+    showVpop('');updGo();pill();
+    if(byTimeout){
+      toast($('#qi').value.trim()?'Mikrofon kapatıldı — metni düzenleyip gönderebilirsin':'Sessizlik nedeniyle mikrofon kapatıldı');
+    }
     wakeLoop();
   };
-  try{rec.start()}catch(e){
-    rec=null;
-    if(!retried)ensureMicPerm().then(()=>setTimeout(()=>{if(!rec&&!vmodeOpen)listen(true)},260));
-    else toast('Mikrofon başlatılamadı, tekrar dokun.');
-  }
+  const startRecInstance=()=>{
+    if(closed||vmodeOpen)return;
+    let handledFinals=0,settledEndIdx=-1;
+    const r=new SR();
+    rec=r;
+    r.lang='tr-TR';r.interimResults=true;r.continuous=true;r.maxAlternatives=3;
+    r.onstart=()=>{
+      if(closed||rec!==r)return;
+      st='Dinliyorum…';
+      $('#mic').classList.add('l');$('#cbox').classList.add('voice');
+      updGo();pill();refreshVpop();resetIdle();
+    };
+    r.onresult=e=>{
+      if(closed||rec!==r)return;
+      resetIdle();clearTimeout(settleT);settleT=null;
+      let finBatch='';
+      while(handledFinals<e.results.length&&e.results[handledFinals].isFinal){
+        if(handledFinals>settledEndIdx){
+          const tr=String(e.results[handledFinals][0]?.transcript||'').trim();
+          if(tr)finBatch=dedupeAppendVoice(finBatch,tr);
+        }
+        handledFinals++;
+      }
+      const intStart=Math.max(handledFinals,settledEndIdx+1);
+      let liveInt='';
+      for(let j=intStart;j<e.results.length;j++){
+        const tr=String(e.results[j][0]?.transcript||'').trim();
+        if(tr)liveInt=dedupeAppendVoice(liveInt,tr);
+      }
+      interimBuf=liveInt;
+      if(finBatch){
+        processSegment(finBatch);
+        if(closed)return;
+      }
+      if(!closed)refreshVpop();
+      if(!closed&&interimBuf&&(isCancelCmd(interimBuf)||(readyToSend&&isConfirmSendCmd(interimBuf))||stripSendTrigger(interimBuf).triggered)){
+        const lastIdx=e.results.length-1;
+        settleT=setTimeout(()=>{
+          settleT=null;
+          if(closed||!interimBuf||rec!==r)return;
+          settledEndIdx=Math.max(settledEndIdx,lastIdx);
+          const s=interimBuf;interimBuf='';
+          processSegment(s);
+        },900);
+      }
+    };
+    r.onerror=e=>{
+      if(closed||rec!==r)return;
+      const err=e.error||'';
+      if(['not-allowed','service-not-allowed','audio-capture'].includes(err)){
+        if(!retried){
+          retrying=true;
+          finishSession(false,false);
+          ensureMicPerm().then(()=>setTimeout(()=>{if(!rec&&!vmodeOpen)listen(true)},260));
+          return;
+        }
+        toast('Mikrofon açılamadı — Ayarlar > Uygulamalar > Özay > İzinler\'den Mikrofonu aç.');
+        finishSession(false,false);
+        return;
+      }
+      if(['no-speech','aborted'].includes(err))return;
+      toast('Mikrofon hatası: '+err);
+      finishSession(false,false);
+    };
+    r.onend=()=>{
+      clearTimeout(settleT);settleT=null;
+      if(rec===r)rec=null;
+      if(closed||retrying)return;
+      if(interimBuf){
+        const s=interimBuf;interimBuf='';
+        processSegment(s);
+      }
+      if(closed||sent||vmodeOpen)return;
+      restartT=setTimeout(()=>{if(!closed&&!vmodeOpen)startRecInstance()},140);
+    };
+    try{r.start()}catch(e){
+      if(rec===r)rec=null;
+      if(!retried&&!utterBuf&&!readyToSend){
+        retrying=true;
+        finishSession(false,false);
+        ensureMicPerm().then(()=>setTimeout(()=>{if(!rec&&!vmodeOpen)listen(true)},260));
+      }else{
+        toast('Mikrofon başlatılamadı, tekrar dokun.');
+        finishSession(false,false);
+      }
+    }
+  };
+  chatVoice={active:true,stop:d=>finishSession(!!d,false)};
+  startRecInstance();
 }
 function vmListen(keepSub,retried){
   if(!vmodeOpen)return;
@@ -1979,6 +2180,7 @@ function vmCaptureFrame(){
 }
 function openVmode(){
   if(!SR)return toast('Bu tarayıcı ses tanımayı desteklemiyor.');
+  if(chatVoice&&chatVoice.active)chatVoice.stop(false);
   unlockAudioCtx();
   vmodeOpen=true;vmPaused=false;
   $('#vmode').classList.add('open');
@@ -2547,8 +2749,12 @@ function openAuthModal(){
   $('#oa-prov').value=S.cfg.prov||'gemini';
   $('#oa-in').value='';
   $('#oa-err').textContent='';
+  if(typeof setCloudMsg==='function')setCloudMsg('oa','','');
+  const acc=$('#oa-key-acc');
+  if(acc)acc.open=!!(window.OzayCloud?.getUser?.()&&!(S.cfg.key||'').trim());
   syncAllSelects();
   $('#ozay-auth').classList.add('open');
+  $('.oa-card')?.scrollTo?.(0,0);
 }
 function closeAuthModal(){
   $('#ozay-auth').classList.remove('open');
@@ -2587,7 +2793,8 @@ const CHANGELOG=[
   {v:'v6.24',t:'Gemini 3.5 Flash Lite Uyumluluk Düzeltmesi',d:'Varsayılan model tekrar sorunsuz çalışan Gemini 3.5 Flash Lite olarak ayarlandı; canlı Google Arama, detaylı cevaplar ve geliştirilmiş ses tanıma aynen korundu.'},
   {v:'v6.25',t:'Eski Davet Kodu Otomatik Model Geçişi',d:'Eski OZAY davet kodlarındaki veya kayıtlı ayarlardaki eski Gemini 2.5 model adları otomatik olarak güncel Gemini 3.5 Flash Lite modeline yükseltilir; yeni kod dağıtmaya gerek kalmaz.'},
   {v:'v6.26',t:'Akıllı Kota Koruması & Arama Yedeklemesi',d:'Canlı Google Arama yalnızca güncel bilgi/ürün sorularında açılır; ücretsiz kota (429) sınırına takılırsa otomatik olarak standart sohbet moduna geçerek hatasız yanıt verir.'},
-  {v:'v6.27',t:'Bulut Hesabı & Firestore Senkronizasyonu',d:'Opsiyonel Firebase Bulut Hesabı (E-posta/Şifre ve Google ile giriş) ve Cloud Firestore senkronizasyonu eklendi. Notlar, ödevler, ders programı, sohbetler ve ayarlar çevrimdışı öncelikli yapıyla cihazlar arasında otomatik eşitlenir; hesapsız yerel kullanım aynen devam eder.',cur:1}
+  {v:'v6.27',t:'Bulut Hesabı & Firestore Senkronizasyonu',d:'Opsiyonel Firebase Bulut Hesabı (E-posta/Şifre ve Google ile giriş) ve Cloud Firestore senkronizasyonu eklendi. Notlar, ödevler, ders programı, sohbetler ve ayarlar çevrimdışı öncelikli yapıyla cihazlar arasında otomatik eşitlenir; hesapsız yerel kullanım aynen devam eder.'},
+  {v:'v6.28',t:'İki Aşamalı Sesli Gönder & Yenilenen Giriş Ekranı',d:'Sohbet mikrofonuna iki aşamalı sesli "gönder" akışı eklendi: ilk "gönder" mesajı kutuya yazar, ikinci "gönder" gönderir; Android Chrome erken kapanma ve tekrarlanan kelime sorunları giderildi. Giriş ekranı E-posta/Google odaklı, Şifremi unuttum destekli ve Davet Kodu akordeonlu sade düzene kavuştu.',cur:1}
 ];
 function openInfoModal(){
   const box=$('#inf-list');
@@ -3061,7 +3268,7 @@ let cid=rd('cid',0);
 const cur=()=>S.chats.find(c=>c.id===cid);
 const GO={mic:'<svg viewBox="0 0 24 24"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4zm6-4a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-3.1A8 8 0 0 0 20 11z"/></svg>',send:'<svg viewBox="0 0 24 24"><path d="M3.4 20.4l17.4-8.4L3.4 3.6l-.1 6.5 12.5 1.9-12.5 1.9z"/></svg>'};
 function autoGrowQi(){const q=$('#qi'),cb=$('#cbox');if(!q||!cb)return;const v=q.value;if(!v){cb.classList.remove('exp');q.style.height='';return}q.style.height='auto';const wantExp=v.includes('\n')||v.length>16||q.scrollHeight>40;cb.classList.toggle('exp',wantExp);q.style.height='auto';q.style.height=Math.min(q.scrollHeight,150)+'px'}
-const updGo=()=>{$('#mic').innerHTML=($('#qi').value.trim()||pendingAtt)?GO.send:GO.mic;autoGrowQi()};
+const updGo=()=>{const active=!!(chatVoice&&chatVoice.active);const has=!!($('#qi').value.trim()||pendingAtt);$('#mic').innerHTML=active?GO.mic:(has?GO.send:GO.mic);$('#mic').setAttribute('aria-label',active?'Dinlemeyi durdur':(has?'Gönder':'Konuş'));autoGrowQi()};
 function dw(o){$('#drawer').classList.toggle('open',!!o);$('#scrim').classList.toggle('open',!!o)}
 function tab(i){
   curTab=i;
@@ -3263,7 +3470,7 @@ document.addEventListener('click',e=>{
   else if(a==='xc'){S.chats=S.chats.filter(x=>x.id!==id);if(id===cid){mk();showChat()}save()}
 });
 const on=(id,fn)=>$('#'+id).addEventListener('click',fn);
-on('mic',()=>($('#qi').value.trim()||pendingAtt)?sendQ():listen());
+on('mic',()=>{if(chatVoice&&chatVoice.active){listen();return}if($('#qi').value.trim()||pendingAtt)sendQ();else listen()});
 on('att',()=>$('#fi').click());
 on('cam',()=>$('#ci').click());
 on('livebtn',openVmode);
@@ -3287,7 +3494,7 @@ $('#fi').addEventListener('change',e=>{pickFile(e.target.files[0]);e.target.valu
 $('#ci').addEventListener('change',e=>{pickFile(e.target.files[0]);e.target.value=''});
 on('menu',()=>dw(1));on('scrim',()=>dw(0));on('info-btn',openInfoModal);on('abt-chg',openInfoModal);on('inf-x',closeInfoModal);$('#ozay-info').addEventListener('click',e=>{if(e.target.id==='ozay-info')closeInfoModal()});on('newc',newChat);on('newc2',newChat);
 $('#qi').addEventListener('input',updGo);
-const sendQ=()=>{const v=$('#qi').value,a=pendingAtt;$('#qi').value='';updGo();clearAtt();tab(0);handle(v,a)};
+const sendQ=()=>{if(chatVoice&&chatVoice.active)chatVoice.stop(true);const v=$('#qi').value,a=pendingAtt;$('#qi').value='';updGo();clearAtt();tab(0);handle(v,a)};
 $('#qi').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;if(document.body.classList.contains('is-pc')){if(!e.shiftKey){e.preventDefault();if($('#qi').value.trim()||pendingAtt)sendQ()}}else if(e.ctrlKey||e.metaKey){e.preventDefault();if($('#qi').value.trim()||pendingAtt)sendQ()}});
 on('pomo',()=>{runAction({type:'pomodoro',work:25,break:5})});
 on('pstop',stop);
@@ -3802,6 +4009,9 @@ function updateCloudUI(info){
     if($('#set-cl-in-box'))$('#set-cl-in-box').style.display='block';
     if($('#oa-cl-out'))$('#oa-cl-out').style.display='none';
     if($('#oa-cl-in-box'))$('#oa-cl-in-box').style.display='grid';
+    if($('#ozay-auth')?.classList.contains('open')&&!(S.cfg.key||'').trim()){
+      const acc=$('#oa-key-acc');if(acc)acc.open=true;
+    }
     ['set-cl-av','pop-cl-av'].forEach(id=>{const el=$('#'+id);if(el)el.textContent=av});
     ['set-cl-email-txt','oa-cl-email-txt','pop-cl-email','drw-cl-email'].forEach(id=>{const el=$('#'+id);if(el)el.textContent=email});
     ['set-cl-meta','pop-cl-meta'].forEach(id=>{const el=$('#'+id);if(el)el.textContent=metaTxt});
@@ -3816,14 +4026,29 @@ function updateCloudUI(info){
     if($('#oa-cl-out'))$('#oa-cl-out').style.display='grid';
     if($('#oa-cl-in-box'))$('#oa-cl-in-box').style.display='none';
     setCloudMsg('set-in','','');
-    if(st.notice)setCloudMsg('set',st.notice,'warn');
+    if(st.notice){setCloudMsg('set',st.notice,'warn');setCloudMsg('oa',st.notice,'warn')}
   }
 }
 function bindCloudScope(scope){
-  const prefix=scope==='oa'?'oa-cl':'set-cl';
+  const isOa=scope==='oa';
+  const prefix=isOa?'oa-cl':'set-cl';
   const emailEl=$('#'+prefix+'-email'),passEl=$('#'+prefix+'-pass');
-  const btnIn=$('#'+prefix+'-in'),btnUp=$('#'+prefix+'-up'),btnG=$('#'+prefix+'-google'),btnRst=$('#'+prefix+'-rst');
-  const btns=[btnIn,btnUp,btnG,btnRst].filter(Boolean);
+  const btnIn=$('#'+prefix+'-in'),btnUp=$('#'+prefix+'-up'),btnSubmit=isOa?$('#oa-cl-submit'):null;
+  const modeIn=isOa?$('#oa-mode-in'):null,modeUp=isOa?$('#oa-mode-up'):null;
+  const btnG=$('#'+prefix+'-google'),btnRst=$('#'+prefix+'-rst');
+  const btns=[btnIn,btnUp,btnSubmit,modeIn,modeUp,btnG,btnRst].filter(Boolean);
+  let oaMode='in';
+  const setOaMode=m=>{
+    if(!isOa)return;
+    oaMode=m==='up'?'up':'in';
+    if(modeIn){modeIn.classList.toggle('on',oaMode==='in');modeIn.setAttribute('aria-selected',oaMode==='in'?'true':'false')}
+    if(modeUp){modeUp.classList.toggle('on',oaMode==='up');modeUp.setAttribute('aria-selected',oaMode==='up'?'true':'false')}
+    if(btnSubmit)btnSubmit.textContent=oaMode==='up'?'Kayıt Ol':'Giriş Yap';
+    if(passEl)passEl.setAttribute('autocomplete',oaMode==='up'?'new-password':'current-password');
+    setCloudMsg(scope,'','');
+  };
+  if(modeIn)modeIn.addEventListener('click',()=>setOaMode('in'));
+  if(modeUp)modeUp.addEventListener('click',()=>setOaMode('up'));
   const run=async fn=>{
     if(!window.OzayCloud){setCloudMsg(scope,'Bulut modülü henüz hazır değil. İnternet bağlantını kontrol et.','warn');return}
     setCloudMsg(scope,'','');
@@ -3849,12 +4074,13 @@ function bindCloudScope(scope){
   });
   if(btnIn)btnIn.addEventListener('click',doIn);
   if(btnUp)btnUp.addEventListener('click',doUp);
-  if(passEl)passEl.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doIn()}});
+  if(btnSubmit)btnSubmit.addEventListener('click',()=>oaMode==='up'?doUp():doIn());
+  if(passEl)passEl.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(isOa&&oaMode==='up')doUp();else doIn()}});
   if(btnRst)btnRst.addEventListener('click',()=>run(async()=>{
     const em=(emailEl?.value||'').trim();
     await window.OzayCloud.resetPassword(em);
-    setCloudMsg(scope,'Şifre sıfırlama bağlantısı e-posta adresine gönderildi.','ok');
-    toast('Şifre sıfırlama e-postası gönderildi');
+    setCloudMsg(scope,'Şifre sıfırlama bağlantısı e-postana gönderildi. Gelen kutusu ve Spam klasörünü kontrol et.','ok');
+    toast('Şifre sıfırlama bağlantısı e-postana gönderildi');
   }));
   if(btnG)btnG.addEventListener('click',()=>run(async()=>{
     const r=await window.OzayCloud.signInGoogle();
@@ -3952,14 +4178,21 @@ function isWebViewAuthErr(err) {
     || raw.includes('web-storage-unsupported');
 }
 
-function trAuthError(err) {
+function trAuthError(err, ctx = '') {
   if (isWebViewAuthErr(err)) return WEBVIEW_GOOGLE_MSG;
   const code = err?.code || '';
   switch (code) {
+    case 'auth/missing-email':
+      return 'Önce kayıtlı e-posta adresini yaz.';
+    case 'auth/user-not-found':
+      return ctx === 'reset'
+        ? 'Bu e-posta adresine kayıtlı hesap bulunamadı.'
+        : 'E-posta veya şifre hatalı.';
     case 'auth/invalid-credential':
     case 'auth/wrong-password':
-    case 'auth/user-not-found':
       return 'E-posta veya şifre hatalı.';
+    case 'auth/user-disabled':
+      return 'Bu hesap devre dışı bırakılmış.';
     case 'auth/invalid-email':
       return 'Geçerli bir e-posta adresi gir.';
     case 'auth/email-already-in-use':
@@ -4314,12 +4547,13 @@ window.OzayCloud = {
   },
   async resetPassword(email) {
     const em = String(email || '').trim();
-    if (!em || !em.includes('@')) throw new Error('Önce e-posta adresini gir.');
+    if (!em) throw new Error('Önce kayıtlı e-posta adresini yaz.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) throw new Error('Geçerli bir e-posta adresi gir.');
     await ensureSdk();
     try {
       await sdk.auth.sendPasswordResetEmail(auth, em);
     } catch (err) {
-      throw new Error(trAuthError(err));
+      throw new Error(trAuthError(err, 'reset'));
     }
   },
   async signInGoogle() {
