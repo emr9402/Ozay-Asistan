@@ -433,6 +433,8 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
 .cl-dot{width:7px;height:7px;border-radius:50%;flex:none;background:var(--m);display:inline-block}
 .cl-badge.synced{border-color:rgba(144,220,255,.45);background:rgba(144,220,255,.12);color:var(--a)}
 .cl-badge.synced .cl-dot,.cl-dot.synced{background:var(--a);box-shadow:0 0 8px var(--a)}
+.cl-badge.synced.live{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.12);color:#86efac}
+.cl-badge.synced.live .cl-dot,.cl-dot.synced.live{background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.9)}
 .cl-badge.saving{border-color:rgba(155,114,203,.5);background:rgba(155,114,203,.14);color:#d7c2ff}
 .cl-badge.saving .cl-dot,.cl-dot.saving{background:linear-gradient(135deg,#8ad8ff,#9b72cb);box-shadow:0 0 8px #8ad8ff;animation:p 1s infinite}
 .cl-badge.offline{border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.12);color:#fbbf24}
@@ -456,9 +458,9 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
 .cl-uinfo{flex:1;min-width:0;text-align:left}
 .cl-uemail{font-size:13.5px;font-weight:600;color:var(--t);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cl-umeta{font-size:12px;color:var(--m);margin-top:2px}
-.cl-topbtn{display:none;align-items:center;gap:6px;height:34px;max-width:160px;padding:0 10px;border-radius:99px;background:var(--g);border:1px solid var(--b);color:var(--t);font-size:12px;font-weight:500;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);margin-right:2px}
+.cl-topbtn{display:none;align-items:center;gap:6px;height:34px;max-width:180px;padding:0 10px;border-radius:99px;background:var(--g);border:1px solid var(--b);color:var(--t);font-size:12px;font-weight:500;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);margin-right:2px}
 .cl-topbtn.show{display:inline-flex}
-.cl-topbtn .cl-top-lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:118px}
+.cl-topbtn .cl-top-lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:140px}
 @media(max-width:520px){.cl-topbtn{width:34px;padding:0;justify-content:center}.cl-top-lbl{display:none}}
 .cl-pop{position:fixed;top:calc(env(safe-area-inset-top) + 56px);right:12px;width:min(300px,calc(100vw - 24px));z-index:86;background:rgba(20,23,31,.94);border:1px solid var(--b);border-radius:20px;padding:14px;box-shadow:0 16px 46px rgba(0,0,0,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);display:none;gap:10px}
 .cl-pop.open{display:grid}
@@ -496,7 +498,7 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
 <div id="cloud-pop" class="cl-pop" role="dialog" aria-label="Bulut Hesabı">
  <div class="cl-hd">
   <b style="font-size:14px">Bulut Hesabı</b>
-  <span class="cl-badge" id="pop-cl-badge"><i class="cl-dot"></i><span id="pop-cl-st">Bulut Senkronize</span></span>
+  <span class="cl-badge" id="pop-cl-badge"><i class="cl-dot"></i><span id="pop-cl-st">Canlı Senkronize</span></span>
  </div>
  <div class="cl-user" style="margin-top:0">
   <div class="cl-av" id="pop-cl-av">Ö</div>
@@ -653,7 +655,7 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
   </div>
   <button class="b g" id="wipe">Tüm verileri sil</button>
   <div class="c set" style="margin-top:12px">
-   <div class="abt-hd"><b>Özay Hakkında</b><span class="abt-ver">v6.28</span></div>
+   <div class="abt-hd"><b>Özay Hakkında</b><span class="abt-ver">v6.30</span></div>
    <ul class="abt-list">
     <li><i>•</i><span><b>Akıllı algılama:</b> Ürün veya ders programı fotoğrafı ya da WhatsApp ödev mesajı at; Özay özetleyip ilgili sekmeye otomatik eklesin.</span></li>
     <li><i>•</i><span><b>Sesli dinleme:</b> Her cevabın altındaki hoparlöre dokun; okunurken mesajın üstüne basınca duraklar, tekrar basınca devam eder.</span></li>
@@ -661,7 +663,7 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
     <li><i>•</i><span><b>Uygulama bağlantıları:</b> WhatsApp, SMS, arama, Google & Yandex Haritalar, MYT Müzik, YouTube Music, Spotify (kitaplık/playlist kısayolları) ve e-posta komutla açılır.</span></li>
     <li><i>•</i><span><b>Çevrimdışı araçlar:</b> Ders programı, ödev hatırlatıcı, Pomodoro, notlar ve alışveriş listesi internetsiz çalışır.</span></li>
    </ul>
-   <button class="b g" id="abt-chg" type="button" style="width:100%;margin-top:8px;padding:8px 12px;font-size:13px">Sürüm Geçmişi (v1.0 – v6.28)</button>
+   <button class="b g" id="abt-chg" type="button" style="width:100%;margin-top:8px;padding:8px 12px;font-size:13px">Sürüm Geçmişi (v1.0 – v6.30)</button>
    <div class="abt-ft"><span>Emir tarafından geliştirildi</span><span>Özay Kişisel Asistan</span></div>
   </div>
  </div>
@@ -784,7 +786,7 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
 <div id="ozay-info" role="dialog" aria-modal="true" aria-label="Sürüm Geçmişi">
  <div class="inf-card">
   <div class="inf-hd">
-   <h3>Özay Sürüm Geçmişi <span class="abt-ver">v6.28</span></h3>
+   <h3>Özay Sürüm Geçmişi <span class="abt-ver">v6.30</span></h3>
    <button class="ib" id="inf-x" type="button" aria-label="Kapat" style="width:36px;height:36px"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="inf-body" id="inf-list"></div>
@@ -848,11 +850,11 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <aside id="drawer">
- <div class="dh">Özay <small style="font-size:11px;font-weight:400;color:var(--m);margin-left:4px">v6.28</small></div>
+ <div class="dh">Özay <small style="font-size:11px;font-weight:400;color:var(--m);margin-left:4px">v6.30</small></div>
  <div id="drawer-cloud" class="cl-drw">
   <div class="cl-hd">
    <div class="cl-uemail" id="drw-cl-email" style="flex:1;min-width:0;font-size:12.5px"></div>
-   <span class="cl-badge" id="drw-cl-badge" style="font-size:10.5px;padding:2px 8px"><i class="cl-dot"></i><span id="drw-cl-st">Bulut Senkronize</span></span>
+   <span class="cl-badge" id="drw-cl-badge" style="font-size:10.5px;padding:2px 8px"><i class="cl-dot"></i><span id="drw-cl-st">Canlı Senkronize</span></span>
   </div>
   <div class="row" style="margin:0">
    <button class="b" id="drw-cl-sync" type="button" style="flex:1;padding:7px 8px;font-size:11.5px;border-radius:12px">Şimdi Senkronize Et</button>
@@ -876,15 +878,16 @@ let appBooted=false,cloudHydrating=false;
 const CLOUD_MAIN_KEYS=new Set(['notes','items','todos','homeworks','contacts','playlists','cfg','sched','schedProfile','musicPlat','pcMode','wake']);
 const CLOUD_CHAT_KEYS=new Set(['chats','cid']);
 const CLOUD_META_KEY='ozayCloudMeta';
+const CLOUD_FAST_MS=300,CLOUD_EDIT_MS=700;
 const $=s=>document.querySelector(s),
 esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
 rd=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},
-wr=(k,v)=>{
+wr=(k,v,delayMs)=>{
   try{
     const s=JSON.stringify(v);
     const prev=localStorage.getItem(k);
     localStorage.setItem(k,s);
-    if(appBooted&&!cloudHydrating&&s!==prev)onLocalKeyChanged(k);
+    if(appBooted&&!cloudHydrating&&s!==prev)onLocalKeyChanged(k,delayMs);
   }catch(e){}
 },
 low=s=>s.toLocaleLowerCase('tr'),
@@ -904,14 +907,17 @@ function setCloudMeta(patch){
   try{localStorage.setItem(CLOUD_META_KEY,JSON.stringify(next))}catch(e){}
   return next;
 }
-function onLocalKeyChanged(k){
+function onLocalKeyChanged(k,delayMs){
+  const ms=typeof delayMs==='number'&&delayMs>=0?delayMs:CLOUD_FAST_MS;
   if(CLOUD_MAIN_KEYS.has(k)){
-    setCloudMeta({mainUpdatedAt:Date.now()});
-    window.OzayCloud?.scheduleSave?.('main');
+    const prevTs=getCloudMeta().mainUpdatedAt||0;
+    setCloudMeta({mainUpdatedAt:Math.max(Date.now(),prevTs+1)});
+    window.OzayCloud?.scheduleSave?.('main',ms);
   }else if(CLOUD_CHAT_KEYS.has(k)){
     if(k==='cid'&&!(typeof S!=='undefined'&&Array.isArray(S.chats)&&S.chats.some(c=>c&&c.msgs&&c.msgs.length)))return;
-    setCloudMeta({chatsUpdatedAt:Date.now()});
-    window.OzayCloud?.scheduleSave?.('chats');
+    const prevTs=getCloudMeta().chatsUpdatedAt||0;
+    setCloudMeta({chatsUpdatedAt:Math.max(Date.now(),prevTs+1)});
+    window.OzayCloud?.scheduleSave?.('chats',ms);
   }
 }
 const DERS=['Biyoloji','Felsefe','Edebiyat','Matematik','Fizik','Kimya','Tarih','İngilizce','Diğer'];
@@ -2794,7 +2800,8 @@ const CHANGELOG=[
   {v:'v6.25',t:'Eski Davet Kodu Otomatik Model Geçişi',d:'Eski OZAY davet kodlarındaki veya kayıtlı ayarlardaki eski Gemini 2.5 model adları otomatik olarak güncel Gemini 3.5 Flash Lite modeline yükseltilir; yeni kod dağıtmaya gerek kalmaz.'},
   {v:'v6.26',t:'Akıllı Kota Koruması & Arama Yedeklemesi',d:'Canlı Google Arama yalnızca güncel bilgi/ürün sorularında açılır; ücretsiz kota (429) sınırına takılırsa otomatik olarak standart sohbet moduna geçerek hatasız yanıt verir.'},
   {v:'v6.27',t:'Bulut Hesabı & Firestore Senkronizasyonu',d:'Opsiyonel Firebase Bulut Hesabı (E-posta/Şifre ve Google ile giriş) ve Cloud Firestore senkronizasyonu eklendi. Notlar, ödevler, ders programı, sohbetler ve ayarlar çevrimdışı öncelikli yapıyla cihazlar arasında otomatik eşitlenir; hesapsız yerel kullanım aynen devam eder.'},
-  {v:'v6.28',t:'İki Aşamalı Sesli Gönder & Yenilenen Giriş Ekranı',d:'Sohbet mikrofonuna iki aşamalı sesli "gönder" akışı eklendi: ilk "gönder" mesajı kutuya yazar, ikinci "gönder" gönderir; Android Chrome erken kapanma ve tekrarlanan kelime sorunları giderildi. Giriş ekranı E-posta/Google odaklı, Şifremi unuttum destekli ve Davet Kodu akordeonlu sade düzene kavuştu.',cur:1}
+  {v:'v6.28',t:'İki Aşamalı Sesli Gönder & Yenilenen Giriş Ekranı',d:'Sohbet mikrofonuna iki aşamalı sesli "gönder" akışı eklendi: ilk "gönder" mesajı kutuya yazar, ikinci "gönder" gönderir; Android Chrome erken kapanma ve tekrarlanan kelime sorunları giderildi. Giriş ekranı E-posta/Google odaklı, Şifremi unuttum destekli ve Davet Kodu akordeonlu sade düzene kavuştu.'},
+  {v:'v6.30',t:'Gerçek Zamanlı Çift Yönlü Bulut Senkronizasyonu',d:'Cloud Firestore onSnapshot canlı dinleyicileri eklendi: bir cihazda yapılan sohbet, not, görev, ödev, alışveriş, ders programı ve ayar değişiklikleri sayfa yenilemeden yaklaşık 1 saniye içinde diğer cihazlara otomatik yansır. Hızlı otomatik kayıt (300ms / 700ms), sonsuz döngü koruması, aktif yazım kutusu koruması ve "Canlı Senkronize" göstergesi eklendi.',cur:1}
 ];
 function openInfoModal(){
   const box=$('#inf-list');
@@ -3164,7 +3171,7 @@ function render(){
   updAdminUI();
   syncAllSelects();
 }
-const save=()=>{['chats','notes','items','todos','homeworks','contacts','playlists','cfg'].forEach(k=>wr(k,S[k]));render()};
+const save=(delayMs)=>{['chats','notes','items','todos','homeworks','contacts','playlists','cfg'].forEach(k=>wr(k,S[k],delayMs));render()};
 let hwFilter='all';
 const HW_SUBS=['Matematik','Biyoloji','Fizik','Kimya','Edebiyat','Tarih','Coğrafya','Felsefe','İngilizce','Din Kültürü','Meslek / Atölye','Diğer'];
 function hwDueInfo(due){
@@ -3397,7 +3404,7 @@ $('#sm-act').addEventListener('click',()=>{
   if(mmMode==='edit'){
     const nv=ta.value.trim();
     if(!nv)return toast('Mesaj boş olamaz');
-    if(m){m.t=nv;save();showChat();toast('Mesaj güncellendi')}
+    if(m){m.t=nv;save(CLOUD_EDIT_MS);showChat();toast('Mesaj güncellendi')}
     closeSelModal();
   }else{
     const selTxt=ta.value.substring(ta.selectionStart,ta.selectionEnd).trim()||ta.value;
@@ -3643,7 +3650,7 @@ on('wipe',async()=>{
   location.reload();
 });
 $('#ntf').addEventListener('change',e=>toggleNotif(e.target.checked));
-['prov','key','model'].forEach(k=>{$('#'+k).value=S.cfg[k];$('#'+k).addEventListener('input',e=>{S.cfg[k]=e.target.value.trim();wr('cfg',S.cfg)})});
+['prov','key','model'].forEach(k=>{$('#'+k).value=S.cfg[k];$('#'+k).addEventListener('input',e=>{S.cfg[k]=e.target.value.trim();wr('cfg',S.cfg,k==='prov'?CLOUD_FAST_MS:CLOUD_EDIT_MS)})});
 /* ---------- Karşılama ekranı ---------- */
 const IC={on:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>',off:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>'};
 function clock(){
@@ -3810,7 +3817,7 @@ function stripCloudAtt(att){
   const thumb=(typeof att.thumb==='string'&&!att.thumb.startsWith('data:')&&att.thumb.length<=512)?att.thumb:'';
   return{name:String(att.name||(att.isImg?'Fotoğraf':'Ek dosya')),isImg:!!att.isImg,thumb};
 }
-function sanitizeChatsForCloud(rawChats,curCid,updatedAt){
+function sanitizeChatsForCloud(rawChats,curCid,updatedAt,clientId){
   const list=(Array.isArray(rawChats)?rawChats:[]).slice(0,30).map(c=>({
     id:c&&c.id!=null?c.id:0,
     title:typeof(c&&c.title)==='string'?c.title.slice(0,120):'Yeni sohbet',
@@ -3825,7 +3832,7 @@ function sanitizeChatsForCloud(rawChats,curCid,updatedAt){
       text:typeof(h&&h.text)==='string'?h.text.slice(0,2400):''
     }))
   }));
-  let payload=cleanJson({chats:list,cid:curCid||0,updatedAt:Number(updatedAt)||Date.now()});
+  let payload=cleanJson({chats:list,cid:curCid||0,updatedAt:Number(updatedAt)||Date.now(),clientId:clientId?String(clientId):''});
   if(utf8Bytes(payload)>CLOUD_MAX_BYTES){
     payload.chats.forEach(c=>{
       c.h=(c.h||[]).slice(-6).map(h=>({role:h.role,text:String(h.text||'').slice(0,1200)}));
@@ -3861,7 +3868,7 @@ function sanitizeChatsForCloud(rawChats,curCid,updatedAt){
   }
   return cleanJson(payload);
 }
-function buildMainCloudPayload(updatedAt){
+function buildMainCloudPayload(updatedAt,clientId){
   return cleanJson({
     notes:Array.isArray(S.notes)?S.notes:[],
     items:Array.isArray(S.items)?S.items:[],
@@ -3875,7 +3882,8 @@ function buildMainCloudPayload(updatedAt){
     musicPlat:musicPlat||'ytmusic',
     pcMode:pcMode==='work'?'work':'school',
     wake:!!wake,
-    updatedAt:Number(updatedAt)||Date.now()
+    updatedAt:Number(updatedAt)||Date.now(),
+    clientId:clientId?String(clientId):''
   });
 }
 function hasMeaningfulMainData(){
@@ -3889,9 +3897,27 @@ function hasMeaningfulChatsData(){
   return Array.isArray(S.chats)&&S.chats.some(c=>c&&Array.isArray(c.msgs)&&c.msgs.length>0);
 }
 function applyCloudState(mainDoc,chatsDoc,metaPatch){
+  const hasMain=!!(mainDoc&&typeof mainDoc==='object');
+  const hasChats=!!(chatsDoc&&typeof chatsDoc==='object');
+  const qi=$('#qi');
+  const qiSnap=qi?{
+    value:qi.value,
+    focused:document.activeElement===qi,
+    selStart:typeof qi.selectionStart==='number'?qi.selectionStart:null,
+    selEnd:typeof qi.selectionEnd==='number'?qi.selectionEnd:null,
+    scrollTop:qi.scrollTop
+  }:null;
+  const chatEl=$('#chat');
+  const chatPg=chatEl?chatEl.parentElement:null;
+  let prevScrollTop=0,wasNearBottom=true,hadChatMsgs=false;
+  if(chatPg&&hasChats){
+    hadChatMsgs=!!chatEl.querySelector('.m');
+    prevScrollTop=chatPg.scrollTop;
+    wasNearBottom=(chatPg.scrollHeight-chatPg.scrollTop-chatPg.clientHeight)<120;
+  }
   cloudHydrating=true;
   try{
-    if(mainDoc&&typeof mainDoc==='object'){
+    if(hasMain){
       S.notes=Array.isArray(mainDoc.notes)?mainDoc.notes:[];
       S.items=Array.isArray(mainDoc.items)?mainDoc.items:[];
       S.todos=Array.isArray(mainDoc.todos)?mainDoc.todos:[];
@@ -3919,7 +3945,7 @@ function applyCloudState(mainDoc,chatsDoc,metaPatch){
       if(!wake){try{stopWakeNow()}catch(e){}try{lock&&lock.release().catch(()=>{});lock=null}catch(e){}}
       initFont();syncPcModeUI();updNotifUI();updHwNotifUI();updAdminUI();
     }
-    if(chatsDoc&&typeof chatsDoc==='object'){
+    if(hasChats){
       const thumbMap=new Map();
       (Array.isArray(S.chats)?S.chats:[]).forEach(c=>{
         if(!c||!Array.isArray(c.msgs))return;
@@ -3951,7 +3977,40 @@ function applyCloudState(mainDoc,chatsDoc,metaPatch){
   }finally{
     cloudHydrating=false;
   }
-  showChat();pill();
+  if(hasChats){
+    showChat();
+    if(chatPg&&hadChatMsgs&&!wasNearBottom&&chatEl.querySelector('.m')){
+      chatPg.scrollTop=Math.min(prevScrollTop,Math.max(0,chatPg.scrollHeight-chatPg.clientHeight));
+    }
+  }else if(hasMain){
+    render();
+    if($('#hero')){
+      const useWork=document.body.classList.contains('is-pc')&&pcMode==='work';
+      if(useWork){
+        const w=$('#wwid');
+        if(w)w.outerHTML=buildWorkWidget();
+        else hero();
+      }else{
+        const w=$('#swid');
+        if(w)w.outerHTML=buildSchedWidget();
+        else hero();
+      }
+    }
+  }
+  pill();
+  if(qiSnap&&qi){
+    if(qi.value!==qiSnap.value){
+      qi.value=qiSnap.value;
+      autoGrowQi();
+    }
+    if(qiSnap.focused&&document.activeElement!==qi){
+      try{qi.focus({preventScroll:true})}catch(e){try{qi.focus()}catch(_){}}
+    }
+    if(qiSnap.focused&&qiSnap.selStart!==null&&qiSnap.selEnd!==null){
+      try{qi.setSelectionRange(qiSnap.selStart,qiSnap.selEnd)}catch(e){}
+    }
+    qi.scrollTop=qiSnap.scrollTop;
+  }
   if((S.cfg.key||'').trim()&&$('#ozay-auth')?.classList.contains('open')){
     wr('authSkip',0);closeAuthModal();
   }
@@ -3982,13 +4041,14 @@ function updateCloudUI(info){
   const st=info||{};
   const user=st.user||null;
   const status=user?(st.status||(navigator.onLine?'synced':'offline')):'local';
-  const lblMap={synced:'Bulut Senkronize',saving:'Kaydediliyor...',offline:'Çevrimdışı',error:'Senkron Hatası',local:'Yerel Mod'};
+  const isLive=!!(user&&st.live&&status==='synced');
+  const lblMap={synced:isLive?'Canlı Senkronize':'Bulut Senkronize',saving:'Kaydediliyor...',offline:'Çevrimdışı',error:'Senkron Hatası',local:'Yerel Mod'};
   const clsMap={synced:'synced',saving:'saving',offline:'offline',error:'err',local:''};
   const lbl=lblMap[status]||'Yerel Mod';
   const cls=clsMap[status]||'';
   const setBadge=(badgeId,txtId)=>{
     const b=$('#'+badgeId),t=$('#'+txtId);
-    if(b){b.classList.remove('synced','saving','offline','err');if(cls)b.classList.add(cls)}
+    if(b){b.classList.remove('synced','live','saving','offline','err');if(cls)b.classList.add(cls);if(isLive)b.classList.add('live')}
     if(t)t.textContent=lbl;
   };
   setBadge('set-cl-badge','set-cl-st');
@@ -3996,14 +4056,14 @@ function updateCloudUI(info){
   setBadge('pop-cl-badge','pop-cl-st');
   setBadge('drw-cl-badge','drw-cl-st');
   const dot=$('#top-cl-dot');
-  if(dot){dot.classList.remove('synced','saving','offline','err');if(cls)dot.classList.add(cls)}
+  if(dot){dot.classList.remove('synced','live','saving','offline','err');if(cls)dot.classList.add(cls);if(isLive)dot.classList.add('live')}
   const topBtn=$('#top-cloud-btn'),drwBox=$('#drawer-cloud');
   if(user){
     const email=user.email||user.displayName||'Bulut Hesabı';
     const av=(email.trim().charAt(0)||'Ö').toLocaleUpperCase('tr');
     const metaTxt=st.lastError?String(st.lastError):fmtSyncTime(st.lastSyncAt||0);
-    if(topBtn)topBtn.classList.add('show');
-    if($('#top-cl-lbl'))$('#top-cl-lbl').textContent=status==='saving'?'Kaydediliyor...':(status==='offline'?'Çevrimdışı':email.split('@')[0]);
+    if(topBtn){topBtn.classList.add('show');topBtn.title=email+' · '+lbl}
+    if($('#top-cl-lbl'))$('#top-cl-lbl').textContent=status==='saving'?'Kaydediliyor...':(status==='offline'?'Çevrimdışı':(status==='error'?'Senkron Hatası':(isLive?'Canlı Senkronize':email.split('@')[0])));
     if(drwBox)drwBox.classList.add('show');
     if($('#set-cl-out'))$('#set-cl-out').style.display='none';
     if($('#set-cl-in-box'))$('#set-cl-in-box').style.display='block';
@@ -4018,7 +4078,7 @@ function updateCloudUI(info){
     if(st.lastError)setCloudMsg('set-in',st.lastError,'warn');
     else setCloudMsg('set-in','','');
   }else{
-    if(topBtn)topBtn.classList.remove('show');
+    if(topBtn){topBtn.classList.remove('show');topBtn.removeAttribute('title')}
     if(drwBox)drwBox.classList.remove('show');
     closeCloudPop();
     if($('#set-cl-out'))$('#set-cl-out').style.display='block';
@@ -4119,8 +4179,8 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCloudPop()});
 window.OzayAppBridge={
-  getMainPayload:ts=>buildMainCloudPayload(ts),
-  getChatsPayload:ts=>sanitizeChatsForCloud(S.chats,cid,ts),
+  getMainPayload:(ts,clientId)=>buildMainCloudPayload(ts,clientId),
+  getChatsPayload:(ts,clientId)=>sanitizeChatsForCloud(S.chats,cid,ts,clientId),
   getMeta:getCloudMeta,
   setMeta:setCloudMeta,
   hasMeaningfulMainData,
@@ -4145,9 +4205,13 @@ const firebaseConfig = {
 };
 const FB_VER = '11.10.0';
 const FB_BASE = `https://www.gstatic.com/firebasejs/${FB_VER}/`;
-const DEBOUNCE_MS = 2500;
+const FAST_DEBOUNCE_MS = 300;
+const EDIT_DEBOUNCE_MS = 700;
 const NET_TIMEOUT_MS = 12000;
 const WEBVIEW_GOOGLE_MSG = 'Google ile giriş tarayıcıda (Chrome) çalışır; uygulama içinden E-posta & Şifre ile giriş yapabilirsin.';
+const CLIENT_ID = (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function')
+  ? crypto.randomUUID()
+  : ('oz-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10));
 
 let sdk = null;
 let sdkPromise = null;
@@ -4162,9 +4226,13 @@ let lastError = '';
 let pendingNotice = '';
 let saveTimer = null;
 let dirty = { main: false, chats: false };
+let localEditTs = { main: 0, chats: 0 };
 let syncInFlight = false;
 let initialSyncedUid = '';
 let authUnsub = null;
+let unsubMain = null;
+let unsubChats = null;
+let listenersUid = '';
 
 function isAndroidWebView() {
   const ua = navigator.userAgent || '';
@@ -4232,10 +4300,15 @@ function decideSyncAction(localTs, cloudTs, cloudExists, hasLocalData, isDiffere
   return 'none';
 }
 
+function isRealtimeActive() {
+  return !!(currentUser && unsubMain && unsubChats && listenersUid === currentUser.uid && navigator.onLine);
+}
+
 function emitStatus() {
   window.OzayAppBridge?.onCloudStatus?.({
     user: currentUser ? { uid: currentUser.uid, email: currentUser.email || '', displayName: currentUser.displayName || '' } : null,
     status: currentUser ? currentStatus : 'local',
+    live: isRealtimeActive(),
     lastSyncAt,
     lastError,
     notice: pendingNotice
@@ -4253,6 +4326,104 @@ function docRefs(uid) {
     mainRef: sdk.fs.doc(db, 'users', uid, 'state', 'main'),
     chatsRef: sdk.fs.doc(db, 'users', uid, 'state', 'chats')
   };
+}
+
+function detachListeners() {
+  if (unsubMain) { try { unsubMain(); } catch (e) {} unsubMain = null; }
+  if (unsubChats) { try { unsubChats(); } catch (e) {} unsubChats = null; }
+  listenersUid = '';
+}
+
+function handleRemoteSnapshot(scope, uid, snap) {
+  const bridge = window.OzayAppBridge;
+  if (!currentUser || currentUser.uid !== uid || !bridge) return;
+  if (!snap || !snap.exists()) {
+    if (!syncInFlight && !dirty.main && !dirty.chats && navigator.onLine && currentStatus !== 'synced') {
+      setStatus('synced');
+    }
+    return;
+  }
+  if (snap.metadata?.hasPendingWrites) return;
+  const data = snap.data() || {};
+  if (data.clientId && data.clientId === CLIENT_ID) {
+    if (!syncInFlight && !dirty.main && !dirty.chats && navigator.onLine && currentStatus !== 'synced') {
+      setStatus('synced');
+    }
+    return;
+  }
+  const remoteTs = Number(data.updatedAt) || 0;
+  const meta = bridge.getMeta();
+  const sameUid = !meta.lastUid || meta.lastUid === uid;
+  const localTs = scope === 'main' ? (Number(meta.mainUpdatedAt) || 0) : (Number(meta.chatsUpdatedAt) || 0);
+  if (sameUid && remoteTs <= localTs) {
+    if (!syncInFlight && !dirty.main && !dirty.chats && navigator.onLine && currentStatus !== 'synced') {
+      setStatus('synced');
+    }
+    return;
+  }
+
+  const metaPatch = { lastUid: uid };
+  if (scope === 'main') metaPatch.mainUpdatedAt = remoteTs;
+  else metaPatch.chatsUpdatedAt = remoteTs;
+
+  bridge.applyCloudState(
+    scope === 'main' ? data : null,
+    scope === 'chats' ? data : null,
+    metaPatch
+  );
+  if (scope === 'main') dirty.main = false;
+  else dirty.chats = false;
+  if (!dirty.main && !dirty.chats && saveTimer) {
+    clearTimeout(saveTimer);
+    saveTimer = null;
+  }
+  lastSyncAt = Date.now();
+  if (!syncInFlight && !dirty.main && !dirty.chats && navigator.onLine) {
+    setStatus('synced');
+  } else {
+    emitStatus();
+  }
+}
+
+function handleSnapshotError(scope, uid, err) {
+  if (!currentUser || currentUser.uid !== uid) return;
+  if (scope === 'main') {
+    if (unsubMain) { try { unsubMain(); } catch (e) {} unsubMain = null; }
+  } else {
+    if (unsubChats) { try { unsubChats(); } catch (e) {} unsubChats = null; }
+  }
+  if (!unsubMain && !unsubChats) listenersUid = '';
+  if (!navigator.onLine || err?.code === 'unavailable') {
+    setStatus('offline');
+  } else {
+    setStatus('error', err?.code === 'permission-denied'
+      ? 'Firestore okuma izni reddedildi.'
+      : (err?.message || 'Canlı senkronizasyon kesildi.'));
+  }
+}
+
+function attachListeners(uid) {
+  if (!uid || !currentUser || currentUser.uid !== uid || !db || !sdk?.fs?.onSnapshot) return;
+  if (unsubMain && unsubChats && listenersUid === uid) return;
+  detachListeners();
+  listenersUid = uid;
+  const { mainRef, chatsRef } = docRefs(uid);
+  try {
+    unsubMain = sdk.fs.onSnapshot(
+      mainRef,
+      snap => handleRemoteSnapshot('main', uid, snap),
+      err => handleSnapshotError('main', uid, err)
+    );
+    unsubChats = sdk.fs.onSnapshot(
+      chatsRef,
+      snap => handleRemoteSnapshot('chats', uid, snap),
+      err => handleSnapshotError('chats', uid, err)
+    );
+  } catch (err) {
+    detachListeners();
+    if (!navigator.onLine) setStatus('offline');
+    else setStatus('error', err?.message || 'Canlı senkronizasyon başlatılamadı.');
+  }
 }
 
 async function ensureSdk() {
@@ -4280,9 +4451,11 @@ async function ensureSdk() {
         const prevUid = currentUser?.uid || '';
         currentUser = user || null;
         if (!currentUser) {
+          detachListeners();
           clearTimeout(saveTimer);
           saveTimer = null;
           dirty = { main: false, chats: false };
+          localEditTs = { main: 0, chats: 0 };
           initialSyncedUid = '';
           lastSyncAt = 0;
           setStatus('local');
@@ -4290,7 +4463,9 @@ async function ensureSdk() {
         }
         pendingNotice = '';
         if (prevUid !== currentUser.uid) {
+          detachListeners();
           dirty = { main: false, chats: false };
+          localEditTs = { main: 0, chats: 0 };
           initialSyncedUid = '';
         }
         if (!navigator.onLine) {
@@ -4374,13 +4549,13 @@ async function syncUserState(user = currentUser) {
     let pushedChatsTs = 0;
 
     if (mainAct === 'push') {
-      pushedMainTs = !mainExists ? (mainLocalTs || Date.now()) : (mainLocalTs > mainCloudTs ? mainLocalTs : Date.now());
-      const payload = bridge.getMainPayload(pushedMainTs);
+      pushedMainTs = !mainExists ? (mainLocalTs || Date.now()) : (mainLocalTs > mainCloudTs ? mainLocalTs : Math.max(Date.now(), mainCloudTs + 1));
+      const payload = bridge.getMainPayload(pushedMainTs, CLIENT_ID);
       writeTasks.push(sdk.fs.setDoc(mainRef, payload));
     }
     if (chatsAct === 'push') {
-      pushedChatsTs = !chatsExists ? (chatsLocalTs || Date.now()) : (chatsLocalTs > chatsCloudTs ? chatsLocalTs : Date.now());
-      const payload = bridge.getChatsPayload(pushedChatsTs);
+      pushedChatsTs = !chatsExists ? (chatsLocalTs || Date.now()) : (chatsLocalTs > chatsCloudTs ? chatsLocalTs : Math.max(Date.now(), chatsCloudTs + 1));
+      const payload = bridge.getChatsPayload(pushedChatsTs, CLIENT_ID);
       writeTasks.push(sdk.fs.setDoc(chatsRef, payload));
     }
 
@@ -4391,28 +4566,28 @@ async function syncUserState(user = currentUser) {
       const upd = { lastUid: uid };
       if (pushedMainTs) {
         if (postMeta.mainUpdatedAt <= mainLocalTs) upd.mainUpdatedAt = pushedMainTs;
-        dirty.main = postMeta.mainUpdatedAt > mainLocalTs;
+        dirty.main = localEditTs.main > Math.max(mainLocalTs, pushedMainTs);
       } else {
-        dirty.main = dirty.main && postMeta.mainUpdatedAt > mainCloudTs;
+        dirty.main = dirty.main && localEditTs.main > mainCloudTs;
       }
       if (pushedChatsTs) {
         if (postMeta.chatsUpdatedAt <= chatsLocalTs) upd.chatsUpdatedAt = pushedChatsTs;
-        dirty.chats = postMeta.chatsUpdatedAt > chatsLocalTs;
+        dirty.chats = localEditTs.chats > Math.max(chatsLocalTs, pushedChatsTs);
       } else {
-        dirty.chats = dirty.chats && postMeta.chatsUpdatedAt > chatsCloudTs;
+        dirty.chats = dirty.chats && localEditTs.chats > chatsCloudTs;
       }
       bridge.setMeta(upd);
     } else {
-      const postMeta = bridge.getMeta();
-      dirty.main = postMeta.mainUpdatedAt > mainCloudTs;
-      dirty.chats = postMeta.chatsUpdatedAt > chatsCloudTs;
+      dirty.main = localEditTs.main > mainCloudTs;
+      dirty.chats = localEditTs.chats > chatsCloudTs;
     }
 
     initialSyncedUid = uid;
     lastSyncAt = Date.now();
+    attachListeners(uid);
     if (dirty.main || dirty.chats) {
       setStatus('saving');
-      scheduleTimer();
+      scheduleTimer(FAST_DEBOUNCE_MS);
     } else {
       setStatus('synced');
     }
@@ -4430,25 +4605,37 @@ async function syncUserState(user = currentUser) {
   }
 }
 
-function scheduleTimer() {
+function scheduleTimer(delayMs = FAST_DEBOUNCE_MS) {
+  const ms = typeof delayMs === 'number' && delayMs >= 0 ? delayMs : FAST_DEBOUNCE_MS;
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
     saveTimer = null;
     flushWrites();
-  }, DEBOUNCE_MS);
+  }, ms);
 }
 
-function scheduleSave(scope) {
+function scheduleSave(scope, delayMs = FAST_DEBOUNCE_MS) {
   if (!currentUser) return;
-  if (scope === 'main') dirty.main = true;
-  else if (scope === 'chats') dirty.chats = true;
-  else { dirty.main = true; dirty.chats = true; }
+  const meta = window.OzayAppBridge?.getMeta?.();
+  const now = Date.now();
+  if (scope === 'main') {
+    dirty.main = true;
+    localEditTs.main = Math.max(localEditTs.main, Number(meta?.mainUpdatedAt) || now);
+  } else if (scope === 'chats') {
+    dirty.chats = true;
+    localEditTs.chats = Math.max(localEditTs.chats, Number(meta?.chatsUpdatedAt) || now);
+  } else {
+    dirty.main = true;
+    dirty.chats = true;
+    localEditTs.main = Math.max(localEditTs.main, Number(meta?.mainUpdatedAt) || now);
+    localEditTs.chats = Math.max(localEditTs.chats, Number(meta?.chatsUpdatedAt) || now);
+  }
   if (!navigator.onLine) {
     setStatus('offline');
     return;
   }
   setStatus('saving');
-  scheduleTimer();
+  scheduleTimer(delayMs);
 }
 
 async function flushWrites() {
@@ -4460,7 +4647,7 @@ async function flushWrites() {
     return;
   }
   if (syncInFlight) {
-    scheduleTimer();
+    scheduleTimer(FAST_DEBOUNCE_MS);
     return;
   }
   const uid = currentUser.uid;
@@ -4475,14 +4662,14 @@ async function flushWrites() {
   setStatus('saving');
   try {
     const tasks = [];
-    if (doMain) tasks.push(sdk.fs.setDoc(mainRef, bridge.getMainPayload(sentMainTs)));
-    if (doChats) tasks.push(sdk.fs.setDoc(chatsRef, bridge.getChatsPayload(sentChatsTs)));
+    if (doMain) tasks.push(sdk.fs.setDoc(mainRef, bridge.getMainPayload(sentMainTs, CLIENT_ID)));
+    if (doChats) tasks.push(sdk.fs.setDoc(chatsRef, bridge.getChatsPayload(sentChatsTs, CLIENT_ID)));
     await withTimeout(Promise.all(tasks));
     if (!currentUser || currentUser.uid !== uid) return;
 
     const metaAfter = bridge.getMeta();
-    if (doMain) dirty.main = metaAfter.mainUpdatedAt > sentMainTs;
-    if (doChats) dirty.chats = metaAfter.chatsUpdatedAt > sentChatsTs;
+    if (doMain) dirty.main = localEditTs.main > sentMainTs;
+    if (doChats) dirty.chats = localEditTs.chats > sentChatsTs;
     const upd = { lastUid: uid };
     if (doMain && metaAfter.mainUpdatedAt === 0) upd.mainUpdatedAt = sentMainTs;
     if (doChats && metaAfter.chatsUpdatedAt === 0) upd.chatsUpdatedAt = sentChatsTs;
@@ -4491,7 +4678,7 @@ async function flushWrites() {
     lastSyncAt = Date.now();
     if (dirty.main || dirty.chats) {
       setStatus('saving');
-      scheduleTimer();
+      scheduleTimer(FAST_DEBOUNCE_MS);
     } else {
       setStatus('synced');
     }
@@ -4512,6 +4699,8 @@ async function flushWrites() {
 window.OzayCloud = {
   getUser: () => currentUser,
   getStatus: () => currentStatus,
+  isLive: () => isRealtimeActive(),
+  getClientId: () => CLIENT_ID,
   scheduleSave,
   onBridgeReady() {
     emitStatus();
@@ -4579,9 +4768,11 @@ window.OzayCloud = {
     if (!opts.silent && currentUser && (dirty.main || dirty.chats) && navigator.onLine) {
       try { await withTimeout(flushWrites(), 2000); } catch (e) {}
     }
+    detachListeners();
     clearTimeout(saveTimer);
     saveTimer = null;
     dirty = { main: false, chats: false };
+    localEditTs = { main: 0, chats: 0 };
     initialSyncedUid = '';
     lastSyncAt = 0;
     if (auth && sdk) {
@@ -4605,9 +4796,13 @@ window.OzayCloud = {
 window.addEventListener('online', () => {
   ensureSdk().then(() => {
     if (!currentUser) return;
-    if (initialSyncedUid !== currentUser.uid) syncUserState(currentUser);
-    else if (dirty.main || dirty.chats) flushWrites();
-    else setStatus('synced');
+    if (initialSyncedUid !== currentUser.uid) {
+      syncUserState(currentUser);
+    } else {
+      attachListeners(currentUser.uid);
+      if (dirty.main || dirty.chats) flushWrites();
+      else setStatus('synced');
+    }
   }).catch(() => {});
 });
 window.addEventListener('offline', () => {
