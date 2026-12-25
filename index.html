@@ -7,9 +7,9 @@
 <meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-512.png">
-<link id="oz-favicon" rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.json?v=round1">
+<link rel="apple-touch-icon" href="icon-512.png?v=round1">
+<link id="oz-favicon" rel="icon" type="image/png" href="icon-192.png?v=round1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -175,8 +175,8 @@ small{color:var(--m)}
 #mic.l::after{animation-delay:.9s}
 @keyframes r{to{transform:scale(1.9);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-#top{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 4px}
-#top #pill{margin:0}
+#top{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:8px 10px 4px}
+#top #pill{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;z-index:2}
 .ib{width:42px;height:42px;flex:none;border-radius:50%;background:none;border:0;color:var(--t);display:grid;place-items:center;cursor:pointer}
 .ib svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #pages{flex:1;min-height:0;position:relative}
@@ -1274,7 +1274,7 @@ async function sendNotif(title,body,force){
   if(!force&&document.visibilityState==='visible')return;
   const clean=plainForSpeech(body);
   const txt=clean.length>140?clean.slice(0,140)+'…':clean;
-  const opts={body:txt,icon:'icon-192.png',badge:'icon-192.png',tag:'ozay-reply',renotify:true};
+  const opts={body:txt,icon:'icon-192.png?v=round1',badge:'icon-192.png?v=round1',tag:'ozay-reply',renotify:true};
   try{
     const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();
     if(reg&&reg.showNotification){await reg.showNotification(title,opts);return}
@@ -1319,7 +1319,7 @@ function showThinking(){
   const el=document.createElement('div');
   el.id='gem-thinking';
   el.className='gem-think';
-  el.innerHTML=`<div class="oz-orb-wrap"><div class="oz-ring"></div><div class="oz-logo"><img src="icon-192.png" alt="" onerror="this.style.display='none'"></div></div><div class="gem-body"><div class="gem-lbl">Özay düşünüyor…</div><div class="gem-bars"><div class="gem-bar"></div><div class="gem-bar"></div><div class="gem-bar"></div></div></div>`;
+  el.innerHTML=`<div class="oz-orb-wrap"><div class="oz-ring"></div><div class="oz-logo"><img src="icon-192.png?v=round1" alt="" onerror="this.style.display='none'"></div></div><div class="gem-body"><div class="gem-lbl">Özay düşünüyor…</div><div class="gem-bars"><div class="gem-bar"></div><div class="gem-bar"></div><div class="gem-bar"></div></div></div>`;
   $('#chat').append(el);
   const pg=$('#chat').parentElement;pg.scrollTop=pg.scrollHeight;
 }
@@ -3517,9 +3517,9 @@ function checkHwNotifs(){
     const body=`${h.sub||'Ödev'}: ${h.text} (${di.txt})`;
     try{
       if(navigator.serviceWorker&&navigator.serviceWorker.controller){
-        navigator.serviceWorker.ready.then(reg=>reg.showNotification('Özay · Ödev Hatırlatma',{body,icon:'icon-192.png',tag:'ozay-hw-'+key})).catch(()=>{});
+        navigator.serviceWorker.ready.then(reg=>reg.showNotification('Özay · Ödev Hatırlatma',{body,icon:'icon-192.png?v=round1',tag:'ozay-hw-'+key})).catch(()=>{});
       }else{
-        new Notification('Özay · Ödev Hatırlatma',{body,icon:'icon-192.png',tag:'ozay-hw-'+key});
+        new Notification('Özay · Ödev Hatırlatma',{body,icon:'icon-192.png?v=round1',tag:'ozay-hw-'+key});
       }
       log[key]=today;changed=true;
     }catch(e){}
@@ -4062,7 +4062,7 @@ document.addEventListener('visibilitychange',async()=>{
 addEventListener('offline',()=>{pill();if(vmodeOpen)$('#vmode').classList.add('offline');toast('Çevrimdışı mod — yerel özellikler aktif')});
 addEventListener('online',()=>{pill();if(vmodeOpen)$('#vmode').classList.remove('offline');toast('İnternet bağlantısı geri geldi')});
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').then(r=>r.update&&r.update()).catch(()=>{});
-initFont();['#ld-img','#vm-img','#oa-logo'].forEach(sel=>{const im=$(sel);if(im){im.onload=()=>{im.style.display='block'};im.src='icon-512.png'}});
+initFont();['#ld-img','#vm-img','#oa-logo'].forEach(sel=>{const im=$(sel);if(im){im.onload=()=>{im.style.display='block'};im.src='icon-512.png?v=round1'}});
 (function setRoundFavicon(){
   try{
     const img=new Image();
@@ -4092,7 +4092,7 @@ initFont();['#ld-img','#vm-img','#oa-logo'].forEach(sel=>{const im=$(sel);if(im)
         link.href=url;
       }catch(e){}
     };
-    img.src='icon-512.png';
+    img.src='icon-512.png?v=round1';
   }catch(e){}
 })();
 function syncPcMode(){
