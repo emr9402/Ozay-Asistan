@@ -491,45 +491,25 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
 #pomo-acts .b{padding:9px 13px;font-size:13.5px}
 #pfs{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
 #pfs svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#fstimer{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;background:#000;color:#fff;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 18px) calc(env(safe-area-inset-right) + 20px) calc(env(safe-area-inset-bottom) + 22px) calc(env(safe-area-inset-left) + 20px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s ease,visibility .24s ease;user-select:none;-webkit-user-select:none;touch-action:manipulation;overflow:hidden}
+#fstimer{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;background:#000;color:#fff;z-index:9999;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 12px) calc(env(safe-area-inset-left) + 16px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility .22s ease;user-select:none;-webkit-user-select:none;touch-action:manipulation;overflow:hidden}
 #fstimer.open{opacity:1;visibility:visible;pointer-events:auto}
-#fst-top{width:min(560px,100%);display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity .22s ease,transform .22s ease}
-#fst-phase-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:13.5px;font-weight:600;color:#e8f6ff;letter-spacing:.02em}
-#fst-dot{width:8px;height:8px;border-radius:50%;background:var(--a);box-shadow:0 0 10px var(--a);flex:none}
-#fstimer.phase-break #fst-dot{background:#86efac;box-shadow:0 0 10px #86efac}
-#fstimer.phase-paused #fst-dot{background:#fcd34d;box-shadow:0 0 8px rgba(252,211,77,.7);animation:none}
-#fstimer.phase-idle #fst-dot{background:var(--m);box-shadow:none}
-#fst-prog{width:100%;height:3px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
-#fst-prog-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#58beee,#90dcff);transition:width .35s linear,background .3s ease}
-#fstimer.phase-break #fst-prog-fill{background:linear-gradient(90deg,#4ade80,#86efac)}
-#fstimer.phase-paused #fst-prog-fill{background:linear-gradient(90deg,#f59e0b,#fcd34d)}
-#fst-mid{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
-#fst-digits{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;font-weight:600;line-height:.94;letter-spacing:-.04em;color:#fff;text-align:center;white-space:nowrap;font-size:clamp(4.2rem,24vw,10.5rem);transition:font-size .2s ease,opacity .2s ease}
-#fst-digits.has-hours{font-size:clamp(3rem,16vw,7.5rem)}
-#fstimer.phase-paused #fst-digits{opacity:.78}
-#fst-sub{font-size:12.5px;color:rgba(255,255,255,.36);letter-spacing:.01em;transition:opacity .22s ease}
-#fst-bar{display:flex;align-items:center;justify-content:center;gap:12px;transition:opacity .22s ease,transform .22s ease}
-.fst-btn{height:48px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#f3f7fa;font:600 14.5px/1 inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:transform .14s ease,background .18s ease,border-color .18s ease}
+#fst-digits{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;font-weight:600;line-height:.9;letter-spacing:-.04em;color:#fff;text-align:center;white-space:nowrap;font-size:clamp(4.2rem,min(29vw,36dvh),16rem);transition:opacity .2s ease}
+#fst-digits.has-hours{font-size:clamp(2.8rem,min(19.5vw,24dvh),11rem)}
+#fstimer.phase-paused #fst-digits{opacity:.72}
+#fst-bar{position:absolute;left:50%;bottom:max(calc(env(safe-area-inset-bottom) + 22px),5dvh);transform:translate(-50%,10px);display:flex;align-items:center;justify-content:center;gap:12px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .22s ease,visibility .22s ease;z-index:2}
+#fstimer.show-ui #fst-bar{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
+.fst-btn{height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.09);color:#f3f7fa;font:600 14px/1 inherit;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .14s ease,background .18s ease,border-color .18s ease}
 .fst-btn:active{transform:scale(.95)}
-.fst-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.fst-btn.primary{background:rgba(144,220,255,.18);border-color:rgba(144,220,255,.5);color:#90dcff}
-#fstimer.phase-break .fst-btn.primary{background:rgba(134,239,172,.18);border-color:rgba(134,239,172,.48);color:#86efac}
-.fst-btn.close{width:48px;padding:0;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#cbd5e1}
+.fst-btn.primary{background:rgba(144,220,255,.16);border-color:rgba(144,220,255,.45);color:#90dcff}
+#fstimer.phase-break .fst-btn.primary{background:rgba(134,239,172,.16);border-color:rgba(134,239,172,.45);color:#86efac}
+.fst-btn.close{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#cbd5e1}
 .fst-btn.close:active{background:rgba(217,101,112,.22);border-color:rgba(217,101,112,.5);color:#ffb3ba}
-#fstimer.ui-hidden #fst-top{opacity:0;transform:translateY(-12px);pointer-events:none}
-#fstimer.ui-hidden #fst-bar{opacity:0;transform:translateY(14px);pointer-events:none}
-#fstimer.ui-hidden #fst-sub{opacity:0;pointer-events:none}
 @media (orientation: landscape){
- #fstimer{padding:calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 28px) calc(env(safe-area-inset-bottom) + 12px) calc(env(safe-area-inset-left) + 28px)}
- #fst-top{gap:6px;width:min(680px,82vw)}
- #fst-phase-pill{padding:4px 12px;font-size:12.5px}
- #fst-digits{font-size:clamp(5rem,min(28vw,56dvh),18rem)}
- #fst-digits.has-hours{font-size:clamp(3.6rem,min(20vw,44dvh),13rem)}
- #fstimer.ui-hidden #fst-digits{font-size:clamp(5.5rem,min(31vw,68dvh),20rem)}
- #fstimer.ui-hidden #fst-digits.has-hours{font-size:clamp(4rem,min(22vw,52dvh),14.5rem)}
- #fst-sub{display:none}
- .fst-btn{height:42px;padding:0 18px;font-size:13.5px}
- .fst-btn.close{width:42px;padding:0}
+ #fstimer{padding:calc(env(safe-area-inset-top) + 6px) calc(env(safe-area-inset-right) + 20px) calc(env(safe-area-inset-bottom) + 6px) calc(env(safe-area-inset-left) + 20px)}
+ #fst-digits{font-size:clamp(5rem,min(31vw,76dvh),28rem)}
+ #fst-digits.has-hours{font-size:clamp(3.6rem,min(21vw,60dvh),20rem)}
+ #fst-bar{bottom:max(calc(env(safe-area-inset-bottom) + 14px),4dvh)}
+ .fst-btn{height:40px;padding:0 20px;font-size:13.5px}
 }
 </style>
 </head>
@@ -822,18 +802,10 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
  </div>
 </div>
 <div id="fstimer" role="dialog" aria-modal="true" aria-label="Tam Ekran Sayaç" aria-hidden="true">
- <div id="fst-top">
-  <div id="fst-phase-pill"><i id="fst-dot"></i><span id="fst-phase">Odaklanma</span></div>
-  <div id="fst-prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fst-prog-fill"></div></div>
- </div>
- <div id="fst-mid">
-  <div id="fst-digits">25:00</div>
-  <div id="fst-sub">Kontrolleri gizlemek için ekrana dokun</div>
- </div>
- <div id="fst-bar">
-  <button class="fst-btn primary" id="fst-toggle" type="button" aria-label="Başlat veya Duraklat"></button>
-  <button class="fst-btn" id="fst-reset" type="button" aria-label="Sayacı sıfırla"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Sıfırla</span></button>
-  <button class="fst-btn close" id="fst-close" type="button" aria-label="Tam ekrandan çık"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ <div id="fst-digits">00:00</div>
+ <div id="fst-bar" aria-hidden="true">
+  <button class="fst-btn primary" id="fst-toggle" type="button" aria-label="Duraklat veya Devam">Duraklat</button>
+  <button class="fst-btn close" id="fst-close" type="button" aria-label="Çık">Çık</button>
  </div>
 </div>
 <div id="msgscrim"></div>
@@ -1363,9 +1335,10 @@ async function sendNotif(title,body,force){
   }catch(e){}
 }
 /* ---------- Durum hapı ve zamanlayıcı ---------- */
-let fsTimerOpen=false,fsControlsHidden=false,fsWakeLock=null,fsEnteredNative=false,lastPomoTapAt=0,lastFsOpenByTouchAt=0;
-const FST_PLAY_HTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="currentColor" stroke="none"/></svg><span>Başlat</span>';
-const FST_PAUSE_HTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/></svg><span>Duraklat</span>';
+let fsTimerOpen=false,fsAutoOpened=false,fsUserDismissedLand=false,fsControlsTimer=null,fsWakeLock=null,fsEnteredNative=false,lastPomoTapAt=0,lastFsOpenByTouchAt=0;
+const landscapeMQ=window.matchMedia?window.matchMedia('(orientation: landscape)'):null;
+const isLandscapeView=()=>landscapeMQ?landscapeMQ.matches:(window.innerWidth>window.innerHeight);
+let lastIsLandscape=isLandscapeView();
 function parseTimerLabelMs(label){
   const s=String(label||'');
   const h=s.match(/(\d+)\s*(?:sa|saat)\b/i);
@@ -1375,6 +1348,84 @@ function parseTimerLabelMs(label){
   const sec=s.match(/(\d+)\s*(?:sn|saniye)\b/i);
   if(sec)return Math.max(1000,+sec[1]*1e3);
   return 0;
+}
+function inferTimerMeta(t){
+  if(!t)return{phase:'idle',focusMin:0,breakMin:0};
+  const lbl=String(t.label||'');
+  const isBreak=/mola/i.test(lbl);
+  const phase=t.phase||(isBreak?'break':(/ders|odak|pomodoro/i.test(lbl)?'focus':'timer'));
+  let focusMin=Number(t.focusMin)||0;
+  let breakMin=Number(t.breakMin)||0;
+  if(!focusMin&&!isBreak){
+    const totalMs=Math.max(0,+t.total||parseTimerLabelMs(lbl)||0);
+    if(totalMs>0)focusMin=Math.round(totalMs/6e4);
+  }
+  if(!breakMin){
+    if(isBreak){
+      const totalMs=Math.max(0,+t.total||parseTimerLabelMs(lbl)||0);
+      if(totalMs>0)breakMin=Math.round(totalMs/6e4);
+    }else if(t.next&&/mola/i.test(String(t.next.label||''))&&+t.next.ms>0){
+      breakMin=Math.round(+t.next.ms/6e4);
+    }
+  }
+  return{phase,focusMin,breakMin};
+}
+function buildWidgetTimerPayload(){
+  const now=Date.now();
+  if(!T){
+    return{
+      running:false,
+      paused:false,
+      phase:'idle',
+      label:'',
+      endTime:0,
+      remainingMs:0,
+      totalMs:0,
+      focusMin:0,
+      breakMin:0,
+      updatedAt:now
+    };
+  }
+  const running=!T.paused;
+  const remainingMs=Math.max(0,running?(T.end-now):(+T.rem||0));
+  const totalMs=Math.max(1000,+T.total>0?+T.total:Math.max(remainingMs,parseTimerLabelMs(T.label)||25*6e4));
+  const endTime=running?Math.max(now,Number(T.end)||0):0;
+  const meta=inferTimerMeta(T);
+  return{
+    running,
+    paused:!!T.paused,
+    phase:meta.phase,
+    label:String(T.label||'Zamanlayıcı'),
+    endTime,
+    remainingMs,
+    totalMs,
+    focusMin:meta.focusMin,
+    breakMin:meta.breakMin,
+    updatedAt:now
+  };
+}
+function syncTimerWidget(){
+  const payload=buildWidgetTimerPayload();
+  if(T){
+    T={
+      ...T,
+      running:payload.running,
+      phase:payload.phase,
+      endTime:payload.endTime,
+      remainingMs:payload.remainingMs,
+      focusMin:payload.focusMin,
+      breakMin:payload.breakMin
+    };
+    wr('timer',T);
+  }else{
+    wr('timer',null);
+  }
+  try{
+    if(typeof window.OzayBridge?.updateWidgetData==='function'){
+      window.OzayBridge.updateWidgetData(JSON.stringify(payload));
+    }
+  }catch(e){}
+  return payload;
 }
 function getTimerSnapshot(){
   if(!T){
@@ -1406,6 +1457,20 @@ function getTimerSnapshot(){
   }
   return{active:true,running:!paused,paused,remMs,totalMs,progress,phaseKind,phaseTitle,inlinePhase};
 }
+function hideFsControls(){
+  if(fsControlsTimer){clearTimeout(fsControlsTimer);fsControlsTimer=null}
+  const ov=$('#fstimer'),bar=$('#fst-bar');
+  if(ov)ov.classList.remove('show-ui');
+  if(bar)bar.setAttribute('aria-hidden','true');
+}
+function showFsControlsTemporarily(){
+  const ov=$('#fstimer'),bar=$('#fst-bar');
+  if(!ov)return;
+  ov.classList.add('show-ui');
+  if(bar)bar.setAttribute('aria-hidden','false');
+  if(fsControlsTimer)clearTimeout(fsControlsTimer);
+  fsControlsTimer=setTimeout(hideFsControls,3000);
+}
 function renderTimerViews(){
   const snap=getTimerSnapshot();
   const text=fmt(snap.remMs);
@@ -1419,21 +1484,18 @@ function renderTimerViews(){
   }
   const ov=$('#fstimer');
   if(!ov)return;
-  const dEl=$('#fst-digits'),phEl=$('#fst-phase'),pfEl=$('#fst-prog-fill'),pbEl=$('#fst-prog'),tgEl=$('#fst-toggle');
+  const dEl=$('#fst-digits'),tgEl=$('#fst-toggle');
   if(dEl){
     dEl.textContent=text;
     dEl.classList.toggle('has-hours',text.length>5);
   }
-  if(phEl)phEl.textContent=snap.phaseTitle;
-  if(pfEl)pfEl.style.width=snap.progress.toFixed(1)+'%';
-  if(pbEl)pbEl.setAttribute('aria-valuenow',String(Math.round(snap.progress)));
   ov.classList.toggle('phase-break',snap.phaseKind==='break');
   ov.classList.toggle('phase-paused',snap.paused);
   ov.classList.toggle('phase-idle',!snap.active);
   if(tgEl){
-    const wantHtml=snap.running?FST_PAUSE_HTML:FST_PLAY_HTML;
-    if(tgEl.innerHTML!==wantHtml)tgEl.innerHTML=wantHtml;
-    tgEl.setAttribute('aria-label',snap.running?'Duraklat':'Başlat');
+    const wantTxt=snap.running?'Duraklat':'Devam';
+    if(tgEl.textContent!==wantTxt)tgEl.textContent=wantTxt;
+    tgEl.setAttribute('aria-label',wantTxt);
   }
 }
 function pill(){
@@ -1495,46 +1557,86 @@ function exitBrowserFullscreen(){
     }
   }catch(e){}
 }
-function openFsTimer(){
+function openFsTimer(isAuto){
   const ov=$('#fstimer');
   if(!ov)return;
   fsTimerOpen=true;
-  fsControlsHidden=false;
+  fsAutoOpened=!!isAuto;
   fsEnteredNative=false;
+  hideFsControls();
   ov.classList.add('open');
-  ov.classList.remove('ui-hidden');
   ov.setAttribute('aria-hidden','false');
   renderTimerViews();
   pushBackGuard(1);
   requestBrowserFullscreen();
   syncFsWakeLock();
 }
-function closeFsTimer(skipExitFs){
+function closeFsTimer(skipExitFs,fromOrientation){
   if(!fsTimerOpen)return;
+  if(!fromOrientation&&isLandscapeView()&&T)fsUserDismissedLand=true;
   fsTimerOpen=false;
-  fsControlsHidden=false;
+  fsAutoOpened=false;
   fsEnteredNative=false;
+  hideFsControls();
   const ov=$('#fstimer');
   if(ov){
-    ov.classList.remove('open','ui-hidden');
+    ov.classList.remove('open');
     ov.setAttribute('aria-hidden','true');
   }
   syncFsWakeLock();
   if(!skipExitFs)exitBrowserFullscreen();
 }
+function maybeAutoOpenFsTimer(){
+  if(!T||T.paused||fsTimerOpen||fsUserDismissedLand)return;
+  if(isLandscapeView()&&!document.body?.classList?.contains('is-pc')){
+    openFsTimer(true);
+  }
+}
+function handleTimerOrientation(){
+  const land=isLandscapeView();
+  const turnedToLand=!lastIsLandscape&&land;
+  lastIsLandscape=land;
+  if(!land){
+    fsUserDismissedLand=false;
+    if(fsTimerOpen&&fsAutoOpened)closeFsTimer(false,true);
+    return;
+  }
+  if(T&&!T.paused&&!fsTimerOpen&&!fsUserDismissedLand){
+    if(turnedToLand||!document.body?.classList?.contains('is-pc')){
+      openFsTimer(true);
+    }
+  }
+}
+if(landscapeMQ){
+  if(typeof landscapeMQ.addEventListener==='function')landscapeMQ.addEventListener('change',handleTimerOrientation);
+  else if(typeof landscapeMQ.addListener==='function')landscapeMQ.addListener(handleTimerOrientation);
+}
+window.addEventListener('orientationchange',()=>{handleTimerOrientation();setTimeout(handleTimerOrientation,80)});
+window.addEventListener('resize',handleTimerOrientation);
 function onFsChange(){
   const active=!!(document.fullscreenElement||document.webkitFullscreenElement);
   if(active&&fsTimerOpen){fsEnteredNative=true}
-  else if(!active&&fsTimerOpen&&fsEnteredNative){closeFsTimer(true)}
+  else if(!active&&fsTimerOpen&&fsEnteredNative){closeFsTimer(true,false)}
 }
 document.addEventListener('fullscreenchange',onFsChange);
 document.addEventListener('webkitfullscreenchange',onFsChange);
-function start(ms,label,next){
+function start(ms,label,next,meta){
   const dur=Math.max(1000,+ms||1500000);
-  T={end:Date.now()+dur,total:dur,label,next:next||null,paused:false,rem:dur};
-  wr('timer',T);pill();syncFsWakeLock();
+  const now=Date.now();
+  const m=meta||{};
+  const isBreak=/mola/i.test(String(label||''));
+  const phase=m.phase||(isBreak?'break':(/ders|odak|pomodoro/i.test(String(label||''))?'focus':'timer'));
+  const focusMin=m.focusMin!=null?Math.max(0,+m.focusMin||0):(isBreak?0:Math.round(dur/6e4));
+  const breakMin=m.breakMin!=null?Math.max(0,+m.breakMin||0):(isBreak?Math.round(dur/6e4):(next&&/mola/i.test(String(next.label||''))?Math.round((+next.ms||0)/6e4):0));
+  fsUserDismissedLand=false;
+  T={end:now+dur,total:dur,label,next:next||null,paused:false,rem:dur,phase,focusMin,breakMin};
+  syncTimerWidget();pill();syncFsWakeLock();maybeAutoOpenFsTimer();
 }
-function stop(){T=null;wr('timer',null);pill();syncFsWakeLock()}
+function stop(){
+  T=null;fsUserDismissedLand=false;
+  syncTimerWidget();pill();syncFsWakeLock();
+  if(fsTimerOpen&&fsAutoOpened)closeFsTimer(false,true);
+}
 function togglePauseTimer(){
   if(!T){runAction({type:'pomodoro',work:25,break:5});return}
   if(T.paused){
@@ -1544,25 +1646,26 @@ function togglePauseTimer(){
     const rem=Math.max(0,T.end-Date.now());
     T={...T,paused:true,rem,end:Date.now()+rem};
   }
-  wr('timer',T);pill();syncFsWakeLock();
+  syncTimerWidget();pill();syncFsWakeLock();
 }
 function resetTimer(){
-  if(!T){pill();syncFsWakeLock();return}
+  if(!T){syncTimerWidget();pill();syncFsWakeLock();return}
   const dur=Math.max(1000,+T.total>0?+T.total:(parseTimerLabelMs(T.label)||25*6e4));
   T={...T,total:dur,paused:true,rem:dur,end:Date.now()+dur};
-  wr('timer',T);pill();syncFsWakeLock();
+  syncTimerWidget();pill();syncFsWakeLock();
 }
 function beep(){try{const c=new AudioContext(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.setValueAtTime(.25,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+1);o.start();o.stop(c.currentTime+1)}catch(e){}}
 function finish(){
   const x=T;
   if(!x)return;
-  stop();beep();navigator.vibrate&&navigator.vibrate([300,100,300]);
+  beep();navigator.vibrate&&navigator.vibrate([300,100,300]);
   if(x.next){
     const msg=`${x.label} bitti. Sıra: ${x.next.label}.`;
     reply(msg);sendNotif('Özay · Zamanlayıcı',msg);
-    start(x.next.ms,x.next.label);
+    start(x.next.ms,x.next.label,null,{phase:'break',focusMin:x.focusMin||0,breakMin:x.breakMin||Math.round((+x.next.ms||0)/6e4)});
   }else{
     const msg=`${x.label} süresi doldu!`;
+    stop();
     reply(msg);sendNotif('Özay · Zamanlayıcı',msg);
   }
 }
@@ -2511,13 +2614,13 @@ function runAction(act){
   if(!act||!act.type)return null;
   if(act.type==='pomodoro'){
     const w=Math.max(1,Math.min(180,+act.work||25)),b=Math.max(1,Math.min(60,+act.break||5));
-    start(w*6e4,`Ders (${w} dk)`,{ms:b*6e4,label:`Mola (${b} dk)`});
+    start(w*6e4,`Ders (${w} dk)`,{ms:b*6e4,label:`Mola (${b} dk)`},{phase:'focus',focusMin:w,breakMin:b});
     toast(`Pomodoro: ${w} dk ders / ${b} dk mola`);
     return null;
   }
   if(act.type==='timer'){
     const ms=act.seconds?+act.seconds*1e3:(+act.minutes||1)*6e4;
-    if(ms>0){start(ms,act.label||'Zamanlayıcı');toast('Zamanlayıcı başlatıldı')}
+    if(ms>0){start(ms,act.label||'Zamanlayıcı',null,{phase:'timer',focusMin:Math.round(ms/6e4),breakMin:0});toast('Zamanlayıcı başlatıldı')}
     return null;
   }
   if(act.type==='stop_timer'){stop();toast('Zamanlayıcı durduruldu');return null}
@@ -4054,37 +4157,36 @@ const sendQ=()=>{if(chatVoice&&chatVoice.active)chatVoice.stop(true);const v=$('
 $('#qi').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;if(document.body.classList.contains('is-pc')){if(!e.shiftKey){e.preventDefault();if($('#qi').value.trim()||pendingAtt)sendQ()}}else if(e.ctrlKey||e.metaKey){e.preventDefault();if($('#qi').value.trim()||pendingAtt)sendQ()}});
 on('pomo',()=>{runAction({type:'pomodoro',work:25,break:5})});
 on('pstop',stop);
-on('pfs',openFsTimer);
-on('fst-toggle',e=>{e.stopPropagation();togglePauseTimer()});
-on('fst-reset',e=>{e.stopPropagation();resetTimer()});
-on('fst-close',e=>{e.stopPropagation();closeFsTimer()});
+on('pfs',()=>openFsTimer(false));
+on('fst-toggle',e=>{e.stopPropagation();togglePauseTimer();showFsControlsTemporarily()});
+on('fst-close',e=>{e.stopPropagation();closeFsTimer(false,false)});
 $('#pomo-time')?.addEventListener('touchend',e=>{
   const now=Date.now();
   if(now-lastPomoTapAt<340){
     lastPomoTapAt=0;
     lastFsOpenByTouchAt=now;
     e.preventDefault();
-    openFsTimer();
+    openFsTimer(false);
   }else{
     lastPomoTapAt=now;
   }
 },{passive:false});
 $('#pomo-time')?.addEventListener('dblclick',()=>{
   if(Date.now()-lastFsOpenByTouchAt<500)return;
-  openFsTimer();
+  openFsTimer(false);
 });
 $('#pomo-time')?.addEventListener('keydown',e=>{
-  if(e.key==='Enter'||e.key===' '){e.preventDefault();openFsTimer()}
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();openFsTimer(false)}
 });
 $('#fstimer')?.addEventListener('click',e=>{
   if(e.target.closest('button'))return;
-  fsControlsHidden=!fsControlsHidden;
-  $('#fstimer').classList.toggle('ui-hidden',fsControlsHidden);
+  if($('#fstimer').classList.contains('show-ui'))hideFsControls();
+  else showFsControlsTemporarily();
 });
 addEventListener('keydown',e=>{
   if(!fsTimerOpen)return;
-  if(e.key==='Escape'){closeFsTimer()}
-  else if(e.key===' '||e.code==='Space'){e.preventDefault();togglePauseTimer()}
+  if(e.key==='Escape'){closeFsTimer(false,false)}
+  else if(e.key===' '||e.code==='Space'){e.preventDefault();togglePauseTimer();showFsControlsTemporarily()}
 });
 on('na',()=>{const t=$('#ni').value.trim();if(!t)return;S.notes.unshift({id:nextId(),ders:sel==='Hepsi'?'Diğer':sel,tip:$('#nt').value,text:t});$('#ni').value='';save()});
 on('ia',()=>{const n=$('#in').value.trim();if(!n)return;const g=cap($('#ig').value.trim())||(isel!=='Hepsi'?isel:'Genel');S.items.push({id:nextId(),name:n,price:+$('#ip').value||0,group:g,done:false});$('#in').value=$('#ip').value='';save()});
@@ -4340,7 +4442,7 @@ async function setWake(v){
   }else{wrec&&wrec.stop();lock&&lock.release().catch(()=>{});lock=null}
   pill();
 }
-$('#pill').addEventListener('click',()=>setWake(!wake));
+$('#pill').addEventListener('click',()=>{if(T){openFsTimer(false);return}setWake(!wake)});
 $('#wk').addEventListener('change',e=>setWake(e.target.checked));
 document.addEventListener('visibilitychange',async()=>{
   if(document.visibilityState==='visible'&&wake){try{lock=await navigator.wakeLock.request('screen')}catch(e){}wakeLoop()}
@@ -4389,6 +4491,7 @@ function syncPcMode(){
 }
 syncPcMode();
 addEventListener('resize',syncPcMode);
+if(T){syncTimerWidget();maybeAutoOpenFsTimer()}
 checkHashAutoLogin();
 addEventListener('hashchange',checkHashAutoLogin);
 if(!(S.cfg.key||'').trim()&&!rd('authSkip',0))openAuthModal();
