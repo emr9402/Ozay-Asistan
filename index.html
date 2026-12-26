@@ -478,6 +478,59 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
 .oa-acc[open] .oa-acc-sum{color:var(--t);border-bottom:1px solid var(--b)}
 .oa-acc[open] .oa-acc-sum svg{transform:rotate(180deg)}
 .oa-acc-body{padding:12px;display:grid;gap:10px}
+/* Pomodoro inline card & OLED Fullscreen Timer */
+#pomo-card{display:grid;gap:10px;margin:0 0 10px}
+#pomo-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+#pomo-phase{font-size:12.5px;font-weight:600;color:var(--m);letter-spacing:.02em}
+#pomo-phase.focus{color:var(--a)}
+#pomo-phase.brk{color:#86efac}
+#pomo-phase.paused{color:#fcd34d}
+#pomo-time{font-size:32px;font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--t);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;cursor:pointer;user-select:none;-webkit-user-select:none;padding:2px 6px;border-radius:10px;transition:background .16s}
+#pomo-time:active{background:rgba(255,255,255,.08)}
+#pomo-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0}
+#pomo-acts .b{padding:9px 13px;font-size:13.5px}
+#pfs{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+#pfs svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#fstimer{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;background:#000;color:#fff;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 18px) calc(env(safe-area-inset-right) + 20px) calc(env(safe-area-inset-bottom) + 22px) calc(env(safe-area-inset-left) + 20px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s ease,visibility .24s ease;user-select:none;-webkit-user-select:none;touch-action:manipulation;overflow:hidden}
+#fstimer.open{opacity:1;visibility:visible;pointer-events:auto}
+#fst-top{width:min(560px,100%);display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity .22s ease,transform .22s ease}
+#fst-phase-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:13.5px;font-weight:600;color:#e8f6ff;letter-spacing:.02em}
+#fst-dot{width:8px;height:8px;border-radius:50%;background:var(--a);box-shadow:0 0 10px var(--a);flex:none}
+#fstimer.phase-break #fst-dot{background:#86efac;box-shadow:0 0 10px #86efac}
+#fstimer.phase-paused #fst-dot{background:#fcd34d;box-shadow:0 0 8px rgba(252,211,77,.7);animation:none}
+#fstimer.phase-idle #fst-dot{background:var(--m);box-shadow:none}
+#fst-prog{width:100%;height:3px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+#fst-prog-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#58beee,#90dcff);transition:width .35s linear,background .3s ease}
+#fstimer.phase-break #fst-prog-fill{background:linear-gradient(90deg,#4ade80,#86efac)}
+#fstimer.phase-paused #fst-prog-fill{background:linear-gradient(90deg,#f59e0b,#fcd34d)}
+#fst-mid{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#fst-digits{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;font-weight:600;line-height:.94;letter-spacing:-.04em;color:#fff;text-align:center;white-space:nowrap;font-size:clamp(4.2rem,24vw,10.5rem);transition:font-size .2s ease,opacity .2s ease}
+#fst-digits.has-hours{font-size:clamp(3rem,16vw,7.5rem)}
+#fstimer.phase-paused #fst-digits{opacity:.78}
+#fst-sub{font-size:12.5px;color:rgba(255,255,255,.36);letter-spacing:.01em;transition:opacity .22s ease}
+#fst-bar{display:flex;align-items:center;justify-content:center;gap:12px;transition:opacity .22s ease,transform .22s ease}
+.fst-btn{height:48px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#f3f7fa;font:600 14.5px/1 inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:transform .14s ease,background .18s ease,border-color .18s ease}
+.fst-btn:active{transform:scale(.95)}
+.fst-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.fst-btn.primary{background:rgba(144,220,255,.18);border-color:rgba(144,220,255,.5);color:#90dcff}
+#fstimer.phase-break .fst-btn.primary{background:rgba(134,239,172,.18);border-color:rgba(134,239,172,.48);color:#86efac}
+.fst-btn.close{width:48px;padding:0;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#cbd5e1}
+.fst-btn.close:active{background:rgba(217,101,112,.22);border-color:rgba(217,101,112,.5);color:#ffb3ba}
+#fstimer.ui-hidden #fst-top{opacity:0;transform:translateY(-12px);pointer-events:none}
+#fstimer.ui-hidden #fst-bar{opacity:0;transform:translateY(14px);pointer-events:none}
+#fstimer.ui-hidden #fst-sub{opacity:0;pointer-events:none}
+@media (orientation: landscape){
+ #fstimer{padding:calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 28px) calc(env(safe-area-inset-bottom) + 12px) calc(env(safe-area-inset-left) + 28px)}
+ #fst-top{gap:6px;width:min(680px,82vw)}
+ #fst-phase-pill{padding:4px 12px;font-size:12.5px}
+ #fst-digits{font-size:clamp(5rem,min(28vw,56dvh),18rem)}
+ #fst-digits.has-hours{font-size:clamp(3.6rem,min(20vw,44dvh),13rem)}
+ #fstimer.ui-hidden #fst-digits{font-size:clamp(5.5rem,min(31vw,68dvh),20rem)}
+ #fstimer.ui-hidden #fst-digits.has-hours{font-size:clamp(4rem,min(22vw,52dvh),14.5rem)}
+ #fst-sub{display:none}
+ .fst-btn{height:42px;padding:0 18px;font-size:13.5px}
+ .fst-btn.close{width:42px;padding:0}
+}
 </style>
 </head>
 <body>
@@ -514,7 +567,17 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
 <main id="pages">
 <section class="v on"><div id="chat"></div></section>
 <section class="v">
- <div class="c row" style="margin:0 0 8px"><button class="b" id="pomo">Pomodoro 25/5</button><button class="b g" id="pstop">Durdur</button></div>
+ <div class="c" id="pomo-card">
+  <div id="pomo-hd">
+   <span id="pomo-phase">Odaklanma · Hazır</span>
+   <span id="pomo-time" role="button" tabindex="0" title="Tam ekran için çift dokun" aria-label="Pomodoro süresi, tam ekran için çift dokun">25:00</span>
+  </div>
+  <div id="pomo-acts">
+   <button class="b" id="pomo" type="button">Pomodoro 25/5</button>
+   <button class="b g" id="pstop" type="button">Durdur</button>
+   <button class="b g" id="pfs" type="button" aria-label="Tam Ekran Sayaç"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg><span>Tam Ekran</span></button>
+  </div>
+ </div>
  <div id="chips" class="chips"></div>
  <div class="row"><input id="ni" type="text" placeholder="Not, ödev veya özet…" autocomplete="off" data-lpignore="true" data-1p-ignore="true"><select id="nt" aria-label="Kayıt Türü" style="flex:none;width:88px"><option>Not</option><option>Ödev</option><option>Özet</option></select><button class="b" id="na">Ekle</button></div>
  <div id="notes"></div>
@@ -756,6 +819,21 @@ body.is-pc .pc-only-row{display:flex;gap:8px}
   <button class="vm-b" id="vm-flip" type="button" aria-label="Kamerayı çevir"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
   <button class="vm-b main" id="vm-toggle" type="button" aria-label="Dinle / Duraklat"><svg viewBox="0 0 24 24"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4zm6-4a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-3.1A8 8 0 0 0 20 11z"/></svg></button>
   <button class="vm-b end" id="vm-close" type="button" aria-label="Sesli modu kapat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ </div>
+</div>
+<div id="fstimer" role="dialog" aria-modal="true" aria-label="Tam Ekran Sayaç" aria-hidden="true">
+ <div id="fst-top">
+  <div id="fst-phase-pill"><i id="fst-dot"></i><span id="fst-phase">Odaklanma</span></div>
+  <div id="fst-prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fst-prog-fill"></div></div>
+ </div>
+ <div id="fst-mid">
+  <div id="fst-digits">25:00</div>
+  <div id="fst-sub">Kontrolleri gizlemek için ekrana dokun</div>
+ </div>
+ <div id="fst-bar">
+  <button class="fst-btn primary" id="fst-toggle" type="button" aria-label="Başlat veya Duraklat"></button>
+  <button class="fst-btn" id="fst-reset" type="button" aria-label="Sayacı sıfırla"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Sıfırla</span></button>
+  <button class="fst-btn close" id="fst-close" type="button" aria-label="Tam ekrandan çık"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
  </div>
 </div>
 <div id="msgscrim"></div>
@@ -1285,23 +1363,200 @@ async function sendNotif(title,body,force){
   }catch(e){}
 }
 /* ---------- Durum hapı ve zamanlayıcı ---------- */
+let fsTimerOpen=false,fsControlsHidden=false,fsWakeLock=null,fsEnteredNative=false,lastPomoTapAt=0,lastFsOpenByTouchAt=0;
+const FST_PLAY_HTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="currentColor" stroke="none"/></svg><span>Başlat</span>';
+const FST_PAUSE_HTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/></svg><span>Duraklat</span>';
+function parseTimerLabelMs(label){
+  const s=String(label||'');
+  const h=s.match(/(\d+)\s*(?:sa|saat)\b/i);
+  if(h)return Math.max(1000,+h[1]*36e5);
+  const m=s.match(/(\d+)\s*(?:dk|dakika)\b/i);
+  if(m)return Math.max(1000,+m[1]*6e4);
+  const sec=s.match(/(\d+)\s*(?:sn|saniye)\b/i);
+  if(sec)return Math.max(1000,+sec[1]*1e3);
+  return 0;
+}
+function getTimerSnapshot(){
+  if(!T){
+    return{
+      active:false,running:false,paused:false,
+      remMs:25*6e4,totalMs:25*6e4,progress:0,
+      phaseKind:'idle',phaseTitle:'Odaklanma',inlinePhase:'Odaklanma · Hazır'
+    };
+  }
+  const paused=!!T.paused;
+  const remMs=Math.max(0,paused?(+T.rem||0):(T.end-Date.now()));
+  const fallbackTotal=parseTimerLabelMs(T.label)||25*6e4;
+  const totalMs=Math.max(1000,+T.total>0?+T.total:Math.max(remMs,fallbackTotal));
+  const progress=Math.max(0,Math.min(100,((totalMs-remMs)/totalMs)*100));
+  const lbl=String(T.label||'Zamanlayıcı');
+  let phaseKind='focus',phaseTitle='Odaklanma',inlinePhase=lbl;
+  if(/mola/i.test(lbl)){
+    phaseKind='break';
+    phaseTitle=paused?'Mola · Duraklatıldı':'Mola';
+    inlinePhase=paused?`${lbl} · Duraklatıldı`:lbl;
+  }else if(/ders|odak|pomodoro/i.test(lbl)){
+    phaseKind='focus';
+    phaseTitle=paused?'Odaklanma · Duraklatıldı':'Odaklanma';
+    inlinePhase=paused?`${lbl} · Duraklatıldı`:lbl;
+  }else{
+    phaseKind='focus';
+    phaseTitle=paused?`${lbl} · Duraklatıldı`:lbl;
+    inlinePhase=phaseTitle;
+  }
+  return{active:true,running:!paused,paused,remMs,totalMs,progress,phaseKind,phaseTitle,inlinePhase};
+}
+function renderTimerViews(){
+  const snap=getTimerSnapshot();
+  const text=fmt(snap.remMs);
+  const pTime=$('#pomo-time'),pPhase=$('#pomo-phase');
+  if(pTime)pTime.textContent=text;
+  if(pPhase){
+    pPhase.textContent=snap.inlinePhase;
+    pPhase.classList.toggle('focus',snap.active&&snap.phaseKind==='focus'&&!snap.paused);
+    pPhase.classList.toggle('brk',snap.active&&snap.phaseKind==='break'&&!snap.paused);
+    pPhase.classList.toggle('paused',snap.paused);
+  }
+  const ov=$('#fstimer');
+  if(!ov)return;
+  const dEl=$('#fst-digits'),phEl=$('#fst-phase'),pfEl=$('#fst-prog-fill'),pbEl=$('#fst-prog'),tgEl=$('#fst-toggle');
+  if(dEl){
+    dEl.textContent=text;
+    dEl.classList.toggle('has-hours',text.length>5);
+  }
+  if(phEl)phEl.textContent=snap.phaseTitle;
+  if(pfEl)pfEl.style.width=snap.progress.toFixed(1)+'%';
+  if(pbEl)pbEl.setAttribute('aria-valuenow',String(Math.round(snap.progress)));
+  ov.classList.toggle('phase-break',snap.phaseKind==='break');
+  ov.classList.toggle('phase-paused',snap.paused);
+  ov.classList.toggle('phase-idle',!snap.active);
+  if(tgEl){
+    const wantHtml=snap.running?FST_PAUSE_HTML:FST_PLAY_HTML;
+    if(tgEl.innerHTML!==wantHtml)tgEl.innerHTML=wantHtml;
+    tgEl.setAttribute('aria-label',snap.running?'Duraklat':'Başlat');
+  }
+}
 function pill(){
   const off=!navigator.onLine;
   let t=off?'Çevrimdışı':'Hazır',on=1;
   if(st)t=st;
-  else if(T)t=T.label+' '+fmt(T.end-Date.now());
+  else if(T)t=T.label+' '+fmt(T.paused?(+T.rem||0):(T.end-Date.now()))+(T.paused?' ⏸':'');
   else if(wake&&!off)t='“Hey Özay” bekleniyor';
   else on=0;
   $('#pill').classList.toggle('on',!!on);
   $('#pill').classList.toggle('off',off&&!st&&!T);
   $('#pill').classList.toggle('thk',st==='Düşünüyor…');
   $('#pt').textContent=t;
+  renderTimerViews();
 }
-function start(ms,label,next){T={end:Date.now()+ms,label,next};wr('timer',T);pill()}
-function stop(){T=null;wr('timer',null);pill()}
+function syncFsWakeLock(){
+  const need=fsTimerOpen&&!!T&&!T.paused&&document.visibilityState==='visible';
+  if(need){
+    if(!fsWakeLock&&navigator.wakeLock&&typeof navigator.wakeLock.request==='function'){
+      try{
+        const p=navigator.wakeLock.request('screen');
+        if(p&&typeof p.then==='function'){
+          p.then(sentinel=>{
+            if(!sentinel)return;
+            const stillNeed=fsTimerOpen&&!!T&&!T.paused&&document.visibilityState==='visible';
+            if(!stillNeed){try{sentinel.release().catch(()=>{})}catch(e){}return}
+            fsWakeLock=sentinel;
+            if(typeof sentinel.addEventListener==='function'){
+              sentinel.addEventListener('release',()=>{if(fsWakeLock===sentinel)fsWakeLock=null});
+            }
+          }).catch(()=>{});
+        }
+      }catch(e){}
+    }
+  }else if(fsWakeLock){
+    const s=fsWakeLock;
+    fsWakeLock=null;
+    try{s.release().catch(()=>{})}catch(e){}
+  }
+}
+function requestBrowserFullscreen(){
+  try{
+    const el=$('#fstimer')||document.documentElement;
+    if(!el||document.fullscreenElement||document.webkitFullscreenElement)return;
+    const req=el.requestFullscreen||el.webkitRequestFullscreen;
+    if(typeof req==='function'){
+      const r=req.call(el);
+      if(r&&typeof r.catch==='function')r.catch(()=>{});
+    }
+  }catch(e){}
+}
+function exitBrowserFullscreen(){
+  try{
+    if(!document.fullscreenElement&&!document.webkitFullscreenElement)return;
+    const ex=document.exitFullscreen||document.webkitExitFullscreen;
+    if(typeof ex==='function'){
+      const r=ex.call(document);
+      if(r&&typeof r.catch==='function')r.catch(()=>{});
+    }
+  }catch(e){}
+}
+function openFsTimer(){
+  const ov=$('#fstimer');
+  if(!ov)return;
+  fsTimerOpen=true;
+  fsControlsHidden=false;
+  fsEnteredNative=false;
+  ov.classList.add('open');
+  ov.classList.remove('ui-hidden');
+  ov.setAttribute('aria-hidden','false');
+  renderTimerViews();
+  pushBackGuard(1);
+  requestBrowserFullscreen();
+  syncFsWakeLock();
+}
+function closeFsTimer(skipExitFs){
+  if(!fsTimerOpen)return;
+  fsTimerOpen=false;
+  fsControlsHidden=false;
+  fsEnteredNative=false;
+  const ov=$('#fstimer');
+  if(ov){
+    ov.classList.remove('open','ui-hidden');
+    ov.setAttribute('aria-hidden','true');
+  }
+  syncFsWakeLock();
+  if(!skipExitFs)exitBrowserFullscreen();
+}
+function onFsChange(){
+  const active=!!(document.fullscreenElement||document.webkitFullscreenElement);
+  if(active&&fsTimerOpen){fsEnteredNative=true}
+  else if(!active&&fsTimerOpen&&fsEnteredNative){closeFsTimer(true)}
+}
+document.addEventListener('fullscreenchange',onFsChange);
+document.addEventListener('webkitfullscreenchange',onFsChange);
+function start(ms,label,next){
+  const dur=Math.max(1000,+ms||1500000);
+  T={end:Date.now()+dur,total:dur,label,next:next||null,paused:false,rem:dur};
+  wr('timer',T);pill();syncFsWakeLock();
+}
+function stop(){T=null;wr('timer',null);pill();syncFsWakeLock()}
+function togglePauseTimer(){
+  if(!T){runAction({type:'pomodoro',work:25,break:5});return}
+  if(T.paused){
+    const rem=Math.max(1000,+T.rem||+T.total||25*6e4);
+    T={...T,paused:false,end:Date.now()+rem,rem};
+  }else{
+    const rem=Math.max(0,T.end-Date.now());
+    T={...T,paused:true,rem,end:Date.now()+rem};
+  }
+  wr('timer',T);pill();syncFsWakeLock();
+}
+function resetTimer(){
+  if(!T){pill();syncFsWakeLock();return}
+  const dur=Math.max(1000,+T.total>0?+T.total:(parseTimerLabelMs(T.label)||25*6e4));
+  T={...T,total:dur,paused:true,rem:dur,end:Date.now()+dur};
+  wr('timer',T);pill();syncFsWakeLock();
+}
 function beep(){try{const c=new AudioContext(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.setValueAtTime(.25,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+1);o.start();o.stop(c.currentTime+1)}catch(e){}}
 function finish(){
-  const x=T;stop();beep();navigator.vibrate&&navigator.vibrate([300,100,300]);
+  const x=T;
+  if(!x)return;
+  stop();beep();navigator.vibrate&&navigator.vibrate([300,100,300]);
   if(x.next){
     const msg=`${x.label} bitti. Sıra: ${x.next.label}.`;
     reply(msg);sendNotif('Özay · Zamanlayıcı',msg);
@@ -1311,7 +1566,7 @@ function finish(){
     reply(msg);sendNotif('Özay · Zamanlayıcı',msg);
   }
 }
-setInterval(()=>{if(T&&Date.now()>=T.end)finish();pill();clock()},500);
+setInterval(()=>{if(T&&!T.paused&&Date.now()>=T.end)finish();pill();clock()},500);
 /* ---------- Dönen dairesel Özay logosu düşünme göstergesi ---------- */
 function showThinking(){
   hideThinking();
@@ -3599,7 +3854,7 @@ addEventListener('touchstart',e=>{
   swBlk=!!e.target.closest('.sw-strip,.chips,.mtbl-wrap,input,textarea,select');
 },{passive:true});
 addEventListener('touchend',e=>{
-  if(swBlk||vmodeOpen)return;
+  if(swBlk||vmodeOpen||fsTimerOpen)return;
   const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
   if(Math.abs(dx)<45||Math.abs(dy)>Math.abs(dx)*.7)return;
   if(dx>0&&tx>10){dw(1);pushBackGuard(1)}
@@ -3799,6 +4054,38 @@ const sendQ=()=>{if(chatVoice&&chatVoice.active)chatVoice.stop(true);const v=$('
 $('#qi').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;if(document.body.classList.contains('is-pc')){if(!e.shiftKey){e.preventDefault();if($('#qi').value.trim()||pendingAtt)sendQ()}}else if(e.ctrlKey||e.metaKey){e.preventDefault();if($('#qi').value.trim()||pendingAtt)sendQ()}});
 on('pomo',()=>{runAction({type:'pomodoro',work:25,break:5})});
 on('pstop',stop);
+on('pfs',openFsTimer);
+on('fst-toggle',e=>{e.stopPropagation();togglePauseTimer()});
+on('fst-reset',e=>{e.stopPropagation();resetTimer()});
+on('fst-close',e=>{e.stopPropagation();closeFsTimer()});
+$('#pomo-time')?.addEventListener('touchend',e=>{
+  const now=Date.now();
+  if(now-lastPomoTapAt<340){
+    lastPomoTapAt=0;
+    lastFsOpenByTouchAt=now;
+    e.preventDefault();
+    openFsTimer();
+  }else{
+    lastPomoTapAt=now;
+  }
+},{passive:false});
+$('#pomo-time')?.addEventListener('dblclick',()=>{
+  if(Date.now()-lastFsOpenByTouchAt<500)return;
+  openFsTimer();
+});
+$('#pomo-time')?.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();openFsTimer()}
+});
+$('#fstimer')?.addEventListener('click',e=>{
+  if(e.target.closest('button'))return;
+  fsControlsHidden=!fsControlsHidden;
+  $('#fstimer').classList.toggle('ui-hidden',fsControlsHidden);
+});
+addEventListener('keydown',e=>{
+  if(!fsTimerOpen)return;
+  if(e.key==='Escape'){closeFsTimer()}
+  else if(e.key===' '||e.code==='Space'){e.preventDefault();togglePauseTimer()}
+});
 on('na',()=>{const t=$('#ni').value.trim();if(!t)return;S.notes.unshift({id:nextId(),ders:sel==='Hepsi'?'Diğer':sel,tip:$('#nt').value,text:t});$('#ni').value='';save()});
 on('ia',()=>{const n=$('#in').value.trim();if(!n)return;const g=cap($('#ig').value.trim())||(isel!=='Hepsi'?isel:'Genel');S.items.push({id:nextId(),name:n,price:+$('#ip').value||0,group:g,done:false});$('#in').value=$('#ip').value='';save()});
 on('ta',()=>{const t=$('#ti').value.trim();if(!t)return;S.todos.push({id:nextId(),text:t,done:false});$('#ti').value='';save()});
@@ -4057,6 +4344,7 @@ $('#pill').addEventListener('click',()=>setWake(!wake));
 $('#wk').addEventListener('change',e=>setWake(e.target.checked));
 document.addEventListener('visibilitychange',async()=>{
   if(document.visibilityState==='visible'&&wake){try{lock=await navigator.wakeLock.request('screen')}catch(e){}wakeLoop()}
+  syncFsWakeLock();
 });
 /* ---------- PWA ve açılış ---------- */
 addEventListener('offline',()=>{pill();if(vmodeOpen)$('#vmode').classList.add('offline');toast('Çevrimdışı mod — yerel özellikler aktif')});
@@ -4107,6 +4395,7 @@ if(!(S.cfg.key||'').trim()&&!rd('authSkip',0))openAuthModal();
 pushBackGuard(1);
 addEventListener('popstate',()=>{
   guardArmed=0;
+  if(fsTimerOpen){closeFsTimer();pushBackGuard(1);return}
   if($('#oz-pick').classList.contains('open')){closeCustomPicker();pushBackGuard(1);return}
   if($('#cloud-pop')?.classList.contains('open')){closeCloudPop();pushBackGuard(1);return}
   if($('#ozay-info').classList.contains('open')){closeInfoModal();pushBackGuard(1);return}
