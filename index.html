@@ -2575,32 +2575,282 @@ const SITES=[['ytmusic','https://music.youtube.com/search?q=','YouTube Music'],[
 const UNIT={dakika:6e4,dk:6e4,saniye:1e3,sn:1e3,saat:36e5};
 let uidSeq=0;
 const nextId=()=>Date.now()*100+(++uidSeq%100);
-function findContact(txt){
+function findLocalContacts(txt){
   const list=S.contacts||[];
-  if(!txt||!list.length)return null;
-  const q=low(String(txt)).replace(/['’]/g,'');
-  let best=null;
+  if(!txt||!list.length)return[];
+  const q=low(String(txt)).replace(/['’]/g,'').replace(/\s+/g,' ').trim();
+  if(!q)return[];
+  const exact=[],partial=[];
   for(const c of list){
-    const n=low(c.name||'').trim();
+    const n=low(c.name||'').replace(/\s+/g,' ').trim();
     if(!n)continue;
     const stems=[n];
     if(n.length>=4)stems.push(n.slice(0,-1));
-    if(stems.some(st=>q===st||q.includes(st))){
-      if(!best||n.length>best.name.length)best=c;
+    if(q===n)exact.push(c);
+    else if(stems.some(st=>q.includes(st)||(q.length>=2&&st.includes(q)&&!q.includes(' ')))){
+      partial.push(c);
     }
   }
-  return best;
+  if(exact.length)return exact;
+  partial.sort((a,b)=>(b.name||'').length-(a.name||'').length);
+  return partial;
+}
+function findContact(txt){
+  const hits=findLocalContacts(txt);
+  return hits.length?hits[0]:null;
+}
+function normPhoneKey(p){
+  let d=String(p||'').replace(/\D/g,'');
+  if(d.startsWith('90')&&d.length>=12)d='0'+d.slice(2);
+  else if(d.length===10&&d.startsWith('5'))d='0'+d;
+  return d;
+}
+function normalizeContactList(raw){
+  if(!raw)return[];
+  let data=raw;
+  if(typeof raw==='string'){
+    try{data=JSON.parse(raw)}catch(e){return[]}
+  }
+  const arr=Array.isArray(data)?data:(data&&Array.isArray(data.contacts)?data.contacts:(data&&Array.isArray(data.results)?data.results:[]));
+  const out=[],seen=new Set();
+  for(const item of arr){
+    if(!item||typeof item!=='object')continue;
+    const name=String(item.name||item.displayName||item.fullName||'').trim();
+    const rawPhone=item.phone||item.number||item.tel||item.phoneNumber||(Array.isArray(item.phones)&&item.phones[0])||'';
+    const phone=String(typeof rawPhone==='object'?(rawPhone.number||rawPhone.value||''):rawPhone).trim();
+    if(!name&&!phone)continue;
+    const key=low(name)+'|'+normPhoneKey(phone);
+    if(seen.has(key))continue;
+    seen.add(key);
+    out.push({name:name||phone,phone});
+  }
+  return out;
+}
+function hasAndroidContacts(){
+  return typeof window!=='undefined'&&typeof window.OzayBridge?.searchContacts==='function';
+}
+function contactSearchCandidates(rawQuery){
+  const clean=String(rawQuery||'')
+    .replace(/['’](?:nın|nin|nun|nün|ın|in|un|ün|yi|yı|yu|yü|ye|ya|i|ı|u|ü|e|a)\b/ig,'')
+    .replace(/[?!.,:;"'“”()]+/g,' ')
+    .replace(/\s+/g,' ')
+    .trim();
+  if(!clean)return[];
+  const out=[clean];
+  const push=v=>{
+    v=String(v||'').replace(/\s+/g,' ').trim();
+    if(v.length>=2&&!out.some(x=>low(x)===low(v)))out.push(v);
+  };
+  const words=clean.split(' ');
+  const last=words[words.length-1];
+  const prefix=words.slice(0,-1).join(' ');
+  if(last.length>=4){
+    const gen=last.replace(/(?:nın|nin|nun|nün|ın|in|un|ün)$/i,'');
+    if(gen!==last&&gen.length>=2)push((prefix?prefix+' ':'')+gen);
+    const short=last.replace(/(?:yi|yı|yu|yü|ye|ya|i|ı|u|ü|e|a)$/i,'');
+    if(short!==last&&short.length>=2)push((prefix?prefix+' ':'')+short);
+  }
+  return out;
+}
+function dedupeContacts(list){
+  const out=[],seen=new Set();
+  for(const c of (list||[])){
+    if(!c)continue;
+    const name=String(c.name||'').trim();
+    const phone=String(c.phone||'').trim();
+    if(!name&&!phone)continue;
+    const k=low(name)+'|'+normPhoneKey(phone);
+    if(seen.has(k))continue;
+    seen.add(k);
+    out.push({name:name||phone,phone});
+  }
+  return out;
+}
+async function resolveContactMatches(rawQuery){
+  const cands=contactSearchCandidates(rawQuery);
+  if(!cands.length)return{source:'none',query:'',matches:[]};
+  // 1) Check manual localStorage contacts first
+  for(const q of cands){
+    const loc=dedupeContacts(findLocalContacts(q));
+    if(loc.length)return{source:'local',query:q,matches:loc};
+  }
+  // 2) Fallback to Android phone contacts via OzayBridge.searchContacts
+  if(hasAndroidContacts()){
+    for(const q of cands){
+      try{
+        const raw=await Promise.resolve(window.OzayBridge.searchContacts(q));
+        const list=normalizeContactList(raw);
+        if(list.length){
+          const qLow=low(q);
+          const exact=list.filter(c=>low(c.name)===qLow);
+          return{source:'android',query:q,matches:exact.length?exact:list};
+        }
+      }catch(e){}
+    }
+  }
+  return{source:'none',query:cands[0],matches:[]};
+}
+function contactActionUrl(kind,phone,text){
+  const tx=encodeURIComponent(String(text||'').trim());
+  if(kind==='whatsapp'){
+    let ph=String(phone||'').replace(/[^0-9+]/g,'').replace(/^\+/,'');
+    if(ph.length===11&&ph.startsWith('0'))ph='90'+ph.slice(1);
+    else if(ph.length===10&&ph.startsWith('5'))ph='90'+ph;
+    return `https://wa.me/${ph}${tx?'?text='+tx:''}`;
+  }
+  if(kind==='sms'){
+    const ph=String(phone||'').replace(/[^0-9+]/g,'');
+    return `sms:${ph}${tx?'?body='+tx:''}`;
+  }
+  const ph=String(phone||'').replace(/[^0-9+*#]/g,'');
+  return 'tel:'+ph;
+}
+function formatMultiContactReply(matches,kind,queryLabel,text){
+  const top=matches.slice(0,5);
+  const lines=top.map((c,i)=>`${i+1}. **${c.name}** — ${c.phone||'numara yok'}`).join('\n');
+  const kindLbl=kind==='whatsapp'?'WhatsApp mesajı göndermek':(kind==='sms'?'SMS göndermek':(kind==='call'?'aramak':'numarasını görmek'));
+  const chips=top.filter(c=>c.phone).map(c=>({
+    label:`${c.name} · ${c.phone}`,
+    url:contactActionUrl(kind==='lookup'?'call':kind,c.phone,text)
+  }));
+  return{
+    text:`Rehberde **${queryLabel}** ile eşleşen birden fazla kişi buldum. Hangisini ${kindLbl} istiyorsun?\n\n${lines}`,
+    chips:chips.length?chips:null
+  };
 }
 function stripContactName(msg,name){
   if(!msg||!name)return msg;
-  const stem=low(name).trim();
-  const base=stem.length>=4?stem.slice(0,-1):stem;
+  const parts=low(name).trim().split(/\s+/).filter(Boolean);
+  const stems=parts.map(st=>({st,base:st.length>=4?st.slice(0,-1):st}));
   const words=msg.split(/\s+/);
   const out=words.filter(w=>{
     const lw=low(w).replace(/[^a-zçğıöşü]/g,'');
-    return !(lw===stem||(base.length>=3&&lw.startsWith(base)&&lw.length<=stem.length+4));
+    return !stems.some(({st,base})=>lw===st||(base.length>=3&&lw.startsWith(base)&&lw.length<=st.length+4));
   });
   return out.join(' ').trim();
+}
+function extractLeadingRecipient(cleaned){
+  const s=String(cleaned||'').trim();
+  if(!s)return{who:'',msg:''};
+  const m=s.match(/^([a-zçğıöşüA-ZÇĞİÖŞÜ]{2,20}(?:\s+[a-zçğıöşüA-ZÇĞİÖŞÜ]{2,20}){0,2}?['’]?(?:ye|ya|e|a))(?=\s|$)(?:\s+([\s\S]*))?$/i);
+  if(m){
+    const who=m[1].trim();
+    const whoLow=low(who).replace(/['’]/g,'');
+    if(!/^(?:eve|okula|buraya|oraya|dışarıya|içeriye|otobüse|metroya|derse|maça|bana|sana|ona)$/.test(whoLow)){
+      return{who,msg:(m[2]||'').trim()};
+    }
+  }
+  return{who:'',msg:s};
+}
+async function localContacts(raw){
+  const r=String(raw||'').trim();
+  const q=low(r);
+  if(!r)return 0;
+  // Do not hijack save-contact commands or web/media searches
+  if(/rehber|kişi.*ekle|numara.*kaydet|kaydet/i.test(q)&&/(?:\+?90\s*)?0?[2-5]\d{2}[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}/.test(r))return 0;
+  const phoneRe=/(?:\+?90\s*)?0?[2-5]\d{2}[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}/;
+  const hasExplicitPhone=phoneRe.test(r);
+  // 1) Phone number lookup ("Ahmet'in numarası ne?", "Annemin telefon numarası kaç?", etc.)
+  const numAsk=r.match(/^(.+?)\s+(?:telefon\s*numaras[ıi](?:n[ıi])?|tel(?:\s*no)?(?:su|sunu)?|cep\s*numaras[ıi](?:n[ıi])?|numaras[ıi](?:n[ıi])?|telefonu(?:nu)?)(?:\s+(?:ne|nedir|kaç|bul|göster|söyle|ver|biliyor\s*musun|var\s*m[ıi]))?[\s?.!]*$/i);
+  if(numAsk&&!/\b(?:kaydet|ekle|sil|değiştir|güncelle)\b/i.test(q)){
+    const whoRaw=numAsk[1].replace(/^(?:bana|lütfen|acaba|rehberde(?:ki)?)\s+/i,'').trim();
+    if(whoRaw&&whoRaw.length>=2&&!/^(?:benim|senin|onun|bu|şu|o|kim|ne|kendi)$/i.test(low(whoRaw))){
+      const res=await resolveContactMatches(whoRaw);
+      if(res.matches.length===1){
+        const ct=res.matches[0];
+        if(!ct.phone){reply(`**${ct.name}** rehberde bulundu ancak kayıtlı telefon numarası yok.`);return 1}
+        const chips=[
+          {label:`Ara ↗`,url:contactActionUrl('call',ct.phone)},
+          {label:`WhatsApp ↗`,url:contactActionUrl('whatsapp',ct.phone)},
+          {label:`SMS ↗`,url:contactActionUrl('sms',ct.phone)}
+        ];
+        reply(`**${ct.name}** kişisinin numarası: **${ct.phone}**`,chips);
+        return 1;
+      }
+      if(res.matches.length>1){
+        const multi=formatMultiContactReply(res.matches,'lookup',res.query);
+        reply(multi.text,multi.chips);return 1;
+      }
+      if(hasAndroidContacts()){
+        reply(`Rehberde **${res.query||whoRaw}** ile eşleşen kişi bulamadım.`);return 1;
+      }
+    }
+    return 0;
+  }
+  // 2) WhatsApp message flow
+  if(/(?:whatsap+|watsap+|vatsap+|wp|vp)(?:['’]?(?:ten|tan|den|dan|te|ta|de|da))?\b/i.test(q)&&/yaz|gönder|at|hazırla|mesaj|aç|söyle|ilet/i.test(q)){
+    if(hasExplicitPhone)return 0;
+    const cleaned=r
+      .replace(/(?:whatsap+|watsap+|vatsap+|\bwp|\bvp)(?:['’]?(?:ten|tan|den|dan|te|ta|de|da))?/ig,'')
+      .replace(/\s*(?:diye\s+)?(?:yaz|gönder|at|hazırla|mesaj(?:\s+at|\s+gönder|\s+yaz)?|aç|söyle|ilet)\s*$/i,'')
+      .replace(/^['"“”\s,:]+|['"“”\s]+$/g,'').trim();
+    const {who,msg}=extractLeadingRecipient(cleaned);
+    let res=await resolveContactMatches(who||cleaned);
+    if(!res.matches.length&&who&&cleaned!==who){
+      const firstWord=cleaned.split(/\s+/)[0];
+      if(firstWord&&low(firstWord)!==low(who))res=await resolveContactMatches(firstWord);
+    }
+    if(res.matches.length===1){
+      const ct=res.matches[0];
+      let finalMsg=msg;
+      if(!who)finalMsg=stripContactName(cleaned,ct.name);
+      const chip=runAction({type:'whatsapp',phone:ct.phone,name:ct.name,text:finalMsg});
+      reply(`**WhatsApp** (${ct.name}) hazırlandı${finalMsg?`: **"${finalMsg}"**`:''}.`,chip);return 1;
+    }
+    if(res.matches.length>1){
+      const multi=formatMultiContactReply(res.matches,'whatsapp',res.query,msg);
+      reply(multi.text,multi.chips);return 1;
+    }
+    if(hasAndroidContacts()&&who){
+      reply(`Rehberde **${res.query||who}** ile eşleşen kişi bulamadım.`);return 1;
+    }
+    return 0;
+  }
+  // 3) SMS message flow
+  if(/^sms\b|sms\s+(?:at|gönder|yaz|hazırla)/i.test(q)){
+    if(hasExplicitPhone)return 0;
+    const cleaned=r.replace(/\bsms\b/ig,'').replace(/\b(?:at|gönder|yaz|hazırla)\b/ig,'').replace(/^['"“”\s,:]+|['"“”\s]+$/g,'').trim();
+    const {who,msg}=extractLeadingRecipient(cleaned);
+    const res=await resolveContactMatches(who||cleaned);
+    if(res.matches.length===1){
+      const ct=res.matches[0];
+      const finalMsg=who?msg:stripContactName(cleaned,ct.name);
+      const chip=runAction({type:'sms',phone:ct.phone,name:ct.name,text:finalMsg});
+      reply(`**SMS** (${ct.name}) hazırlandı${finalMsg?`: "${finalMsg}"`:''}.`,chip);return 1;
+    }
+    if(res.matches.length>1){
+      const multi=formatMultiContactReply(res.matches,'sms',res.query,msg);
+      reply(multi.text,multi.chips);return 1;
+    }
+    if(hasAndroidContacts()&&who){
+      reply(`Rehberde **${res.query||who}** ile eşleşen kişi bulamadım.`);return 1;
+    }
+    return 0;
+  }
+  // 4) Phone call flow
+  if(/\b(?:ara|çaldır|telefon\s*et)\s*[\s?.!]*$/i.test(q)&&!/youtube|google|spotify|hepsiburada|harita|maps|yandex|music|müzik/i.test(q)){
+    if(hasExplicitPhone)return 0;
+    const who=r
+      .replace(/^(?:lütfen|hemen|şimdi|bana|hızlıca|rehberden)\s+/i,'')
+      .replace(/\s*(?:numarasını|telefonunu|cebini)?\s*(?:ara|çaldır|telefon\s*et)[\s?.!]*$/i,'')
+      .trim();
+    if(!who||who.length<2||/^(?:beni|bunu|şunu|onu|ne|kim|birini|numara|rehber)$/i.test(low(who)))return 0;
+    const res=await resolveContactMatches(who);
+    if(res.matches.length===1){
+      const ct=res.matches[0];
+      const chip=runAction({type:'call',phone:ct.phone,name:ct.name});
+      reply(`**${ct.name}** (${ct.phone}) aranıyor…`,chip);return 1;
+    }
+    if(res.matches.length>1){
+      const multi=formatMultiContactReply(res.matches,'call',res.query);
+      reply(multi.text,multi.chips);return 1;
+    }
+    if(hasAndroidContacts()){
+      reply(`Rehberde **${res.query||who}** ile eşleşen kişi bulamadım.`);return 1;
+    }
+    return 0;
+  }
+  return 0;
 }
 function runAction(act){
   if(!act||!act.type)return null;
@@ -2689,6 +2939,7 @@ function runAction(act){
   }
   if(act.type==='whatsapp'){
     const ct=!act.phone&&act.name?findContact(act.name):null;
+    const nm=String(ct?.name||act.name||'').trim();
     let ph=String(act.phone||ct?.phone||'').replace(/[^0-9+]/g,'').replace(/^\+/,'');
     if(ph.length===11&&ph.startsWith('0'))ph='90'+ph.slice(1);
     else if(ph.length===10&&ph.startsWith('5'))ph='90'+ph;
@@ -2696,25 +2947,27 @@ function runAction(act){
     const url=`https://wa.me/${ph}${tx?'?text='+tx:''}`;
     window.open(url,'_blank','noopener');
     toast('WhatsApp açılıyor');
-    return {label:ct?`WhatsApp (${ct.name}) ↗`:'WhatsApp\'ta Gönder ↗',url};
+    return {label:nm?`WhatsApp (${nm}) ↗`:'WhatsApp\'ta Gönder ↗',url};
   }
   if(act.type==='call'){
     const ct=!act.phone&&act.name?findContact(act.name):null;
+    const nm=String(ct?.name||act.name||'').trim();
     const ph=String(act.phone||ct?.phone||'').replace(/[^0-9+*#]/g,'');
     if(!ph)return null;
     const url='tel:'+ph;
     try{location.href=url}catch(e){window.open(url,'_self')}
     toast('Arama ekranı açılıyor');
-    return {label:ct?`${ct.name} Ara ↗`:`${ph} Ara ↗`,url};
+    return {label:nm?`${nm} Ara ↗`:`${ph} Ara ↗`,url};
   }
   if(act.type==='sms'){
     const ct=!act.phone&&act.name?findContact(act.name):null;
+    const nm=String(ct?.name||act.name||'').trim();
     const ph=String(act.phone||ct?.phone||'').replace(/[^0-9+]/g,'');
     const tx=encodeURIComponent(String(act.text||'').trim());
     const url=`sms:${ph}${tx?'?body='+tx:''}`;
     try{location.href=url}catch(e){window.open(url,'_self')}
     toast('SMS ekranı açılıyor');
-    return {label:ct?`SMS (${ct.name}) ↗`:'SMS Gönder ↗',url};
+    return {label:nm?`SMS (${nm}) ↗`:'SMS Gönder ↗',url};
   }
   if(act.type==='maps'&&act.destination){
     const dest=String(act.destination).trim();
@@ -3094,8 +3347,9 @@ function liveSys(){
   const openHws=(S.homeworks||[]).filter(x=>!x.done);
   const hwTxt=openHws.length?openHws.map((h,i)=>`${i+1}. ${h.sub}: ${h.text}${h.due?' (Teslim: '+h.due+')':''}`).join('\n'):'Yok';
   const ctTxt=(S.contacts||[]).length?(S.contacts||[]).map(c=>`${c.name}: ${c.phone}`).join(', '):'Yok';
+  const androidCtTxt=hasAndroidContacts()?`\nAndroid telefon rehberi (OzayBridge) bağlı: Birini arama, WhatsApp/SMS gönderme veya numarasını sorma isteklerinde ASLA "kişi bulunamadı" veya "tek tek numara ekle" deme; [[ACTION:{"type":"call"|"whatsapp"|"sms","phone":"","name":"Kişi Adı","text":"..."}]] üret, uygulama rehberden otomatik bulur.`:'';
   const pcTxt=(typeof pcBridgeState!=='undefined'&&pcBridgeState.online)?`\nÖzay PC Köprüsü: Bağlı (127.0.0.1:47621).`+((pcBridgeState.windows&&pcBridgeState.windows.length)?` Açık pencereler: ${pcBridgeState.windows.slice(0,10).map(w=>w.title).join(' | ')}`:''):'';
-  return SYS+`\n\nŞu anki tarih/saat: ${dtStr}.\nKayıtlı hızlı kişiler: ${ctTxt}\nKullanıcının güncel ders programı:\n${schedTxt}\nBekleyen ödevleri:\n${hwTxt}${pcTxt}\nKullanıcı ders programı, sonraki/şimdiki ders, bekleyen ödevleri, yarın çantasına ne koyacağı veya öğretmen/sınıf hakkında sorarsa bu güncel bilgilere bakarak kesin ve kısa cevap ver.`;
+  return SYS+`\n\nŞu anki tarih/saat: ${dtStr}.\nKayıtlı hızlı kişiler: ${ctTxt}${androidCtTxt}\nKullanıcının güncel ders programı:\n${schedTxt}\nBekleyen ödevleri:\n${hwTxt}${pcTxt}\nKullanıcı ders programı, sonraki/şimdiki ders, bekleyen ödevleri, yarın çantasına ne koyacağı veya öğretmen/sınıf hakkında sorarsa bu güncel bilgilere bakarak kesin ve kısa cevap ver.`;
 }
 function makeInviteCode(){
   const key=(S.cfg.key||'').trim();
@@ -3625,10 +3879,30 @@ async function ask(q,att){
         }catch(e){}
       }
     }
+    const appActs=[];
     clean=scanActionTags(clean,'ACTION',js=>{
+      try{appActs.push(JSON.parse(js))}catch(e){}
+    });
+    const extraNotes=[];
+    for(const act of appActs){
       try{
-        const act=JSON.parse(js);
-        if(act&&act.type==='search'&&!allowAction){hadBlocked=true;return}
+        if(!act||!act.type)continue;
+        if(act.type==='search'&&!allowAction){hadBlocked=true;continue}
+        if((act.type==='whatsapp'||act.type==='call'||act.type==='sms')&&!act.phone&&act.name){
+          const found=await resolveContactMatches(act.name);
+          if(found.matches.length===1){
+            act.phone=found.matches[0].phone;
+            act.name=found.matches[0].name;
+          }else if(found.matches.length>1){
+            const multi=formatMultiContactReply(found.matches,act.type,found.query,act.text);
+            extraNotes.push(multi.text);
+            if(multi.chips)multi.chips.forEach(x=>{
+              if(!links.some(y=>(typeof y==='string'?y:(y.url||y.label))===x.url))links.push(x);
+            });
+            hadRan=true;
+            continue;
+          }
+        }
         const res=runAction(act);
         if(act&&act.type)hadRan=true;
         if(res){
@@ -3639,13 +3913,14 @@ async function ask(q,att){
           });
         }
       }catch(e){}
-    });
+    }
     if(!allowAction){
       const stripped=clean.replace(RAW_PC_ACTION_LINE_RE,'');
       if(stripped!==clean)hadBlocked=true;
       clean=stripped;
     }
     clean=clean.replace(/\n{3,}/g,'\n\n').trim()||(hadBlocked&&!hadRan?'Bu konuda kesin bilgim yok; istersen tarayıcıda aratmamı söyleyebilirsin.':'Tamamdır, hallettim.');
+    if(extraNotes.length)clean=(clean?clean+'\n\n':'')+extraNotes.join('\n\n');
     const link=links.length?(links.length===1?links[0]:links):null;
     const histClean=stripActionTagsForHistory(clean).slice(0,1800);
     if(histClean)hist.push({role:'assistant',text:histClean});
@@ -3663,6 +3938,7 @@ async function ask(q,att){
 async function handle(t,att,fromVoice){
   t=(t||'').trim();if(!t&&!att)return;
   tab(0);say(t,'u',null,att,fromVoice?'v':'a');if(st==='Dinliyorum…')st='';
+  if(!att&&await localContacts(t))return;
   if(!att&&local(t))return;
   if(!navigator.onLine){
     reply('Şu an çevrimdışısın — yapay zekâ sohbeti için internet gerekiyor. Görev, ders notu, alışveriş listesi, Pomodoro, zamanlayıcı ve hesap makinesi komutlarını internetsiz kullanmaya devam edebilirsin.');
