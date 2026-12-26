@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ozay-offline-v4';
+const CACHE_NAME = 'ozay-offline-v5';
 const APP_SHELL = [
   './',
   './index.html',
